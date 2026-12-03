@@ -1048,6 +1048,262 @@
       .vx-grid, .ax-grid { grid-template-columns: 1fr; }
       .vx-featured-title { font-size: 1.25rem; }
     }
+
+    /* ==========================================================================
+       先生のAIプロンプト集 リンク目印＆特設カード（黒板グリーン × チョークイエロー）
+       ========================================================================== */
+    .nav-link-prompt {
+      color: #0E6B57;
+      background: #ECFDF5;
+      border: 1.5px solid #0E6B57;
+      border-radius: 6px;
+      font-weight: 700;
+      padding: 7px 12px;
+      white-space: nowrap;
+    }
+    .nav-link-prompt:hover {
+      color: #FFFFFF;
+      background: #0E6B57;
+      border-color: #0E6B57;
+    }
+    .nav-badge-mark {
+      display: inline-block;
+      background: #FBE38A;
+      color: #3A2D00;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .hero-nav-chip-prompt {
+      background: rgba(14, 107, 87, 0.72);
+      border-color: #34D399;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+    .hero-nav-chip-prompt:hover {
+      background: #FFFFFF;
+      color: #0E6B57;
+      border-color: #FFFFFF;
+    }
+    .hero-chip-mark {
+      background: #FBE38A;
+      color: #3A2D00;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    #prompts { scroll-margin-top: 90px; }
+    .section-prompts {
+      padding: 36px 0 0;
+    }
+    .prompt-spotlight {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      background: linear-gradient(135deg, #0B4F40 0%, #0E6B57 60%, #158068 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid #34D399;
+      overflow: hidden;
+    }
+    .prompt-spotlight::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(251, 227, 138, 0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .prompt-spotlight-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .prompt-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .prompt-pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FBE38A;
+      color: #3A2D00;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .prompt-sub-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ECFDF5;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .prompt-spotlight-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .prompt-spotlight-desc {
+      font-size: 0.9375rem;
+      color: #E2F5EE;
+      line-height: 1.75;
+    }
+    .prompt-spotlight-desc mark {
+      background: #FBE38A;
+      color: #3A2D00;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .prompt-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .prompt-cat-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ECFDF5;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .prompt-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .prompt-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FBE38A;
+      color: #3A2D00;
+      font-size: 0.9375rem;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: var(--transition);
+    }
+    .prompt-cta-btn:hover {
+      background: #FFFFFF;
+      color: #0E6B57;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+    }
+    .prompt-cta-note {
+      font-size: 0.8125rem;
+      color: #D1FAE5;
+      font-weight: 600;
+    }
+
+    .prompt-preview-card {
+      position: relative;
+      z-index: 1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .prompt-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0E6B57;
+    }
+    .prompt-preview-tag {
+      background: #EDF2ED;
+      border: 1px solid #D6DDD6;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .prompt-preview-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #1C2A25;
+      margin-top: 2px;
+    }
+    .prompt-preview-box {
+      background: #F4F6F2;
+      border: 1px solid #D6DDD6;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: #1C2A25;
+    }
+    .prompt-preview-box mark {
+      background: #FBE38A;
+      color: #3A2D00;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .prompt-preview-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #566860;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 10px;
+    }
+    .prompt-preview-copy-pill {
+      background: #0E6B57;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .prompt-spotlight {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .prompt-spotlight-title {
+        font-size: 1.4rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1092,9 +1348,10 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
             豆研修解説動画
           </a>
-          <a href="#prompts" class="nav-link">
+          <a href="prompt/prompt.html" class="nav-link nav-link-prompt" title="コピーして貼るだけ！先生のAIプロンプト集を開く">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            プロンプト集
+            AIプロンプト集 ↗
+            <span class="nav-badge-mark">69選</span>
           </a>
           <a href="#apps" class="nav-link">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -1145,6 +1402,11 @@
           <a href="moraru/index.html" class="hero-nav-chip" style="background: rgba(13, 148, 136, 0.35); border-color: #0D9488;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             情報モラル教材ポータル ↗
+          </a>
+          <a href="prompt/prompt.html" class="hero-nav-chip hero-nav-chip-prompt" title="コピーして貼るだけ！先生のAIプロンプト集を開く">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            先生のAIプロンプト集 ↗
+            <span class="hero-chip-mark">コピペOK・全69種</span>
           </a>
         </div>
       </div>
@@ -1228,6 +1490,75 @@
             </button>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 先生のAIプロンプト集（特設目印バナー） ===== -->
+  <section class="section-prompts" id="prompts">
+    <div class="container">
+      <div class="prompt-spotlight">
+        <div class="prompt-spotlight-main">
+          <div class="prompt-kicker-row">
+            <span class="prompt-pin-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              特設ページ・コピーして貼るだけ
+            </span>
+            <span class="prompt-sub-badge">Gemini対応</span>
+            <span class="prompt-sub-badge">小学校・中学校対応</span>
+            <span class="prompt-sub-badge">全69件・13カテゴリ</span>
+          </div>
+
+          <h2 class="prompt-spotlight-title">先生のAIプロンプト集</h2>
+
+          <p class="prompt-spotlight-desc">
+            授業準備・教材づくり・所見・保護者対応・校務効率化まで、現場ですぐ使える指示文をまとめました。
+            カード内の <mark>[ ]</mark> の黄色い部分を書きかえて、ボタン1つでコピー＆貼り付けするだけ！
+            校種別・キーワード検索や、深津式・Google推奨形式、Geminiでの出力コツも収録しています。
+          </p>
+
+          <div class="prompt-cat-pills" aria-label="収録カテゴリ一覧">
+            <span class="prompt-cat-pill">一言でできる</span>
+            <span class="prompt-cat-pill">授業準備</span>
+            <span class="prompt-cat-pill">教材・テスト</span>
+            <span class="prompt-cat-pill">所見・連絡帳</span>
+            <span class="prompt-cat-pill">保護者対応</span>
+            <span class="prompt-cat-pill">生徒指導</span>
+            <span class="prompt-cat-pill">道徳・キャリア・特活</span>
+            <span class="prompt-cat-pill">校務の効率化</span>
+            <span class="prompt-cat-pill">研修・管理職</span>
+            <span class="prompt-cat-pill">画像生成</span>
+            <span class="prompt-cat-pill">Word・Excel・PPT</span>
+            <span class="prompt-cat-pill">アプリ・自動化</span>
+            <span class="prompt-cat-pill">AIの使いこなし</span>
+          </div>
+
+          <div class="prompt-cta-row">
+            <a href="prompt/prompt.html" class="prompt-cta-btn">
+              <span>先生のAIプロンプト集を開く（全69件） ↗</span>
+            </a>
+            <span class="prompt-cta-note">※ 黄色い [ ] を書きかえてそのまま使えます</span>
+          </div>
+        </div>
+
+        <a href="prompt/prompt.html" class="prompt-preview-card" title="先生のAIプロンプト集を開く">
+          <div>
+            <div class="prompt-preview-head">
+              <span>イメージ見本（授業準備・小中）</span>
+              <span class="prompt-preview-tag">ワンクリックでコピー</span>
+            </div>
+            <h3 class="prompt-preview-title">1時間の授業計画・所見・保護者対応など</h3>
+          </div>
+          <div class="prompt-preview-box">
+            あなたは<mark>[小学校6年生]</mark>のベテラン教員です。<br>
+            <mark>[理科・月と太陽]</mark>の授業計画を作ってください。授業時間は<mark>[45分]</mark>です。<br>
+            導入・展開・まとめの時間配分、教師の発問、予想される反応を表にしてください。
+          </div>
+          <div class="prompt-preview-foot">
+            <span>※ 困った時の「ひとこと」集つき</span>
+            <span class="prompt-preview-copy-pill">ページへ移動 ↗</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -1494,22 +1825,6 @@
     </div>
   </section>
 
-  <!-- プロンプト集（変更なし） -->
-  <section class="section-features">
-    <div class="container">
-      <div class="features-grid">
-        <div class="feature-box" id="prompts">
-          <div class="feature-icon-wrapper" style="background: #ECFDF5; color: #059669; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <h3 style="font-size: 1.125rem; font-weight: 700; margin-bottom: 8px;">プロンプト集・活用アイディア</h3>
-          <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px;">コピペしてそのまま使える「通知表所見の推敲」「授業指導案の素案」「保護者会だより」等の実践テンプレートです。</p>
-          <a href="#materials" style="color: var(--primary); font-weight: 700; font-size: 0.875rem;">プロンプトテキストを見る →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ===== 校務につかえるアプリ集 ===== -->
   <section class="ax-section" id="apps">
     <div class="container">
@@ -1599,6 +1914,8 @@
           <a href="#materials" style="color: #94A3B8; margin-left: 20px;">教材一覧</a>
           <a href="index2.html" style="color: #EA580C; margin-left: 20px; font-weight: 700;">今日のお話ギャラリー</a>
           <a href="index3.html" style="color: #F59E0B; margin-left: 20px; font-weight: 700;">心に火をつけるお話</a>
+          <a href="prompt/prompt.html" style="color: #34D399; margin-left: 20px; font-weight: 700;">先生のAIプロンプト集 ↗</a>
+          <a href="moraru/index.html" style="color: #2DD4BF; margin-left: 20px; font-weight: 700;">情報モラル教材ポータル ↗</a>
         </div>
       </div>
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.8125rem;">

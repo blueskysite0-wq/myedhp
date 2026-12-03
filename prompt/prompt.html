@@ -1,0 +1,492 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>先生のAIプロンプト集</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+/* Layout: 見出し→使い方3段階→固定の絞り込みバー→カード一覧(2列まで)。教室の黒板色を抑えた緑で統一し、[ ]の差し替え箇所だけ黄色で目立たせる */
+:root {
+  --bg: #f4f6f2;
+  --surface: #ffffff;
+  --fg: #1c2a25;
+  --muted: #566860;
+  --line: #d6ddd6;
+  --accent: #0e6b57;
+  --accent-fg: #ffffff;
+  --mark: #fbe38a;
+  --markfg: #3a2d00;
+  --box: #edf2ed;
+  --new: #9a4a12;
+  --font-head: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121a17; --surface: #1a2420; --fg: #e6efe9; --muted: #9aaba2; --line: #2e3b35;
+    --accent: #5fcfae; --accent-fg: #08241c; --mark: #5a4a10; --markfg: #ffe9a0; --box: #151e1a; --new: #f0a468;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121a17; --surface: #1a2420; --fg: #e6efe9; --muted: #9aaba2; --line: #2e3b35;
+  --accent: #5fcfae; --accent-fg: #08241c; --mark: #5a4a10; --markfg: #ffe9a0; --box: #151e1a; --new: #f0a468;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; line-height: 1.4; margin: 0; }
+header { padding-block: 40px 8px; }
+header p.kicker { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; color: var(--muted); }
+h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 700; }
+header p.lead { margin: 14px 0 0; max-width: 40em; color: var(--muted); }
+
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 28px; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.steps h2 { font-size: 17px; }
+.steps p { margin: 4px 0 0; font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+.notice { margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: var(--box); border: 1px dashed var(--line); font-size: 14px; }
+.notice b { font-family: var(--font-head); }
+
+details.helper { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 4px 16px; }
+details.helper summary { cursor: pointer; padding: 10px 0; font-weight: 700; font-family: var(--font-head); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 14px; }
+.chip { font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--box); color: var(--fg); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.helper h3 { font-size: 15px; margin: 6px 0 2px; }
+.helper ul { margin: 0 0 8px; padding-left: 1.3em; font-size: 14.5px; line-height: 1.75; }
+.helper li { margin-bottom: 6px; }
+.helper li b { font-family: var(--font-head); }
+.helper .sub { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); margin-top: 28px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+.bar-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.search { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; font-size: 14px; padding: 8px 12px; border: 0; background: var(--surface); color: var(--fg); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; scrollbar-width: thin; }
+.cats button { flex: none; font: inherit; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 999px; padding: 4px 14px; cursor: pointer; white-space: nowrap; }
+.cats button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 700; }
+button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.count { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 16px; margin-top: 12px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 16px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.tag { border: 1px solid var(--line); border-radius: 4px; padding: 0 7px; line-height: 20px; }
+.tag.new { color: var(--new); border-color: var(--new); font-weight: 700; }
+.card h3 { font-size: 19px; }
+.when { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.65; }
+.when b { color: var(--fg); }
+pre.p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-body); font-size: 14.5px; line-height: 1.8; background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+pre.p mark { background: var(--mark); color: var(--markfg); border-radius: 3px; padding: 0 2px; }
+.row { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.copy { flex: none; font: inherit; font-size: 14px; font-weight: 700; background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; min-width: 9.5em; }
+.copy.done { filter: brightness(.9); }
+.copy.sm { padding: 5px 12px; font-size: 13px; min-width: 8.5em; }
+.tip { flex: 1 1 200px; min-width: 0; margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+.tip b { color: var(--fg); }
+details.adv { border-top: 1px solid var(--line); padding-top: 8px; }
+details.adv > summary { cursor: pointer; font-size: 14px; font-weight: 700; color: var(--accent); }
+.adv h4 { font-family: var(--font-head); font-size: 14px; margin: 14px 0 6px; }
+.empty { padding: 40px 0; text-align: center; color: var(--muted); }
+footer { margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+@media (prefers-reduced-motion: no-preference) { .copy { transition: filter .15s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="kicker">コピーして貼るだけ。Geminiで使える、小学校・中学校のすべての先生へ</p>
+    <h1>先生のAIプロンプト集</h1>
+    <p class="lead">毎日おつかれさまです。まずは、いま一番めんどうに感じている仕事を1つ選んで試してみてください。AIは何度やり直しても文句を言いません。[ ]の黄色い部分を書きかえるだけで使えます。</p>
+  </header>
+
+  <ol class="steps">
+    <li><h2>まずはシンプルに頼む</h2><p>してほしいことをそのまま書きます。この集のカードは、そのまま貼れる形です。</p></li>
+    <li><h2>思い通りでなければ型で書く</h2><p>人物・内容・形式・制約・例の5つを、必要な分だけ足します。全部そろえなくて大丈夫です。</p></li>
+    <li><h2>それでもだめならAIに作らせる</h2><p>目的を伝えて「最高のプロンプトを作って」と頼み、出てきた文を直して使います。</p></li>
+  </ol>
+
+  <p class="notice"><b>個人情報に注意。</b>児童生徒の氏名や、個人が特定できる情報は入力しません。「Aさん」「B君」のように置きかえてください。AIの出力は、必ず先生の目で確かめてから使います。</p>
+
+  <details class="helper">
+    <summary>Geminiで使う時のポイント(文書・表・スライド・アプリ・画像)</summary>
+    <ul>
+      <li><b>文書:</b>「Word(.docx)で作って」「Googleドキュメントで作って」と頼むと、ファイルとしてダウンロードしたり、ドライブに保存したりできます。</li>
+      <li><b>表:</b>「Excel(.xlsx)で作って」「スプレッドシートで作って」と頼みます。CSVにも対応しています。</li>
+      <li><b>スライド:</b>PowerPoint(.pptx)は、直接作れる形式の案内に載っていません。「Googleスライドで作って」と頼み、Googleスライドで開いて、ダウンロードからPowerPoint形式にします。</li>
+      <li><b>アプリ・図解・クイズ:</b>入力欄のメニューから「Canvas」を選んで頼むと、その場で動かして試せます。共有リンクを作ると、リンクを知っている人がデータを見たり変更したりできます。個人情報を扱うものは、共有しません。</li>
+      <li><b>画像:</b>「〜の画像を作って」と頼みます。画像の中の文字は崩れやすいので、文字は後から入れます。</li>
+      <li><b>繰り返し使う依頼:</b>GeminiのGemに登録すると、毎回貼らずに使えます。</li>
+    </ul>
+    <p class="sub">2026年12月時点の案内にもとづいています。機能は更新されるため、うまくいかない時はGeminiの最新の案内を確かめてください。</p>
+  </details>
+
+  <details class="helper">
+    <summary>困った時の「ひとこと」集(押すとコピー)</summary>
+    <h3>AIにプロンプトを作らせる</h3>
+    <p class="sub">目的を書いたあとに、次のどれかを続けて送ります。</p>
+    <div class="chips" data-copy-chips>
+      <button class="chip" type="button">目的を達成する最高のプロンプトを作って</button>
+      <button class="chip" type="button">深津式プロンプトを作って</button>
+      <button class="chip" type="button">Google推奨プロンプトを作って</button>
+    </div>
+    <h3>出力を整える追い質問</h3>
+    <p class="sub">出てきた答えに続けて送ります。</p>
+    <div class="chips" data-copy-chips>
+      <button class="chip" type="button">もっと短くして</button>
+      <button class="chip" type="button">中学1年生にも分かる言葉に言い換えて</button>
+      <button class="chip" type="button">表にして</button>
+      <button class="chip" type="button">別の案を3つ出して</button>
+      <button class="chip" type="button">具体例を増やして</button>
+      <button class="chip" type="button">もう少し柔らかい表現にして</button>
+      <button class="chip" type="button">Word形式で出力して</button>
+      <button class="chip" type="button">Googleスライドで作って</button>
+      <button class="chip" type="button">スプレッドシートにして</button>
+      <button class="chip" type="button">この内容でスライド資料の構成を作って</button>
+    </div>
+  </details>
+
+  <div class="bar" id="bar">
+    <div class="bar-row">
+      <input class="search" id="q" type="search" placeholder="キーワードで探す(例:保護者、テスト、所見)" aria-label="キーワードで探す">
+      <div class="seg" role="group" aria-label="校種">
+        <button type="button" data-school="all" aria-pressed="true">全て</button>
+        <button type="button" data-school="小" aria-pressed="false">小学校</button>
+        <button type="button" data-school="中" aria-pressed="false">中学校</button>
+      </div>
+    </div>
+    <div class="cats" id="cats" role="group" aria-label="カテゴリ"></div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>見つかりませんでした。別のキーワードを試してください。</p>
+
+  <footer>
+    「追加」の印がついたプロンプトは、この集のために新しく加えたものです。シンプル版を基本に、「所見」「導入とクイズ」「2分の1成人式」には、慣れてきた方向けの深津式とGoogle推奨形式も載せています。このページは、Geminiで使う前提で調整しています(2026年12月時点)。機能は更新されるため、うまくいかない時は、Geminiの最新の案内を確かめてください。
+  </footer>
+</div>
+
+<script>
+var CATS = [
+  { id: "quick", name: "一言でできる" },
+  { id: "prep", name: "授業準備" },
+  { id: "mat", name: "教材・テスト" },
+  { id: "report", name: "所見・連絡帳" },
+  { id: "parent", name: "保護者対応" },
+  { id: "guid", name: "生徒指導" },
+  { id: "sp", name: "道徳・キャリア・特活" },
+  { id: "duty", name: "校務の効率化" },
+  { id: "train", name: "研修・管理職" },
+  { id: "img", name: "画像生成" },
+  { id: "office", name: "Word・Excel・PPT" },
+  { id: "app", name: "アプリ・自動化" },
+  { id: "skill", name: "AIの使いこなし" }
+];
+
+var P = [
+{ c: "prep", s: "小中", t: "1時間の授業計画", w: "単元の1時間分の流れを、まず形にしたい時。",
+  p: "あなたは[小学校6年生]のベテラン教員です。\n[理科・月と太陽]の授業計画を作ってください。授業時間は[45分]です。\n導入・展開・まとめの時間配分、教師の発問、児童の予想される反応を表にしてください。\n児童が主体的に学び、面白さを感じられる構成にし、月や太陽の見え方など身近な例を使った課題を入れてください。",
+  tip: "出てきた後に「板書計画も付けて」「評価の観点も入れて」と続けると使いやすくなります。" },
+{ c: "prep", s: "小中", t: "授業の導入とクイズを作る", w: "新しい単元で、子どもが「おっ!」と食いつく導入が思い浮かばない時。", save: "教材研究の時間が約15分短縮",
+  p: "あなたは[何年生]の[どの教科]の先生です。\n今度[単元名:例、円の面積]の授業をします。子どもたちが興味津々になるような「授業の始まりの小話」と、その単元に関する「面白い3択クイズ」を3つ作ってください。\nできるだけ身近な例えを使って、分かりやすく教えてください。",
+  tip: "クイズはそのままプリントやスライドに貼れます。Word出力やスライド構成も頼めます。",
+  adv: [
+    { n: "深津式プロンプト", p: "# 命令書\nあなたは、子供の心をつかむのが非常に上手な、経験豊富なベテラン教師です。以下の[入力データ]に基づき、授業の冒頭で子供たちが「面白そう!」と興味津々になるような「導入の挨拶・小話」と、学習内容に関連した「3択クイズ」を作成してください。\n\n# 制約事項\n- 小話のポイント:抽象的な説明ではなく、子供にとって身近な例え(お菓子、ゲーム、日常の不思議など)を使い、ワクワク感を演出すること。\n- クイズの構成:興味を引く3択クイズを3問。各問に「正解」と、学びが深まる「解説」を付けること。\n- 対象:指定された学年の児童が理解できる、分かりやすく親しみやすい言葉遣い。\n- 目的:「勉強」と感じさせる前に、「知りたい!」という好奇心を刺激すること。\n\n# 入力データ\n学年:[何年生]\n教科:[どの教科]\n単元名:[単元名]\n\n# 出力形式\n小話は200字程度、クイズは1問ずつ「問題・選択肢・正解・解説」の順で。" },
+    { n: "Google推奨形式プロンプト", p: "【人物(Persona)】\nあなたは、児童の好奇心を刺激し、学ぶ楽しさを伝える教育クリエイターです。子供たちの日常にある「なぜ?」を学びに繋げるプロフェッショナルとして振る舞ってください。\n\n【内容(Task)】\n以下の情報を基に、授業の冒頭で子供たちの心を掴む「導入の小話」と、単元に関連した「3択クイズ」を3問作成してください。\n学年:[何年生]\n教科:[どの教科]\n単元名:[単元名]\n\n【形式や語調(Format/Tone)】\n- 語調:子供たちが親しみを感じ、ワクワクするような、明るくエネルギッシュな口語体。\n- 構成:1. 導入の小話(「ねぇ、みんな知ってる?」と語りかけるスタイル) 2. 3択クイズ(クイズ、正解、「へぇ〜!」と思える解説のセット)\n\n【制約(Constraints)】\n- 身近な例え(食べ物、アニメ、遊び、家にあるもの等)を必ず一つ以上入れること。\n- クイズの選択肢は「ありそうだけど面白い間違い」を混ぜること。\n- 専門用語を使いすぎず、その学年で習う言葉、あるいは日常語で説明すること。\n\n【例(Example)】\n(円の面積の場合)小話:「もしもピザのLサイズ1枚と、Mサイズ2枚が同じ値段だったら、どっちがトクだと思う?」" }
+  ] },
+{ c: "prep", s: "中", t: "生徒の疑問を先回りする", w: "授業中に「それ、どういうこと?」と詰まるのを防ぎたい時。",
+  p: "あなたは中学校の[理科]教員です。\n[中学1年生の1学期]の[植物の分類]の授業で、生徒から出てくると想定される素朴な疑問を5つ教えてください。\n「生徒からの質問」と「それに対する教師の分かりやすい回答」をセットにして出力してください。\n例:「なぜ植物は動かないのに生きているの?」\n専門用語を使いすぎず、中1の既習事項だけで理解できる説明にしてください。" },
+{ c: "prep", s: "小中", n: 1, t: "考えを引き出す発問づくり", w: "「分かりましたか?」で終わらず、理由を言いたくなる問いを用意したい時。",
+  p: "あなたは[中学校2年・数学]のベテラン教員です。\n[一次関数のグラフ]の授業で使う発問を作ってください。\n①全員が答えられる確認の発問 ②考えを引き出す発問 ③深める発問(なぜ・もし〜なら)を各2つ、予想される児童生徒の反応つきで表にしてください。\n「正解は何?」で終わらず、理由を説明したくなる問いを含めてください。" },
+{ c: "prep", s: "小中", n: 1, t: "板書計画をつくる", w: "めあて・意見・まとめが、黒板でひと目で整理されて見えるようにしたい時。",
+  p: "あなたは[小学校4年・国語]の教員です。\n[物語文の第3場面]を読み取る1時間の板書計画を作ってください。\n黒板を左・中央・右に分けた配置案と、書く内容、色チョークの使い分けを、テキストの図で示してください。\nめあて・児童の意見・まとめが整理されて見える構成にしてください。" },
+{ c: "prep", s: "小中", n: 1, t: "1人1台端末を使う活動アイデア", w: "端末を使う意味のある活動を、無理なく入れたい時。",
+  p: "あなたは1人1台端末の活用に詳しい[小学校]の教員です。\n[5年・社会・工業生産]の授業で、端末を使った活動アイデアを3つ提案してください。\n「端末を使うことで何が良くなるか」を一言添え、準備物、所要時間、つまずきやすい点も書いてください。\n端末が使えない時の代替案も1つ付けてください。" },
+
+{ c: "mat", s: "中", t: "振り返りワークシート", w: "授業の最後に使う、A4 1枚のワークシートを作りたい時。",
+  p: "あなたは中学校の[英語]教員です。\n[中学1年生・1学期]の[三人称単数]の授業で使う、振り返り用のワークシートを作ってください。\n生徒が書き込みやすいように、適度な空白や( )を設けたレイアウトをテキストで表現してください。\n練習問題として、日常会話でよく使う例文を3問含めてください。\nA4用紙1枚に収まる分量とし、最後に自己評価欄(3段階)を作ってください。",
+  tip: "「Word形式で出力して」と続けると、そのまま印刷できる形にできます。" },
+{ c: "mat", s: "小", t: "レベル別の確認テスト", w: "基礎・標準・応用に分けた単元テストを、解説つきで作りたい時。",
+  p: "あなたは小学校の[算数]少人数指導の担当教員です。\n[小学5年生・割合]の単元確認テストを作ってください。\n「基礎」「標準」「応用」の3つのレベルに分け、それぞれ2問ずつ、問題と解答・解説を作ってください。\nスプレッドシートに貼り付けやすいよう、レベル・問題・解答・解説をタブ区切りで出力してください。\n計算ミスが起きやすいポイントの解説を必ず含めてください。" },
+{ c: "mat", s: "小", t: "楽しく取り組む練習プリント", w: "クイズや穴埋めで、飽きずに取り組める練習プリントがほしい時。",
+  p: "あなたは小学校[2年生]の担任です。\n[かけ算九九]の練習プリントを作ってください。\n児童が楽しく取り組めるように、クイズ形式や穴埋め形式の問題を3問ずつ、合計9問作ってください。\n解答もつけてください。" },
+{ c: "mat", s: "小中", n: 1, t: "問題を2つの難易度に作り変える", w: "同じねらいで、基礎が不安な子向けと、挑戦したい子向けを用意したい時。",
+  p: "あなたは特別支援教育に詳しい[小学校]の教員です。\n次の問題を、[基礎が不安な児童向け]と[さらに挑戦したい児童向け]の2種類に作り変えてください。\n基礎版はヒントやスモールステップを加え、発展版は考える要素を加えてください。ねらいは変えないでください。\n\n【元の問題】\n[ここに貼り付け]" },
+{ c: "mat", s: "中", n: 1, t: "つまずきやすい間違いの分析", w: "単元でよくある誤答の理由と手立てを、先に知っておきたい時。",
+  p: "あなたはベテランの[中学校数学]教員です。\n[正負の数の計算]でよくある間違いを5つ挙げ、「なぜ間違えるのか」と「授業でできる手立て」をセットで表にしてください。\n生徒にかける言葉の例も1つずつ付けてください。" },
+
+{ c: "report", s: "小", t: "短所を長所に変える「ポジティブ変換器」", w: "子どもの課題を伝えたいが、通知表や連絡帳に書くには言葉が強すぎる時。", save: "言葉選びに悩む30分が約1分に",
+  p: "あなたは経験豊富な小学校の担任です。[通知表の所見 または 連絡帳]にふさわしい前向きな文章を作ってください。\n児童の様子:[ここに「落ち着きがない」「計算が遅い」など素直な特徴を書く]\n児童の様子を、保護者が読んだ時に「先生はよく見てくれているな」「次はここを頑張ろう」と思えるような、温かい励ましの文章に書き換えてください。",
+  tip: "キーワードを箇条書きで入れるだけで、きれいな文章に整います。氏名は入れません。",
+  adv: [
+    { n: "深津式プロンプト", p: "# 命令書\nあなたはプロの小学校教師です。以下の「児童の様子」を元に、通知表の「所見」欄にふさわしい文章を作成してください。保護者が読んだ際に「先生は子供をよく見てくれている」という信頼感を感じ、かつ「次はここを頑張ろう」と前向きに励まされる温かい文章を目指してください。\n\n# 制約事項\n- ポジティブ変換:「落ち着きがない」→「行動力がある」、「計算が遅い」→「丁寧に取り組む」など、短所を長所の裏返しとして表現すること。\n- 具体的成長:課題を指摘するだけでなく、「今どのように取り組んでいるか」「今後どう伸ばしたいか」を含めること。\n- 文体:丁寧で温かみのある敬体(です・ます調)。\n- 文字数:150文字〜200文字程度。\n\n# 入力データ\n児童の様子:[ここに素直な特徴を書く]\n\n# 出力形式\n【通知表所見案】" },
+    { n: "Google推奨形式プロンプト", p: "【人物(Persona)】\nあなたは、児童一人ひとりの可能性を見出し、保護者との信頼関係を築くのが得意な、ベテランの小学校教諭です。\n\n【内容(Task)】\n以下の「児童の様子」を元に、通知表の「所見」欄に記載する文章を作成してください。\n児童の様子:[ここに素直な特徴を書く]\n\n【形式や語調(Format/Tone)】\n- 語調:丁寧で温かみのある敬体(です・ます調)。\n- 構成:「児童の強みや個性の肯定」+「現在取り組んでいる具体的な変化や努力」+「今後の成長を期待する励まし」の3段構成。\n\n【制約(Constraints)】\n- ポジティブ変換:ネガティブな言葉を教育的な価値に言い換えること。\n- 分量:150文字から200文字程度。\n- 視点:批判的にならず、「先生と一緒に頑張っている」という伴走者の視点で書くこと。\n\n【例(Example)】\n入力:片付けが苦手\n出力案:「創造力が豊かで、図工の時間には夢中で作品作りに没頭する姿が素晴らしいです。現在は、次の活動へスムーズに移れるよう、使い終わった道具を整理する習慣を一緒に練習しています。一つずつ身についてきていますので、ご家庭でも『自分でできたね』と自信に繋がる声掛けをしていただければ幸いです。」" }
+  ] },
+{ c: "report", s: "小中", n: 1, t: "所見の文字数と言い回しを整える", w: "下書きはあるが、字数が合わない、同じ言い回しが続いてしまう時。",
+  p: "あなたは通知表の所見を書き慣れた[小学校]の担任です。\n次の所見を、①[180字程度]に調整 ②同じ言い回しが続かないよう表現を変更 ③具体的な場面が1つ入るように整えてください。\n事実にないことは足さず、足りない情報は質問してください。\n\n【元の所見】\n[ここに貼り付け(氏名は入れない)]" },
+{ c: "report", s: "小", n: 1, t: "保護者の連絡への返信を考える", w: "連絡帳に書かれた心配ごとに、どう返せばよいか迷う時。",
+  p: "あなたは保護者の信頼が厚い[小学校]の担任です。\n保護者から次の連絡がありました。返信文を[150字程度]で作ってください。\nまず気持ちを受け止め、学校での事実を伝え、今後の対応を一つ示してください。言い訳や断定に聞こえる表現は避けてください。\n\n【保護者の連絡】\n[ここに貼り付け(氏名は伏せる)]\n【学校での様子】\n[事実のみ]" },
+
+{ c: "parent", s: "中", t: "学級通信を書く", w: "行事前の子どもたちの様子を、保護者に安心して読んでもらいたい時。",
+  p: "あなたは[中学1年生]の経験豊かなベテラン担任です。\n今週の学級通信を作ってください。\n内容は、今週末に[体育大会]があり、練習が佳境に入っていること。特に[全校種目の大縄跳び]に意欲的に取り組んでいること。\n生徒や保護者が読みやすい構成にし、生徒たちを褒めることを中心に、保護者が安心する文章にしてください。\n400字程度でお願いします。" },
+{ c: "parent", s: "中", t: "行事のお知らせ", w: "保護者に向けた、A4 1枚の行事のお知らせを作りたい時。",
+  p: "あなたは中学校の有能な教頭です。\n保護者に向けて、わかりやすい[体育大会]のお知らせを作ってください。\n保護者が安心するように、生徒の頑張りが伝わる文面にしてください。\nA4用紙1枚に収まるようにし、日時、場所、注意点を入れてください。" },
+{ c: "parent", s: "小", t: "2分の1成人式の案内状", w: "10歳の節目を祝う行事の意義を伝え、参観のお願いも丁寧に書きたい時。", save: "構成と敬語に悩む45分が約2分に",
+  p: "2分の1成人式の保護者向け案内文を作ってください。\n10年間の成長を祝う温かい内容にしつつ、[日時・場所・持ち物]の情報を入れて、分かりやすく作ってください。",
+  tip: "日時などを入れてから頼むと、そのまま配れる形に近づきます。",
+  adv: [
+    { n: "深津式プロンプト", p: "# 命令書\nあなたは保護者から厚い信頼を得ている、誠実で温かい4年生の担任教師です。「2分の1成人式」の開催にあたり、保護者の心に響く招待状(案内文)を作成してください。\n\n# 制約事項\n- 行事の意義:10歳という節目を祝い、親子で感謝を伝え合う大切な時間であることを強調する。\n- ポジティブな表現:子どもの成長を共に喜ぶ姿勢。\n- 実務的配慮:日時、場所、持ち物、注意事項を箇条書きで分かりやすく記載する。\n- 文体:丁寧で温かみのある敬体。\n\n# 入力データ\n日時:[入力]\n場所:[入力]\n持ち物:[入力]\nお願い:[ビデオ撮影のルールなど]\n\n# 出力形式\n【2分の1成人式 ご案内ドラフト】" },
+    { n: "Google推奨形式プロンプト", p: "【人物(Persona)】\n児童一人ひとりの10年間の歩みを尊重し、保護者の育児への労いも忘れない、共感力の高いベテラン教諭。\n\n【内容(Task)】\n2分の1成人式の実施を知らせる、保護者配布用の案内文書を作成してください。\n日時:[入力] 場所:[入力] 持ち物:[入力]\n\n【形式や語調(Format/Tone)】\n- 語調:フォーマルながらも、エッセイのような温かみを感じさせるトーン。\n- 構成:「時候の挨拶」+「行事への想い(10歳の節目について)」+「実施詳細(箇条書き)」+「結びの挨拶」の4段構成。\n\n【制約(Constraints)】\n- 「学校と家庭が共に子どもの成長を祝う」というパートナーシップを強調すること。\n- 参観時のマナー(撮影場所やSNSへの配慮など)を、角を立てずに記載すること。\n\n【例(Example)】\n「生まれた時はあんなに小さかったお子様が、今では自分の考えを持ち、立派に成長されました。その一歩一歩を支えてこられた保護者の皆様への感謝を込めて、この式を開催いたします。」" }
+  ] },
+{ c: "parent", s: "小中", n: 1, t: "要望への返信の下書き", w: "保護者からの要望やご意見に、丁寧に返信したい時。",
+  p: "あなたは保護者対応に長けた[中学校の教頭]です。\n保護者から次の要望がありました。返信(メールまたは文書)の下書きを作ってください。\n①受け止めの言葉 ②事実確認の状況 ③学校としてできること・できないこと ④今後の連絡 の順で、約[400字]にしてください。\n要望を否定せず、約束できないことは約束しない表現にしてください。\n\n【要望の要約】\n[ここに書く(個人名は伏せる)]",
+  tip: "送る前に、必ず管理職や学年で内容を確認してください。" },
+{ c: "parent", s: "小中", n: 1, t: "面談前の整理メモ", w: "個人面談や三者面談で、伝えることと聞くことを整理したい時。",
+  p: "あなたは面談の経験が豊富な[中学校]の担任です。\n面談で伝えたいことを整理します。次の情報から、①最初に伝えるよい点 ②課題と家庭にお願いしたいこと ③保護者に聞いておきたいこと ④想定される質問と答え方 をメモにしてください。\n\n【生徒の様子(匿名)】\n[ここに書く]" },
+
+{ c: "guid", s: "小中", t: "トラブルの話し合いシミュレーション", w: "休み時間のトラブルで、どう声をかけて着地させるか頭を整理したい時。", save: "一人で悩む時間が、前向きな準備に変わります",
+  p: "休み時間に[A君とB君がボールの取り合いで喧嘩]をしました。\nA君の言い分:[先に使っていた]\nB君の言い分:[順番を守っていないと言われた]\n両者の気持ちを尊重しながら、お互いが納得して仲直りできるような「先生の最初の一言」と「問いかけのステップ」をいくつか提案してください。",
+  tip: "客観的な視点が入ることで、先生自身の気持ちにも余裕が生まれます。" },
+{ c: "guid", s: "小中", n: 1, t: "保護者への電話連絡の台本", w: "けがやトラブルを電話で伝える前に、伝え方を整えたい時。",
+  p: "あなたは保護者の信頼が厚いベテラン担任です。\n[休み時間にAさんがBさんと衝突し、Aさんが軽く手をすりむいた]ことを保護者に電話で伝えます。\n①最初の一言 ②事実の伝え方 ③学校の対応 ④お願い ⑤結びの言葉 の順に、話し言葉で台本を作ってください。\n事実と推測を分け、言い訳に聞こえない表現にしてください。" },
+{ c: "guid", s: "小中", n: 1, t: "気になる行動への声かけ", w: "叱る前に、行動のよい面を認める声かけを準備したい時。",
+  p: "あなたは生徒指導に詳しい[小学校]の教員です。\n[授業中に立ち歩きやすい児童]への声かけを考えます。\n叱る言い方ではなく、行動のよい面を認めてから次の行動を示す声かけ例を、場面別(授業中・休み時間・次の活動への切り替え)に5つ出してください。\n行動の背景として考えられることも3つ、決めつけない書き方で挙げてください。" },
+
+{ c: "sp", s: "中", t: "キャリア教育の読み物", w: "地元で働く人の仕事を、生徒向けの読み物にしたい時。",
+  p: "あなたは地域のキャリア教育を支援する専門家です。\n地元の起業家である[人物の事業内容や仕事のやりがい]について、子ども向けの教材を作ってください。\n[中学生]が読みやすいよう、インタビュー記事風にしてください。小見出しに「なぜその仕事を始めたのか」「苦労したこと」を入れてください。\n文字数は[800字程度]とし、読んだ後に自分の将来を考えるきっかけとなる問いを3つ、最後に付けてください。" },
+{ c: "sp", s: "小", t: "情報モラルの年間カリキュラム素案", w: "SNSの使い方や著作権を、段階的に学ぶ計画のたたき台がほしい時。",
+  p: "あなたは学校の情報化を推進するGIGAスクールサポーターです。\n[小学校4年生]を対象とした「情報モラル教育(SNSの使い方・著作権)」の年間カリキュラムの素案を作ってください。\n1回45分の授業を全4回行う想定で、各回のテーマ、目標、主な活動を一覧表にしてください。\n例:第1回「タブレットを使うときのお約束」\n児童の身近なトラブル(オンラインゲームのチャットなど)を題材にしてください。",
+  tip: "出てきた1回分をコピーして、次のカード「4コマ漫画」に貼ると教材がふくらみます。" },
+{ c: "sp", s: "小", t: "道徳の読み物(たたき台)", w: "議論のきっかけになる、短い読み物がほしい時。",
+  p: "あなたは小学校の道徳教育推進教師です。\n「正直・誠実」をテーマにした、授業で使える短い読み物を作ってください。\n[小学3年生]が自分事として考えられるよう、学校生活の日常を舞台にした物語にしてください。\n例:友達の消しゴムをうっかり壊してしまい、言い出せない主人公の葛藤。\n結末はあえてハッピーエンドにせず、登場人物がどうすべきだったかをクラスで話し合えるオープンエンドにしてください。" },
+{ c: "sp", s: "小中", t: "授業内容に合う4コマ漫画", w: "授業の内容を、見て分かる教材にしたい時。",
+  p: "次の授業内容に合う4コマ漫画を作ってください。\n起承転結で、[小学4年生]が楽しく学べる内容にしてください。登場人物は[児童2人と先生1人]です。\n\n【授業内容】\n[ここに貼り付け。例:オンラインゲームのチャットで、同じ言葉でも声と文字では受ける印象が違うことに気づく授業]",
+  tip: "Geminiに頼みます。思い通りの絵にならない時は、「4コマの台本(各コマの絵の説明とセリフ)を作って」と頼み、絵は別に作ります。" },
+{ c: "sp", s: "中", n: 1, t: "学級会の進行案", w: "意見が割れそうな話し合いの進め方を、前もって組み立てたい時。",
+  p: "あなたは[中学校]の学級担任です。\n[文化祭のクラス企画を決める]学級会の進行案を[50分]で作ってください。\n議題の提示、話し合いの視点、意見が割れた時の進め方、決め方(多数決以外の方法も含む)を時間順に示してください。\n司会・記録の生徒にかける言葉の例も付けてください。" },
+
+{ c: "duty", s: "小中", n: 1, t: "アンケート自由記述の整理", w: "保護者・生徒アンケートの自由記述が、100件を超えて読みきれない時。",
+  p: "あなたは学校評価を担当する[教頭]です。\n以下のアンケート自由記述を読み、①内容別の分類 ②各分類のおおよその件数 ③代表的な意見の要約 ④改善のヒント を表にしてください。\n個人が特定できる表現は除いてください。\n\n【自由記述】\n[ここに貼り付け]" },
+{ c: "duty", s: "小中", n: 1, t: "会議メモを議事録にする", w: "メモ書きを、決定事項と担当が分かる議事録に整えたい時。",
+  p: "あなたは会議記録に慣れた[教務主任]です。\n次のメモを、①決定事項 ②検討中の事項 ③担当と期限 ④次回までの課題 に分け、A4 1枚の議事録にしてください。\nメモにないことは書かず、不明な点は[要確認]と書いてください。\n\n【メモ】\n[ここに貼り付け]" },
+{ c: "duty", s: "小中", n: 1, t: "行事の準備スケジュール表", w: "運動会や遠足の準備で、抜けを防ぎたい時。",
+  p: "あなたは[運動会]の運営経験が豊富な[教務主任]です。\n[10月第2土曜]に行う[運動会]の準備スケジュールを、[6週間前]から当日までの表(いつ・誰が・何を・確認先)にしてください。\n見落としやすい項目(雨天順延の連絡、救護、近隣への連絡など)には★をつけてください。" },
+{ c: "duty", s: "小中", n: 1, t: "保護者あてメールの言い換え", w: "書いた文を、失礼がなく読みやすい文面に直したい時。",
+  p: "あなたは丁寧な文書作成が得意な[教頭]です。\n次の文章を、保護者あてのメールとして失礼がなく、読みやすい文に直してください。\n伝えたい内容は変えず、[180字以内]にしてください。依頼やお詫びは柔らかく、日時や場所は箇条書きにしてください。\n\n【文章】\n[ここに貼り付け]" },
+
+{ c: "train", s: "小中", n: 1, t: "校内研修の企画", w: "AIなどをテーマにした、60分の校内研修を組み立てたい時。",
+  p: "あなたは教育委員会の[指導主事]です。\n[教員30名]向けに、[生成AIの授業活用]をテーマにした[60分]の校内研修を企画してください。\n前半15分の説明、後半の演習(ペアワーク)、振り返りの流れで、時間配分・活動・準備物を表にしてください。\n参加者はAI初心者が中心です。" },
+{ c: "train", s: "小中", n: 1, t: "朝会・式での講話の構成", w: "5分ほどの講話を、子どもに届く話し方で考えたい時。",
+  p: "あなたは[校長]の講話の構成を考える助言者です。\n[全校朝会]で[5分]話す講話の構成案を作ってください。対象は[小学生]です。\n導入の問いかけ、身近なエピソード1つ、伝えたいメッセージ1つ、結びの一言の順に、話し言葉で約[1200字]にしてください。難しい言葉は避けてください。" },
+{ c: "train", s: "小中", n: 1, t: "生成AI利用ルールの素案", w: "学校での生成AIの使い方を、ルールとして整理したい時。",
+  p: "あなたは学校の情報化に詳しい[指導主事]です。\n[中学校]で、教職員が生成AIを使う際のルール素案を作ってください。\n「入力してよい情報・いけない情報」「使ってよい場面」「出力の確認方法」「児童生徒に使わせる場合の注意」を表にし、A4 1枚に収めてください。\n最終判断は学校と教育委員会の方針に従う前提であることを、冒頭に書いてください。" },
+{ c: "train", s: "小中", n: 1, t: "授業を見た後のフィードバック", w: "授業者が前向きになれる、具体的な助言を伝えたい時。",
+  p: "あなたは授業を見る目のある[指導主事]です。\n次の授業メモを元に、授業者へのフィードバックを作ってください。\n①よかった点(具体的な場面つき)2つ ②さらによくなる視点1つ(提案の形で) ③次の授業で試せる小さな工夫1つ。\n授業者の努力を認め、前向きになれる口調で[300字程度]にしてください。\n\n【授業メモ】\n[ここに書く]" },
+
+{ c: "quick", s: "小中", n: 1, t: "文章を3行で要約する", w: "長い通知や資料を、まず要点だけ知りたい時。",
+  p: "次の文章を、先生が3分で把握できるように3行で要約してください。\n大事な日付と、先生がやるべきことには印をつけてください。\n\n[ここに貼り付け]" },
+{ c: "quick", s: "小中", n: 1, t: "保護者にやさしい言葉へ言い換える", w: "硬い文章や専門用語の多い文章を、読みやすくしたい時。",
+  p: "次の文章を、保護者が読みやすい言葉に言い換えてください。\n専門用語は使わず、やわらかい丁寧語にしてください。\n\n[ここに貼り付け]" },
+{ c: "quick", s: "小中", n: 1, t: "学年に合わせて言い換える", w: "説明文を、子どもが読める言葉にしたい時。",
+  p: "次の説明を、[小学2年生]が分かる言葉と短い文に言い換えてください。\n難しい漢字には、ふりがなを付けてください。\n\n[ここに貼り付け]",
+  tip: "「やさしい日本語で」と頼むと、日本語を学び始めた児童生徒や保護者向けの文にもなります。" },
+{ c: "quick", s: "小中", n: 1, t: "誤字脱字と表現のチェック", w: "配る前に、文章をもう一度見てもらいたい時。",
+  p: "次の文章の誤字脱字、読みにくい表現、失礼に聞こえる表現を指摘し、直した文章も出してください。\n直した箇所が分かるように、変更前と変更後を並べてください。\n\n[ここに貼り付け]" },
+{ c: "quick", s: "小中", n: 1, t: "アイデアを10個出す", w: "活動やゲームのネタが思い浮かばない時。",
+  p: "[学級開き]で使える、[ペアで話す活動]のアイデアを10個出してください。\n準備がほとんどいらないものを優先し、1つにつき1行で説明してください。" },
+{ c: "quick", s: "小中", n: 1, t: "むずかしい言葉を例えで説明する", w: "説明が抽象的になりがちな用語を、身近な例えで話したい時。",
+  p: "[光合成]を[小学5年生]に伝えるとしたら、どんな例えがありますか。\n身近な例えを3つ出し、それぞれ30秒で話せる説明文にしてください。" },
+{ c: "quick", s: "小中", n: 1, t: "お知らせを他の言語に翻訳する", w: "外国にルーツのある保護者にも、お知らせを届けたい時。",
+  p: "次の保護者向けお知らせを、[英語]に翻訳してください。\nやさしい表現を使い、日時や持ち物は箇条書きにしてください。\n\n[ここに貼り付け]",
+  tip: "翻訳は完全ではありません。大切な連絡は、通訳の方などにも確認してください。" },
+
+{ c: "img", s: "小中", n: 1, t: "授業で使うイラスト", w: "教科書にない場面の絵を、授業用に用意したい時。",
+  p: "小学校の授業で使うイラストを作ってください。\n内容:[江戸時代の寺子屋で学ぶ子どもたち]\n雰囲気:[やさしいタッチの水彩風、背景は白]\n文字は入れず、教室のスクリーンで見やすいよう、はっきりした色にしてください。",
+  tip: "Geminiで「画像を作って」と頼みます。文字が入ると崩れやすいので、文字は後から付けるのがおすすめです。児童生徒の顔写真は入力しません。" },
+{ c: "img", s: "小中", n: 1, t: "図解・インフォグラフィック", w: "文章だけだと伝わりにくい仕組みや流れを、1枚の図にしたい時。",
+  p: "次の内容を、[小学6年生]が理解できる図解にしてください。\n矢印と短い言葉で流れが分かるようにし、色は[3色]までにしてください。\n\n【内容】\n[例:水が雲になり、雨になって海に戻るまで]",
+  tip: "図の中の言葉が間違って描かれることがあります。内容は必ず確かめてから使います。" },
+{ c: "img", s: "小中", n: 1, t: "行事ポスター・掲示物の背景", w: "文化祭や学習の掲示物の、土台になる絵がほしい時。",
+  p: "学校行事の掲示用ポスターの絵を作ってください。\n行事:[文化祭]\n雰囲気:[明るく元気、青と黄色を中心に]\n余白を大きくとり、日時や場所を後から入れられるデザインにしてください。",
+  tip: "日付などの正確な文字は、Canvaなどで後から入れると確実です。" },
+{ c: "img", s: "小", n: 1, t: "学級オリジナルキャラクター", w: "学級通信や掲示物に使う、クラスの目印がほしい時。",
+  p: "[1年2組]の学級キャラクターを作ってください。\nモチーフ:[どんぐり]\n性格:[元気でやさしい]\nどこかで見たことのある、既存のキャラクターに似ないようにしてください。",
+  tip: "既存のキャラクターの名前は入れません。著作権の問題を避けるためです。" },
+{ c: "img", s: "小", n: 1, t: "授業用の絵カードセット", w: "同じタッチでそろった絵カードを、まとめて作りたい時。",
+  p: "[小学1年生・動物]の学習で使う絵カードを作ります。\n[ライオン・ぞう・きりん・さる・うさぎ]を、同じタッチ・同じ大きさで1枚ずつ描いてください。\n背景は白、文字は入れないでください。" },
+{ c: "img", s: "小中", n: 1, t: "イメージを画像用の指示文に整える", w: "頭の中の絵を、うまく言葉にできない時。",
+  p: "次のイメージを、画像生成AIが理解しやすい指示文に整えてください。\n被写体、背景、色、雰囲気、構図を分けて書き、[日本語]と[英語]の両方で出してください。\n\n【イメージ】\n[ここに書く]" },
+
+{ c: "office", s: "小中", n: 1, t: "学校だより・お知らせをWordで", w: "印刷してそのまま配れる文書を作りたい時。",
+  p: "あなたは学校の事務に慣れた[教頭]です。\n[保護者向けの学校だより]をWord形式で作ってください。\nA4 1枚、見出し・本文・箇条書き・表(日程)を使い、印刷してそのまま配れる体裁にしてください。\n\n【内容】\n[ここに書く]",
+  tip: "「Word形式(.docx)で」と頼むと、ファイルとしてダウンロードできます。Googleドキュメントで作ってもらうこともできます。フォントや余白は、出力後に自分で整えます。" },
+{ c: "office", s: "小中", n: 1, t: "学習指導案のひな形をWordで", w: "指導案の枠と下書きを、先に作っておきたい時。",
+  p: "あなたは指導案づくりに慣れた[小学校]の教員です。\n[5年・算数・小数のかけ算]の学習指導案(細案)を、Word形式で作ってください。\n単元の目標、本時のねらい、展開(導入・展開・まとめ)、評価規準、板書計画の欄を表で作り、できるところは下書きを入れてください。",
+  tip: "学校や地域の様式がある時は、その見出しを貼って「この様式で」と頼みます。" },
+{ c: "office", s: "小中", n: 1, t: "点数の集計表(関数つき)をExcelで", w: "平均や合計を、自動で出す表がほしい時。",
+  p: "[小テスト5回分]の点数を入力すると、平均点・最高点・合計が自動で出るExcelの表を作ってください。\n列は[出席番号・名前の欄・テスト1〜5・合計・平均]とし、平均が[60点]未満のセルに色が付くようにしてください。\nサンプルは架空のデータ[5人分]で入れてください。",
+  tip: "実際の児童生徒の名前や成績は、AIに貼りません。表の形だけ作ってもらい、データは自分で入れます。" },
+{ c: "office", s: "小中", n: 1, t: "座席表・班づくりの表をExcelで", w: "座席替えや班づくりを、条件に合わせて整理したい時。",
+  p: "[40人学級]の座席替えの表をExcelで作ってください。\n「前の席にしたい人」「離したい組み合わせ」を入力する欄と、条件に合わせて並べる手順(関数や並べ替え)を、初心者にも分かる言葉で教えてください。\n個人名は使わず、出席番号で扱う形にしてください。" },
+{ c: "office", s: "小中", n: 1, t: "提出物・出席の管理表をExcelで", w: "未提出の人数と対象を、ひと目で見たい時。",
+  p: "[35人]の提出物を管理するExcelの表を作ってください。\n提出済みは「○」、未提出は空欄とし、未提出の人数が自動で出て、未提出がある行に色が付くようにしてください。\n手順は、クリックする場所まで書いてください。" },
+{ c: "office", s: "小中", n: 1, t: "Excelの関数を教わる", w: "やりたいことは決まっているが、式が分からない時。",
+  p: "Excelで、[A列の点数が60点以上なら「合格」、未満なら「再確認」と表示する]にはどうしたらよいですか。\n使う関数、入力する式、入力する場所を、初心者にも分かるように順番に教えてください。\n式は、そのままコピーできる形で書いてください。",
+  tip: "エラーが出たら、そのメッセージを貼って「直し方を教えて」と続けます。" },
+{ c: "office", s: "中", n: 1, t: "授業スライドを作る", w: "発問と考える時間を入れた、授業用スライドの土台がほしい時。",
+  p: "あなたは授業づくりが得意な[中学校]の教員です。\n[中学2年・社会・江戸幕府]の授業で使うスライドを、Googleスライドで作ってください。\n全[10枚]で、1枚に1つの問いか1つの図だけにしてください。文字は少なめにして、発問と考える時間を入れてください。\n最後に、先生が話す内容(ノート)も付けてください。",
+  tip: "Googleスライドで開いて、ダウンロードからPowerPoint形式(.pptx)にもできます。写真や図は、あとから自分で差し替えます。" },
+{ c: "office", s: "小中", n: 1, t: "保護者会・研修のスライド", w: "短い時間で、要点が伝わるスライドを作りたい時。",
+  p: "あなたは[学年主任]です。\n[保護者会]で[15分]話す内容を、Googleスライドで[8枚]のスライドにしてください。\n学年の様子、これからの予定、家庭へのお願いの順に並べ、1枚に入れる言葉は50字以内にしてください。\n不安をあおらず、安心できる言い方にしてください。",
+  tip: "PowerPoint形式が必要な時は、Googleスライドで開いて、ダウンロードから変換します。" },
+
+{ c: "app", s: "小中", n: 1, t: "授業で使うルーレット", w: "発表者決めや、ゲームの順番決めに使うWebページがほしい時。",
+  p: "あなたは教育向けのWebアプリを作るエンジニアです。\n授業で使う[ルーレット]のWebページを、1つのHTMLファイルで作ってください。\n項目を自由に書き換えられ、大きなボタンで回せて、教室のスクリーンで見やすい大きな文字にしてください。\n作ったあと、使い方を初心者向けに3行で教えてください。",
+  tip: "入力欄のメニューから「Canvas」を選んでから頼むと、その場で動かして試せます。個人名は入れず、番号などで使うと安心です。共有リンクは、リンクを知っている人が内容を見たり変更したりできるため、必要な時だけ作ります。" },
+{ c: "app", s: "小", n: 1, t: "計算・漢字のドリルアプリ", w: "朝の時間や隙間時間に、1人で取り組めるドリルを用意したい時。",
+  p: "[小学3年生]向けの[かけ算]のドリルアプリを、1つのHTMLファイルで作ってください。\nランダムに10問出題し、答えを入力すると○×が出て、最後に点数が出るようにしてください。\n間違えた問題だけをもう一度解けるボタンを付け、明るくやさしいデザインにしてください。" },
+{ c: "app", s: "小中", n: 1, t: "4択クイズアプリ", w: "授業の導入クイズを、そのままゲームのようにしたい時。",
+  p: "次の問題を使って、4択クイズのWebページを1つのHTMLファイルで作ってください。\n選ぶと正解・不正解と解説が出て、最後に点数が分かるようにしてください。\n\n【問題と正解と解説】\n[ここに貼り付け(「授業の導入とクイズを作る」の出力が使えます)]" },
+{ c: "app", s: "小中", n: 1, t: "座席くじ・班分けアプリ", w: "くじ引きの手間をなくし、結果を大きく見せたい時。",
+  p: "座席くじ(班分け)をするWebページを、1つのHTMLファイルで作ってください。\n人数を入力すると、[6つの班]にランダムに振り分けて、番号だけを表示します。\nもう一度押すと組み替わり、結果を画面で大きく見せられるようにしてください。" },
+{ c: "app", s: "小中", n: 1, t: "授業中の簡単な投票と棒グラフ", w: "挙手の代わりに、その場で結果を見せたい時。",
+  p: "授業で使う簡単な投票ページを、1つのHTMLファイルで作ってください。\n選択肢を3〜5個入力でき、押すとその場で棒グラフに反映されるようにしてください。\n投票結果は端末に保存せず、画面を閉じると消える仕組みにしてください。",
+  tip: "このページは1台の端末の中だけで動きます。みんなの端末から集める時は、学校で使ってよいアンケートツールを使います。" },
+{ c: "app", s: "小中", n: 1, t: "スプレッドシートの自動化(GAS)", w: "毎回の目視確認を、自動で色づけなどにまかせたい時。",
+  p: "Googleスプレッドシートで、[A列に入力された提出日が過ぎているのに、B列が空欄の行を、赤く塗る]仕組みを作りたいです。\nGoogle Apps Scriptを使い、コードと、コピーして貼る手順を、初心者向けに順番に教えてください。\nできることと、できないことも、先に教えてください。",
+  tip: "試す時は、コピーしたシートで行います。個人情報の入った本物のシートで、いきなり動かさないでください。" },
+{ c: "app", s: "小中", n: 1, t: "作る前にAIから質問してもらう", w: "プログラミング経験がなく、何をどう頼めばよいか分からない時。",
+  p: "私は[小学校]の教員で、プログラミングの経験はありません。\n[授業の最初に使えるタイマー]のようなものを作りたいです。\n作る前に、あなたから私に質問を5つしてください。私が答えたあとで、1つのHTMLファイルで作ってください。",
+  tip: "「先に質問してもらう」と、イメージのずれが減ります。" },
+
+{ c: "skill", s: "小中", n: 1, t: "先に質問してもらってから作る", w: "どんな依頼でも、出来上がりのずれを減らしたい時。",
+  p: "これから[保護者向けの学年だより]を作りたいです。\nいきなり作らず、まず私に必要な質問を[5つ]してください。私が答えたあとで、下書きを作ってください。\n分からないことは、推測で書かず、質問してください。",
+  tip: "どんな依頼にも使える、いちばん効く一言です。" },
+{ c: "skill", s: "小中", n: 1, t: "自分の文体で書いてもらう", w: "AIの文章が、自分の言葉づかいと違って使いにくい時。",
+  p: "次は私が過去に書いた学級通信です。文の長さ、言葉づかい、あたたかさの出し方を読み取ってください。\n\n【文例】\n[ここに貼り付け]\n\nこの文体で、次の内容の学級通信を書いてください。\n\n【内容】\n[ここに書く]",
+  tip: "文例に氏名が入っている場合は、消してから貼ります。" },
+{ c: "skill", s: "中", n: 1, t: "資料を読ませてクイズにする", w: "資料に書いてあることだけで、確認問題を作りたい時。",
+  p: "添付の資料(または、貼り付けた文章)だけをもとに、[中学生]向けの確認クイズを[5問]作ってください。\n資料に書かれていないことは使わず、各問に、資料のどの部分が根拠かを付けてください。",
+  tip: "資料だけをもとに答えるNotebookLMなどを使うと、間違いが減ります。" },
+{ c: "skill", s: "小中", n: 1, t: "間違いを確かめる", w: "AIの出力を、そのまま使うのが不安な時。",
+  p: "あなたが今出した内容のうち、事実の確認が必要な箇所(日付、数字、人名、法律や制度)に印を付けて、一覧にしてください。\n確かめ方も、1つずつ教えてください。",
+  tip: "AIは、もっともらしい間違いを書くことがあります。公的な情報は、必ず元の資料で確認します。" },
+{ c: "skill", s: "小中", n: 1, t: "よく使う依頼を保存して使い回す", w: "毎回同じ条件を貼るのが面倒な時。",
+  p: "これから、[通知表の所見の下書き]を何度も頼みます。\n毎回同じ条件で作れるように、あなたへの指示文を1つにまとめてください。\n私が変えるのは[児童の様子]だけです。その部分は[ ]で示してください。",
+  tip: "出てきた指示文を、GeminiのGem(自分専用のAI)に登録すると、毎回貼らずに使えます。" },
+{ c: "skill", s: "小中", n: 1, t: "板書の写真から振り返りを作る", w: "今日の板書を、次の授業の最初の振り返りにつなげたい時。",
+  p: "添付は、今日の授業の板書の写真です。\n書かれている内容を文字にして整理し、次の授業の最初に使える[3分の振り返り]を作ってください。",
+  tip: "児童生徒の顔や名前が写っていない写真だけを使います。" }
+];
+
+var state = { cat: "all", school: "all", q: "" };
+var grid = document.getElementById("grid");
+var catsEl = document.getElementById("cats");
+
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function hi(s) { return esc(s).replace(/\[([^\]\n]+)\]/g, function (m) { return "<mark>" + m + "</mark>"; }); }
+function catName(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name; return ""; }
+
+function schoolLabel(s) { return s === "小" ? "小学校向け" : s === "中" ? "中学校向け" : "小・中どちらも"; }
+
+function card(item, idx) {
+  var h = '<article class="card"><div class="meta"><span>' + esc(catName(item.c)) + '</span><span class="tag">' + schoolLabel(item.s) + '</span>' + (item.n ? '<span class="tag new">追加</span>' : '') + '</div>';
+  h += '<h3>' + esc(item.t) + '</h3>';
+  h += '<p class="when"><b>こんな時に:</b>' + esc(item.w) + (item.save ? ' <b>時短効果:</b>' + esc(item.save) + '。' : '') + '</p>';
+  h += '<pre class="p">' + hi(item.p) + '</pre>';
+  h += '<div class="row"><button class="copy" type="button" data-i="' + idx + '" aria-live="polite">コピーする</button>';
+  if (item.tip) h += '<p class="tip"><b>コツ:</b>' + esc(item.tip) + '</p>';
+  h += '</div>';
+  if (item.adv) {
+    h += '<details class="adv"><summary>慣れてきたら:深津式・Google推奨形式</summary>';
+    for (var j = 0; j < item.adv.length; j++) {
+      h += '<h4>' + esc(item.adv[j].n) + '</h4><pre class="p">' + hi(item.adv[j].p) + '</pre>';
+      h += '<div class="row" style="margin-top:8px"><button class="copy sm" type="button" data-i="' + idx + '" data-a="' + j + '" aria-live="polite">コピーする</button></div>';
+    }
+    h += '</details>';
+  }
+  return h + '</article>';
+}
+
+function render() {
+  var q = state.q.trim().toLowerCase();
+  var out = [], n = 0;
+  for (var i = 0; i < P.length; i++) {
+    var it = P[i];
+    if (state.cat !== "all" && it.c !== state.cat) continue;
+    if (state.school !== "all" && it.s !== "小中" && it.s !== state.school) continue;
+    if (q && (it.t + it.w + it.p + catName(it.c)).toLowerCase().indexOf(q) < 0) continue;
+    out.push(card(it, i)); n++;
+  }
+  grid.innerHTML = out.join("");
+  document.getElementById("count").textContent = n + "件のプロンプト";
+  document.getElementById("empty").hidden = n > 0;
+}
+
+function renderCats() {
+  var h = '<button type="button" data-cat="all" aria-pressed="' + (state.cat === "all") + '">すべて</button>';
+  for (var i = 0; i < CATS.length; i++) h += '<button type="button" data-cat="' + CATS[i].id + '" aria-pressed="' + (state.cat === CATS[i].id) + '">' + CATS[i].name + '</button>';
+  catsEl.innerHTML = h;
+}
+
+function fallbackSelect(node) {
+  try { var r = document.createRange(); r.selectNodeContents(node); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); return document.execCommand("copy"); } catch (e) { return false; }
+}
+function flash(btn, msg) {
+  var old = btn.getAttribute("data-label") || btn.textContent;
+  btn.setAttribute("data-label", old);
+  btn.textContent = msg; btn.classList.add("done");
+  setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1800);
+}
+function doCopy(text, btn, node) {
+  var ok = function () { flash(btn, "コピーしました ✓"); };
+  var ng = function () { var done = node ? fallbackSelect(node) : false; flash(btn, done ? "コピーしました ✓" : "選択しました。長押し/Ctrl+Cでコピー"); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, ng); else ng();
+  } catch (e) { ng(); }
+}
+
+grid.addEventListener("click", function (e) {
+  var b = e.target.closest("button.copy"); if (!b) return;
+  var it = P[+b.getAttribute("data-i")];
+  var a = b.getAttribute("data-a");
+  var text = a === null ? it.p : it.adv[+a].p;
+  var pres = b.closest("article").querySelectorAll("pre.p");
+  doCopy(text, b, pres[a === null ? 0 : +a + 1]);
+});
+catsEl.addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  state.cat = b.getAttribute("data-cat"); renderCats(); render();
+});
+document.querySelector(".seg").addEventListener("click", function (e) {
+  var b = e.target.closest("button"); if (!b) return;
+  state.school = b.getAttribute("data-school");
+  var all = document.querySelectorAll(".seg button");
+  for (var i = 0; i < all.length; i++) all[i].setAttribute("aria-pressed", all[i] === b ? "true" : "false");
+  render();
+});
+document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+var chipBoxes = document.querySelectorAll("[data-copy-chips]");
+for (var k = 0; k < chipBoxes.length; k++) chipBoxes[k].addEventListener("click", function (e) {
+  var b = e.target.closest("button.chip"); if (!b) return;
+  var t = b.textContent;
+  var finish = function (m) { var old = b.getAttribute("data-label") || t; b.setAttribute("data-label", old); b.textContent = m; setTimeout(function () { b.textContent = old; }, 1500); };
+  try { navigator.clipboard.writeText(t).then(function () { finish("コピーしました ✓"); }, function () { finish("コピーできませんでした"); }); } catch (err) { finish("コピーできませんでした"); }
+});
+
+renderCats(); render();
+</script>
+
+</body></html>
