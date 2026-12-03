@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartShrink - 画像・PDFサイズ縮小ツール</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- PDF.js (PDFレンダリング用) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- jsPDF (PDF再生成用) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- ヘッダー -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <div class="bg-brand-600 text-white p-2 rounded-xl shadow-sm">
+                    <i data-lucide="minimize-2" class="w-5 h-5"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-slate-900">SmartShrink</span>
+                <span class="hidden sm:inline-block text-xs font-medium bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">ローカル完結・安全圧縮</span>
+            </div>
+            <div class="text-xs text-slate-500 flex items-center gap-1">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+                <span>サーバー送信なし</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
+        
+        <!-- タイトル＆説明 -->
+        <div class="text-center space-y-2">
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">画像・PDFのファイルサイズを瞬時に縮小</h1>
+            <p class="text-sm sm:text-base text-slate-600">ドラッグ＆ドロップでファイルを追加し、3段階の圧縮レベルから選ぶだけです。</p>
+        </div>
+
+        <!-- 圧縮レベル選択カード -->
+        <section class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200/80 space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="sliders" class="w-4 h-4 text-brand-600"></i>
+                    1. 圧縮レベルを選択
+                </h2>
+                <span id="current-level-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">標準バランス</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="level-selector">
+                <!-- レベル1: 高画質（弱圧縮） -->
+                <button type="button" data-level="low" class="level-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-brand-300 transition-all duration-200 focus:outline-none relative group">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-slate-900">高画質（弱圧縮）</span>
+                        <span class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center indicator">
+                            <span class="w-2 h-2 rounded-full bg-brand-600 hidden dot"></span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">見た目や文字の鮮明さを最優先。容量を少しだけ減らしたい時に。</p>
+                </button>
+
+                <!-- レベル2: 標準バランス（中圧縮） - デフォルト選択 -->
+                <button type="button" data-level="medium" class="level-btn text-left p-4 rounded-xl border-2 border-brand-600 bg-brand-50/30 transition-all duration-200 focus:outline-none relative group">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-brand-900">標準バランス</span>
+                        <span class="w-4 h-4 rounded-full border-2 border-brand-600 flex items-center justify-center indicator">
+                            <span class="w-2 h-2 rounded-full bg-brand-600 dot"></span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">画質とファイルサイズの黄金比。メール添付やWebアップロードに最適。</p>
+                </button>
+
+                <!-- レベル3: 超軽量（強圧縮） -->
+                <button type="button" data-level="high" class="level-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-brand-300 transition-all duration-200 focus:outline-none relative group">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-bold text-slate-900">超軽量（強圧縮）</span>
+                        <span class="w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center indicator">
+                            <span class="w-2 h-2 rounded-full bg-brand-600 hidden dot"></span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 leading-relaxed">サイズ削減を最優先。厳しい容量制限をクリアしたい時に。</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- ドロップゾーン -->
+        <section>
+            <div id="drop-zone" class="bg-white border-2 border-dashed border-slate-300 hover:border-brand-500 hover:bg-brand-50/20 rounded-2xl p-8 sm:p-12 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center space-y-4">
+                <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center shadow-inner">
+                    <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+                </div>
+                <div class="space-y-1">
+                    <p class="text-base sm:text-lg font-bold text-slate-800">ここにファイルをドロップ、またはクリックして選択</p>
+                    <p class="text-xs sm:text-sm text-slate-500">対応形式: JPEG, PNG, WebP, PDF（複数ファイル同時対応）</p>
+                </div>
+                <input type="file" id="file-input" class="hidden" multiple accept="image/jpeg,image/png,image/webp,application/pdf">
+            </div>
+        </section>
+
+        <!-- アクションバー＆結果リスト（ファイル追加後に表示） -->
+        <section id="results-section" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-slate-800">処理結果一覧</span>
+                    <span id="file-count" class="text-xs font-bold bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-full">0件</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="recompress-btn" class="px-3.5 py-2 text-xs font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 rounded-xl transition flex items-center gap-1.5">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        選択中のレベルで再圧縮
+                    </button>
+                    <button type="button" id="clear-all-btn" class="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition flex items-center gap-1.5">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        すべてクリア
+                    </button>
+                </div>
+            </div>
+
+            <!-- ファイルカードコンテナ -->
+            <div id="file-list" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- 通知トースト (alert代替) -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- フッター -->
+    <footer class="border-t border-slate-200 bg-white py-6 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center text-xs text-slate-500">
+            すべての処理はお使いのブラウザ内で実行されます。画像やPDFが外部サーバーにアップロードされることはありません。
+        </div>
+    </footer>
+
+    <script>
+        // アイコンの初期化
+        lucide.createIcons();
+
+        // PDF.js ワーカーの設定
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        // 圧縮プリセット定義（3段階）
+        const COMPRESSION_LEVELS = {
+            low: {
+                label: '高画質（弱圧縮）',
+                imgMaxDimension: 2560, // 長辺最大2560px
+                imgQuality: 0.85,      // JPEG品質 85%
+                pdfScale: 1.8,         // PDFレンダリング解像度倍率
+                pdfQuality: 0.80       // PDF内画像JPEG品質
+            },
+            medium: {
+                label: '標準バランス',
+                imgMaxDimension: 1600, // 長辺最大1600px
+                imgQuality: 0.68,      // JPEG品質 68%
+                pdfScale: 1.3,         // PDFレンダリング解像度倍率
+                pdfQuality: 0.60       // PDF内画像JPEG品質
+            },
+            high: {
+                label: '超軽量（強圧縮）',
+                imgMaxDimension: 1024, // 長辺最大1024px
+                imgQuality: 0.45,      // JPEG品質 45%
+                pdfScale: 0.9,         // PDFレンダリング解像度倍率
+                pdfQuality: 0.40       // PDF内画像JPEG品質
+            }
+        };
+
+        // アプリケーション状態
+        let currentLevel = 'medium';
+        let uploadedFiles = []; // { id, file, status, resultBlob, resultSize, error }
+
+        // DOM要素
+        const levelButtons = document.querySelectorAll('.level-btn');
+        const currentLevelBadge = document.getElementById('current-level-badge');
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('file-input');
+        const resultsSection = document.getElementById('results-section');
+        const fileList = document.getElementById('file-list');
+        const fileCount = document.getElementById('file-count');
+        const recompressBtn = document.getElementById('recompress-btn');
+        const clearAllBtn = document.getElementById('clear-all-btn');
+
+        /**
+         * トースト通知を表示（alertの代替）
+         */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-rose-600' : 'bg-slate-800';
+            toast.className = `${bgColor} text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        /**
+         * バイト数を読みやすい単位に変換
+         */
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        /**
+         * 圧縮レベルボタンのUI更新とイベント設定
+         */
+        levelButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const selected = btn.dataset.level;
+                if (currentLevel === selected) return;
+                currentLevel = selected;
+                currentLevelBadge.textContent = COMPRESSION_LEVELS[selected].label;
+
+                // ボタンのスタイル切り替え
+                levelButtons.forEach(b => {
+                    const isSelected = b.dataset.level === selected;
+                    const title = b.querySelector('span.font-bold');
+                    const indicator = b.querySelector('.indicator');
+                    const dot = b.querySelector('.dot');
+
+                    if (isSelected) {
+                        b.classList.add('border-brand-600', 'bg-brand-50/30');
+                        b.classList.remove('border-slate-200');
+                        title.classList.add('text-brand-900');
+                        title.classList.remove('text-slate-900');
+                        indicator.classList.add('border-brand-600');
+                        indicator.classList.remove('border-slate-300');
+                        dot.classList.remove('hidden');
+                    } else {
+                        b.classList.remove('border-brand-600', 'bg-brand-50/30');
+                        b.classList.add('border-slate-200');
+                        title.classList.remove('text-brand-900');
+                        title.classList.add('text-slate-900');
+                        indicator.classList.remove('border-brand-600');
+                        indicator.classList.add('border-slate-300');
+                        dot.classList.add('hidden');
+                    }
+                });
+
+                // すでにファイルがある場合は自動で再圧縮を実行
+                if (uploadedFiles.length > 0) {
+                    recompressAll();
+                }
+            });
+        });
+
+        /**
+         * ドラッグ＆ドロップおよびファイル選択の設定
+         */
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-brand-500', 'bg-brand-50/40');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-brand-500', 'bg-brand-50/40');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-brand-500', 'bg-brand-50/40');
+            if (e.dataTransfer.files.length > 0) {
+                handleFiles(e.dataTransfer.files);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFiles(e.target.files);
+                fileInput.value = ''; // 同じファイルの再選択を許可
+            }
+        });
+
+        /**
+         * 追加されたファイルの検証とキューへの登録
+         */
+        function handleFiles(files) {
+            const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+            let addedCount = 0;
+
+            Array.from(files).forEach(file => {
+                if (!validTypes.includes(file.type)) {
+                    showToast(`未対応の形式です: ${file.name}`, 'error');
+                    return;
+                }
+
+                const item = {
+                    id: crypto.randomUUID(),
+                    file: file,
+                    status: 'processing', // processing | done | error
+                    resultBlob: null,
+                    resultSize: 0,
+                    outputName: getCompressedFileName(file.name, file.type),
+                    error: null
+                };
+
+                uploadedFiles.unshift(item);
+                addedCount++;
+                renderFileList();
+                processSingleFile(item);
+            });
+
+            if (addedCount > 0) {
+                resultsSection.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * 出力ファイル名の生成
+         */
+        function getCompressedFileName(originalName, mimeType) {
+            const dotIndex = originalName.lastIndexOf('.');
+            const baseName = dotIndex !== -1 ? originalName.substring(0, dotIndex) : originalName;
+            // PNG等の画像も効率的な圧縮のためJPEG（またはWebP）に変換して出力
+            const ext = mimeType === 'application/pdf' ? 'pdf' : 'jpg';
+            return `${baseName}_shrunk.${ext}`;
+        }
+
+        /**
+         * 単一ファイルの圧縮処理振り分け
+         */
+        async function processSingleFile(item) {
+            item.status = 'processing';
+            item.outputName = getCompressedFileName(item.file.name, item.file.type);
+            updateCardUI(item);
+
+            const preset = COMPRESSION_LEVELS[currentLevel];
+
+            try {
+                let compressedBlob;
+                if (item.file.type === 'application/pdf') {
+                    compressedBlob = await compressPDF(item.file, preset);
+                } else {
+                    compressedBlob = await compressImage(item.file, preset);
+                }
+
+                item.resultBlob = compressedBlob;
+                item.resultSize = compressedBlob.size;
+                item.status = 'done';
+            } catch (err) {
+                console.error(err);
+                item.status = 'error';
+                item.error = '圧縮処理中にエラーが発生しました';
+            }
+
+            updateCardUI(item);
+        }
+
+        /**
+         * 画像ファイルの圧縮ロジック (Canvasリサイズ + JPEG品質調整)
+         */
+        function compressImage(file, preset) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        // 最大辺の制限に基づくリサイズ計算
+                        if (width > preset.imgMaxDimension || height > preset.imgMaxDimension) {
+                            if (width > height) {
+                                height = Math.round((height * preset.imgMaxDimension) / width);
+                                width = preset.imgMaxDimension;
+                            } else {
+                                width = Math.round((width * preset.imgMaxDimension) / height);
+                                height = preset.imgMaxDimension;
+                            }
+                        }
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+
+                        // 透過PNG対策：背景を白で塗りつぶす
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        canvas.toBlob((blob) => {
+                            if (blob) {
+                                resolve(blob);
+                            } else {
+                                reject(new Error('Blob生成に失敗しました'));
+                            }
+                        }, 'image/jpeg', preset.imgQuality);
+                    };
+                    img.onerror = () => reject(new Error('画像の読み込みに失敗しました'));
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => reject(new Error('ファイルの読み込みに失敗しました'));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /**
+         * PDFファイルの圧縮ロジック (PDF.jsで各ページをCanvas描画 -> 圧縮JPEG化 -> jsPDFで再構築)
+         */
+        async function compressPDF(file, preset) {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const numPages = pdfDoc.numPages;
+            const { jsPDF } = window.jspdf;
+
+            let newPdf = null;
+
+            for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+                const page = await pdfDoc.getPage(pageNum);
+                const viewport = page.getViewport({ scale: preset.pdfScale });
+
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+
+                // 白背景を確保
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                await page.render({
+                    canvasContext: ctx,
+                    viewport: viewport
+                }).promise;
+
+                // 圧縮されたJPEGデータURLを取得
+                const imgData = canvas.toDataURL('image/jpeg', preset.pdfQuality);
+
+                // 元のページサイズ(pt)を取得してPDFページを作成
+                const origViewport = page.getViewport({ scale: 1.0 });
+                const orientation = origViewport.width > origViewport.height ? 'l' : 'p';
+
+                if (pageNum === 1) {
+                    newPdf = new jsPDF({
+                        orientation: orientation,
+                        unit: 'pt',
+                        format: [origViewport.width, origViewport.height],
+                        compress: true
+                    });
+                } else {
+                    newPdf.addPage([origViewport.width, origViewport.height], orientation);
+                }
+
+                newPdf.addImage(imgData, 'JPEG', 0, 0, origViewport.width, origViewport.height, undefined, 'FAST');
+            }
+
+            return newPdf.output('blob');
+        }
+
+        /**
+         * リスト全体の再描画
+         */
+        function renderFileList() {
+            fileCount.textContent = `${uploadedFiles.length}件`;
+            fileList.innerHTML = '';
+
+            if (uploadedFiles.length === 0) {
+                resultsSection.classList.add('hidden');
+                return;
+            }
+
+            uploadedFiles.forEach(item => {
+                const card = document.createElement('div');
+                card.id = `card-${item.id}`;
+                card.className = 'bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all';
+                fileList.appendChild(card);
+                updateCardUI(item);
+            });
+        }
+
+        /**
+         * 個別カードのUI更新
+         */
+        function updateCardUI(item) {
+            const card = document.getElementById(`card-${item.id}`);
+            if (!card) return;
+
+            const isPdf = item.file.type === 'application/pdf';
+            const iconName = isPdf ? 'file-text' : 'image';
+            const iconColor = isPdf ? 'text-rose-600 bg-rose-50' : 'text-sky-600 bg-sky-50';
+            const origSizeStr = formatBytes(item.file.size);
+
+            let statusHtml = '';
+            let actionHtml = '';
+
+            if (item.status === 'processing') {
+                statusHtml = `
+                    <div class="flex items-center gap-2 text-xs font-medium text-brand-600">
+                        <svg class="animate-spin h-4 w-4 text-brand-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span>圧縮処理中...</span>
+                    </div>
+                `;
+            } else if (item.status === 'error') {
+                statusHtml = `<span class="text-xs font-medium text-rose-600">${item.error}</span>`;
+            } else if (item.status === 'done') {
+                const newSizeStr = formatBytes(item.resultSize);
+                const diffPercent = Math.round(((item.file.size - item.resultSize) / item.file.size) * 100);
+                
+                // サイズが縮小できたか判定
+                const badgeClass = diffPercent > 0 
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+                const badgeText = diffPercent > 0 
+                    ? `-${diffPercent}% 削減` 
+                    : `+${Math.abs(diffPercent)}% (元ファイルが既に最適化済)`;
+
+                statusHtml = `
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-slate-400 line-through">${origSizeStr}</span>
+                        <i data-lucide="arrow-right" class="w-3 h-3 text-slate-400"></i>
+                        <span class="font-bold text-slate-900 text-sm">${newSizeStr}</span>
+                        <span class="px-2 py-0.5 rounded-full font-semibold border ${badgeClass}">${badgeText}</span>
+                    </div>
+                `;
+
+                actionHtml = `
+                    <button type="button" onclick="downloadFile('${item.id}')" class="w-full sm:w-auto px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>保存</span>
+                    </button>
+                `;
+            }
+
+            card.innerHTML = `
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-10 h-10 rounded-xl ${iconColor} flex items-center justify-center shrink-0">
+                        <i data-lucide="${iconName}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0 space-y-1">
+                        <p class="text-sm font-bold text-slate-800 truncate" title="${item.file.name}">${item.file.name}</p>
+                        ${statusHtml}
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    ${actionHtml}
+                    <button type="button" onclick="removeFile('${item.id}')" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition" title="削除">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `;
+
+            lucide.createIcons({ root: card });
+        }
+
+        /**
+         * 個別ファイルのダウンロード
+         */
+        window.downloadFile = function(id) {
+            const item = uploadedFiles.find(f => f.id === id);
+            if (!item || !item.resultBlob) return;
+
+            const url = URL.createObjectURL(item.resultBlob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = item.outputName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        };
+
+        /**
+         * 個別ファイルの削除
+         */
+        window.removeFile = function(id) {
+            uploadedFiles = uploadedFiles.filter(f => f.id !== id);
+            renderFileList();
+        };
+
+        /**
+         * すべてのファイルを現在のレベルで再圧縮
+         */
+        function recompressAll() {
+            uploadedFiles.forEach(item => {
+                processSingleFile(item);
+            });
+            showToast(`「${COMPRESSION_LEVELS[currentLevel].label}」で再圧縮を実行しました`);
+        }
+
+        recompressBtn.addEventListener('click', recompressAll);
+
+        clearAllBtn.addEventListener('click', () => {
+            uploadedFiles = [];
+            renderFileList();
+        });
+    </script>
+</body>
+</html>

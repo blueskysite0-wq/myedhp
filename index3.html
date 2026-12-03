@@ -1131,7 +1131,7 @@
       10: { title: "ロケットが一番エネルギーを使う瞬間", desc: "ロケットが一番大きなエネルギーを使うのは、地面を離れる最初の数メートル。最初の一歩が一番重いけれど、踏み出せば挑戦はもう半分成功です。" }
     };
 
-    // yume1.png〜yume9.png は確定登録。yume10 以降は画像を検出して自動追加（拡張子は png / jpg / jpeg に対応）
+    // yume1.jpg〜yume9.jpg は確定登録。yume10 以降は画像を検出して自動追加（拡張子は png / jpg / jpeg に対応）
     const storiesData = Array.from({ length: 9 }, (_, i) => i + 1).map(n => ({
       id: `yume${n}`,
       sortKey: n,
@@ -1139,8 +1139,8 @@
       title: storyMeta[n].title,
       desc: storyMeta[n].desc,
       note: storyMeta[n].note || "",
-      largeImg: `yume/yume${n}.png`,
-      thumbImg: `yume/yume${n}.png`,
+      largeImg: `yume/yume${n}.jpg`,
+      thumbImg: `yume/yume${n}small.jpg`,
       isLatest: false
     }));
 
@@ -1365,7 +1365,15 @@
     // =========================================================================
     // yume フォルダの新しい画像（yume10.png〜）と yumespeech フォルダを自動検出
     // =========================================================================
-    function imageExists(url) {
+    async function imageExists(url) {
+      if (window.location.protocol !== 'file:') {
+        try {
+          const res = await fetch(url, { method: 'HEAD' });
+          return res.ok;
+        } catch (e) {
+          return false;
+        }
+      }
       return new Promise((resolve) => {
         const img = new Image();
         img.onload = () => resolve(true);
@@ -1375,11 +1383,11 @@
     }
 
     async function findFirstExisting(base) {
-      for (const ext of ['png', 'jpg', 'jpeg']) {
-        const url = `${base}.${ext}`;
-        if (await imageExists(url)) return url;
-      }
-      return "";
+      const exts = ['png', 'jpg', 'jpeg'];
+      const hits = await Promise.all(
+        exts.map(ext => imageExists(`${base}.${ext}`).then(ok => ok ? `${base}.${ext}` : ''))
+      );
+      return hits.find(Boolean) || "";
     }
 
     async function probeNewStories() {
@@ -1390,7 +1398,10 @@
 
       const found = (await Promise.all(nums.map(async (n) => {
         const id = `yume${n}`;
-        const url = await findFirstExisting(`yume/${id}`);
+        const [url, smallUrl] = await Promise.all([
+          findFirstExisting(`yume/${id}`),
+          findFirstExisting(`yume/${id}small`)
+        ]);
         if (!url) return null;
         const speech = await findSpeechText(id);
         return {
@@ -1401,7 +1412,7 @@
           desc: (storyMeta[n] && storyMeta[n].desc) || `心に火をつけるお話 第${n}話のポスターです。画像をクリックして拡大表示や印刷ができます。`,
           note: (storyMeta[n] && storyMeta[n].note) || "",
           largeImg: url,
-          thumbImg: url,
+          thumbImg: smallUrl || url,
           isLatest: false,
           speechText: speech
         };
