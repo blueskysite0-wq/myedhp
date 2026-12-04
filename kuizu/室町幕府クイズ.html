@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>室町幕府クイズ｜南北朝・応仁の乱・金閣銀閣</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fff6e0;
+        --bg-soft: #ffedb8;
+        --card: #ffffff;
+        --ink: #3d2c12;
+        --ink-soft: #7a6748;
+        --gold: #e8a812;
+        --gold-dark: #b97e06;
+        --vermilion: #e4572e;
+        --teal: #0e9594;
+        --teal-dark: #0a6e6d;
+        --sky: #3aa7d6;
+        --good: #1d9e57;
+        --good-bg: #e2f7e9;
+        --bad: #d64545;
+        --bad-bg: #fdeaea;
+        --line: #f0d48a;
+        --shadow: 0 6px 0 rgba(185, 126, 6, .25);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #221a0d;
+          --bg-soft: #33270f;
+          --card: #2f2513;
+          --ink: #fdf3d8;
+          --ink-soft: #d8c491;
+          --gold: #f2b824;
+          --gold-dark: #f2b824;
+          --vermilion: #ff7a52;
+          --teal: #2ec4c3;
+          --teal-dark: #5fd6d5;
+          --sky: #6ec3e8;
+          --good: #4ade80;
+          --good-bg: #173d26;
+          --bad: #ff8080;
+          --bad-bg: #472020;
+          --line: #5c4a22;
+          --shadow: 0 6px 0 rgba(0, 0, 0, .45);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 20px 16px 56px;
+      }
+      /* ---------- start screen ---------- */
+      .start-card {
+        background: var(--card);
+        border: 3px solid var(--line);
+        border-radius: 28px;
+        padding: 34px 24px 30px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        margin-top: 18px;
+      }
+      .start-badge {
+        display: inline-block;
+        background: var(--vermilion);
+        color: #fff;
+        font-weight: 800;
+        font-size: .95rem;
+        padding: 6px 18px;
+        border-radius: 999px;
+        letter-spacing: .06em;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 7vw, 2.7rem);
+        font-weight: 800;
+        margin: 16px 0 6px;
+        line-height: 1.25;
+      }
+      h1 .accent { color: var(--gold-dark); }
+      .start-sub {
+        font-size: 1.05rem;
+        color: var(--ink-soft);
+        margin: 0 0 8px;
+        font-weight: 700;
+      }
+      .start-topics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin: 18px 0 24px;
+        padding: 0;
+        list-style: none;
+      }
+      .start-topics li {
+        background: var(--bg-soft);
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-size: .92rem;
+        font-weight: 700;
+      }
+      .big-btn {
+        display: inline-block;
+        width: 100%;
+        max-width: 420px;
+        min-height: 64px;
+        border: none;
+        border-radius: 999px;
+        background: var(--vermilion);
+        color: #fff;
+        font-family: inherit;
+        font-size: 1.35rem;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 6px 0 #b23a1d;
+        transition: transform .08s ease, box-shadow .08s ease;
+        padding: 14px 24px;
+      }
+      .big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b23a1d; }
+      .big-btn.teal { background: var(--teal); box-shadow: 0 6px 0 var(--teal-dark); }
+      .big-btn.teal:active { box-shadow: 0 2px 0 var(--teal-dark); }
+      .start-note { margin: 16px 0 0; font-size: .92rem; color: var(--ink-soft); }
+      /* ---------- quiz ---------- */
+      .hud { margin-top: 6px; }
+      .hud-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+      .hud-score { color: var(--gold-dark); white-space: nowrap; }
+      .progress {
+        height: 18px;
+        background: var(--bg-soft);
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 10px 0 20px;
+      }
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: repeating-linear-gradient(45deg, var(--gold) 0 14px, #f5bc2e 14px 28px);
+        border-radius: 999px;
+        transition: width .45s ease;
+      }
+      .q-card {
+        background: var(--card);
+        border: 3px solid var(--line);
+        border-radius: 28px;
+        padding: 26px 22px 24px;
+        box-shadow: var(--shadow);
+      }
+      .q-tag {
+        display: inline-block;
+        background: var(--teal);
+        color: #fff;
+        font-weight: 800;
+        font-size: .9rem;
+        padding: 4px 14px;
+        border-radius: 999px;
+        margin-bottom: 12px;
+      }
+      @media (prefers-color-scheme: dark) { .q-tag { color: #062b2b; } }
+      .q-text {
+        font-size: clamp(1.25rem, 4.6vw, 1.55rem);
+        font-weight: 800;
+        line-height: 1.5;
+        margin: 0 0 22px;
+      }
+      .choices { display: grid; gap: 12px; }
+      .choice-btn {
+        width: 100%;
+        min-height: 60px;
+        text-align: left;
+        font-family: inherit;
+        font-size: 1.12rem;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--bg);
+        border: 3px solid var(--line);
+        border-radius: 18px;
+        padding: 12px 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: transform .08s ease, border-color .15s ease, background .15s ease;
+      }
+      .choice-btn .mark {
+        flex: 0 0 auto;
+        width: 34px; height: 34px;
+        border-radius: 50%;
+        background: var(--card);
+        border: 2px solid var(--line);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        color: var(--gold-dark);
+        font-size: 1rem;
+      }
+      .choice-btn:not(:disabled):hover { border-color: var(--gold); transform: translateY(-2px); }
+      .choice-btn:disabled { cursor: default; opacity: 1; }
+      .choice-btn.is-correct {
+        background: var(--good-bg);
+        border-color: var(--good);
+      }
+      .choice-btn.is-correct .mark { background: var(--good); border-color: var(--good); color: #fff; }
+      .choice-btn.is-wrong {
+        background: var(--bad-bg);
+        border-color: var(--bad);
+      }
+      .choice-btn.is-wrong .mark { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .choice-btn.is-dim { opacity: .55; }
+      .feedback {
+        margin-top: 20px;
+        border-radius: 18px;
+        padding: 18px;
+        display: none;
+      }
+      .feedback.show { display: block; }
+      .feedback.good { background: var(--good-bg); border: 2px dashed var(--good); }
+      .feedback.bad { background: var(--bad-bg); border: 2px dashed var(--bad); }
+      .feedback-title { font-size: 1.3rem; font-weight: 800; margin: 0 0 6px; }
+      .feedback.good .feedback-title { color: var(--good); }
+      .feedback.bad .feedback-title { color: var(--bad); }
+      .feedback-text { margin: 0; font-size: 1rem; }
+      .feedback-text .lyric {
+        display: block;
+        margin-top: 8px;
+        font-weight: 700;
+        color: var(--ink-soft);
+        font-size: .95rem;
+      }
+      .next-area { margin-top: 20px; text-align: center; display: none; }
+      .next-area.show { display: block; }
+      /* ---------- result ---------- */
+      .result-card {
+        background: var(--card);
+        border: 3px solid var(--line);
+        border-radius: 28px;
+        padding: 32px 22px 28px;
+        text-align: center;
+        box-shadow: var(--shadow);
+        margin-top: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .result-title { font-size: 1.5rem; font-weight: 800; margin: 0 0 4px; }
+      .result-score {
+        font-size: clamp(3rem, 14vw, 4.4rem);
+        font-weight: 800;
+        color: var(--gold-dark);
+        line-height: 1.1;
+        margin: 6px 0 2px;
+      }
+      .result-score small { font-size: 1.4rem; color: var(--ink-soft); }
+      .stars { font-size: 2.6rem; letter-spacing: .15em; line-height: 1.2; margin: 6px 0; }
+      .stars .on { color: var(--gold); }
+      .stars .off { color: var(--line); }
+      .result-msg { font-size: 1.12rem; font-weight: 700; margin: 8px 0 22px; }
+      .review { text-align: left; margin-top: 30px; }
+      .review h2 { font-size: 1.3rem; font-weight: 800; margin: 0 0 14px; text-align: center; }
+      .review-item {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 18px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+      }
+      .review-item .rq { font-weight: 800; margin: 0 0 6px; font-size: 1.02rem; }
+      .review-item .ra { margin: 0; font-size: .97rem; }
+      .review-item .ra .ok { color: var(--good); font-weight: 800; }
+      .review-item .ra .ng { color: var(--bad); font-weight: 800; }
+      .review-item .re { margin: 6px 0 0; font-size: .92rem; color: var(--ink-soft); }
+      .again-area { text-align: center; margin-top: 26px; }
+      .confetti-piece {
+        position: absolute;
+        top: -16px;
+        width: 10px; height: 16px;
+        border-radius: 2px;
+        animation: fall linear forwards;
+        pointer-events: none;
+      }
+      @keyframes fall {
+        to { transform: translateY(560px) rotate(560deg); opacity: .2; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .progress-bar, .choice-btn, .big-btn { transition: none; }
+        .confetti-piece { display: none; }
+      }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- スタート画面 -->
+      <section id="startScreen" class="start-card">
+        <span class="start-badge">れきし おんがく クイズ</span>
+        <h1>南北朝と<span class="accent">室町幕府</span>クイズ</h1>
+        <p class="start-sub">ぜんぶで 10もん！ 金閣・銀閣から応仁の乱まで、歌で覚えた歴史にちょうせんだよ。</p>
+        <ul class="start-topics">
+          <li>建武の新政</li>
+          <li>南北朝</li>
+          <li>1338年 室町幕府</li>
+          <li>足利義満と金閣</li>
+          <li>勘合貿易</li>
+          <li>土一揆</li>
+          <li>1467年 応仁の乱</li>
+          <li>東山文化と銀閣</li>
+          <li>下剋上</li>
+        </ul>
+        <button class="big-btn" id="startBtn" type="button">クイズ スタート！</button>
+        <p class="start-note">こたえは4つの中から1つえらんでね。1もんごとに解説つきだよ。</p>
+      </section>
+
+      <!-- クイズ画面 -->
+      <section id="quizScreen" hidden>
+        <div class="hud">
+          <div class="hud-row">
+            <span id="hudCount">だい 1 もん</span>
+            <span class="hud-score" id="hudScore">★ 0</span>
+          </div>
+          <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        </div>
+        <div class="q-card">
+          <span class="q-tag" id="qTag"></span>
+          <p class="q-text" id="qText"></p>
+          <div class="choices" id="choices"></div>
+          <div class="feedback" id="feedback" role="status">
+            <p class="feedback-title" id="feedbackTitle"></p>
+            <p class="feedback-text"><span id="feedbackText"></span><span class="lyric" id="feedbackLyric"></span></p>
+          </div>
+          <div class="next-area" id="nextArea">
+            <button class="big-btn teal" id="nextBtn" type="button">つぎへ すすむ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 結果画面 -->
+      <section id="resultScreen" hidden>
+        <div class="result-card" id="resultCard">
+          <p class="result-title">けっか はっぴょう！</p>
+          <p class="result-score"><span id="finalScore">0</span><small> / 10 てん</small></p>
+          <p class="stars" id="finalStars" aria-label="星評価"></p>
+          <p class="result-msg" id="finalMsg"></p>
+          <div class="again-area">
+            <button class="big-btn" id="againBtn" type="button">もう一度 あそぶ</button>
+          </div>
+        </div>
+        <div class="review">
+          <h2>全問題の ふりかえり</h2>
+          <div id="reviewList"></div>
+        </div>
+        <div class="again-area">
+          <button class="big-btn" id="againBtn2" type="button">もう一度 あそぶ</button>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+      var QUESTIONS = [
+        {
+          tag: "建武の新政",
+          q: "鎌倉幕府をたおした後醍醐天皇がはじめた、「天皇中心」の政治を何という？",
+          choices: ["建武の新政", "摂関政治", "御成敗式目", "寛政の改革"],
+          answer: 0,
+          explain: "後醍醐天皇は「天皇中心！」と言って建武の新政をはじめたよ。でも武士への恩賞が少なく、公家ばかり優遇したので、武士たちの不満がたまっていったんだ。",
+          lyric: "歌詞：「鎌倉倒して 後醍醐天皇／『天皇中心！』建武の新政」"
+        },
+        {
+          tag: "南北朝のはじまり",
+          q: "足利尊氏が京都に北朝の天皇を立てたあと、後醍醐天皇が逃げて南朝を立てた場所はどこ？",
+          choices: ["鎌倉", "博多", "奈良の吉野", "京都の室町"],
+          answer: 2,
+          explain: "後醍醐天皇は奈良の吉野へ逃げて南朝を立てたよ。京都の北朝と吉野の南朝、2つの朝廷に分かれる「南北朝」の時代が、なんと約60年も続いたんだ。",
+          lyric: "歌詞：「後醍醐逃げたぞ 奈良の吉野へ／南朝立てて 朝廷分裂！」"
+        },
+        {
+          tag: "室町幕府のはじまり",
+          q: "足利尊氏が征夷大将軍になって、京都の室町に幕府を開いたのは何年？",
+          choices: ["1192年", "1338年", "1467年", "1603年"],
+          answer: 1,
+          explain: "1338年、足利尊氏が征夷大将軍になり、京都の室町に幕府を開いたよ。「いちさんさんはち（1338）」とリズムで覚えよう！",
+          lyric: "歌詞：「1338（いちさんさんはち）征夷大将軍！／足利尊氏 幕府を開く！」"
+        },
+        {
+          tag: "足利義満",
+          q: "南北朝をひとつに統一した、3代将軍はだれ？",
+          choices: ["足利尊氏", "足利義政", "源頼朝", "足利義満"],
+          answer: 3,
+          explain: "3代将軍の足利義満が、約60年続いた南北朝をひとつに統一したよ。力の強くなった守護大名たちも、しっかりコントロールしたすごい将軍だね。",
+          lyric: "歌詞：「3代将軍 足利義満／南北朝を ひとつに統一！」"
+        },
+        {
+          tag: "日明貿易",
+          q: "明との貿易で、正式な貿易船と海賊（倭寇）を見分けるために行われた貿易を何という？",
+          choices: ["勘合貿易", "南蛮貿易", "朱印船貿易", "遣唐使"],
+          answer: 0,
+          explain: "明の皇帝が認めた印（勘合）を持つ船だけが正式な貿易船だと分かる仕組みが勘合貿易だよ。合言葉の代わりに印で見分けたんだね。",
+          lyric: "歌詞：「海賊・倭寇と 見分けるためだ／合言葉ならぬ 勘合貿易！」"
+        },
+        {
+          tag: "金閣と北山文化",
+          q: "足利義満が京都の北山に建てた、金ぴかに光る建物は何？",
+          choices: ["銀閣", "平等院鳳凰堂", "金閣", "法隆寺"],
+          answer: 2,
+          explain: "義満が建てたのは金閣だよ。公家の文化と武家の文化が合わさった「北山文化」のシンボルだね。銀閣は、のちの8代将軍・足利義政が建てるよ。",
+          lyric: "歌詞：「京都の北山 金閣建てて／公家と武家との 文化が融合！」"
+        },
+        {
+          tag: "土一揆",
+          q: "借金の帳消し（徳政令）を求めて、農民たちが力を合わせて起こした一揆はどれ？",
+          choices: ["島原の乱", "正長の土一揆", "加賀の一向一揆", "応仁の乱"],
+          answer: 1,
+          explain: "正長の土一揆では、農民たちが「徳政令だせ！」と借金の帳消しを求めて立ち上がったよ。村どうしが協力する「惣」の自治も力をつけていったんだ。",
+          lyric: "歌詞：「『徳政令だせ！』正長の土一揆／力をつけたぞ 惣の自治！」"
+        },
+        {
+          tag: "一揆の時代",
+          q: "加賀の一向一揆は、およそ何年間、加賀の国を支配したと言われる？",
+          choices: ["8年間", "11年間", "60年間", "100年間"],
+          answer: 3,
+          explain: "加賀の一向一揆は、なんと約100年間も加賀を支配したよ。ちなみに山城国一揆は8年間支配したんだ。数字の組み合わせで覚えよう！",
+          lyric: "歌詞：「山城国一揆 8年支配／加賀の一向一揆 100年支配！」"
+        },
+        {
+          tag: "応仁の乱",
+          q: "8代将軍・足利義政の跡継ぎ問題から始まり、京都で11年も続いた大きな戦いはどれ？",
+          choices: ["承久の乱", "壇ノ浦の戦い", "応仁の乱", "関ヶ原の戦い"],
+          answer: 2,
+          explain: "1467年に始まった応仁の乱だよ。細川勝元の東軍と山名宗全の西軍が京都で激突し、11年も続いて都は焼け野原になってしまったんだ。",
+          lyric: "歌詞：「1467（ひとよむなしく）応仁の乱！」"
+        },
+        {
+          tag: "東山文化と下剋上",
+          q: "応仁の乱のあと広がった、「下の者が上の者をたおす」実力主義の風潮を何という？",
+          choices: ["下剋上", "御恩と奉公", "摂関政治", "楽市楽座"],
+          answer: 0,
+          explain: "下剋上（げこくじょう）だよ。身分ではなく実力でのし上がる時代になり、戦国時代へバトンがつながっていくんだ。ちなみに義政の東山文化では、銀閣や雪舟の水墨画、能楽などが生まれたよ。",
+          lyric: "歌詞：「実力主義の 時代が来るぞ／下が上倒す 下剋上！」"
+        }
+      ];
+
+      var PRAISE = [
+        "すごい！ その調子！",
+        "やったね！ 大正解！",
+        "かんぺき！ 歴史はかせだね！",
+        "お見事！ よく覚えていたね！",
+        "バッチリ！ その知識、光ってるよ！",
+        "すばらしい！ 将軍もびっくり！",
+        "天才！ テストでも満点まちがいなし！",
+        "よくできました！ うれしいね！",
+        "大正解！ リズムで覚えた成果だね！",
+        "最高！ きみは歴史マスターだ！"
+      ];
+      var ENCOURAGE = [
+        "おしい！ でも大丈夫、ここで覚えちゃおう！",
+        "ドンマイ！ まちがえて覚えるのが一番の近道だよ！",
+        "あと少し！ 解説を読めば次はバッチリ！",
+        "大丈夫！ むずかしい問題だったね。"
+      ];
+
+      var current = 0;
+      var score = 0;
+      var answered = false;
+      var results = [];
+
+      var startScreen = document.getElementById("startScreen");
+      var quizScreen = document.getElementById("quizScreen");
+      var resultScreen = document.getElementById("resultScreen");
+      var hudCount = document.getElementById("hudCount");
+      var hudScore = document.getElementById("hudScore");
+      var progressBar = document.getElementById("progressBar");
+      var qTag = document.getElementById("qTag");
+      var qText = document.getElementById("qText");
+      var choicesEl = document.getElementById("choices");
+      var feedback = document.getElementById("feedback");
+      var feedbackTitle = document.getElementById("feedbackTitle");
+      var feedbackText = document.getElementById("feedbackText");
+      var feedbackLyric = document.getElementById("feedbackLyric");
+      var nextArea = document.getElementById("nextArea");
+      var nextBtn = document.getElementById("nextBtn");
+      var MARKS = ["ア", "イ", "ウ", "エ"];
+
+      function startQuiz() {
+        current = 0;
+        score = 0;
+        results = [];
+        startScreen.hidden = true;
+        resultScreen.hidden = true;
+        quizScreen.hidden = false;
+        showQuestion();
+        window.scrollTo(0, 0);
+      }
+
+      function showQuestion() {
+        answered = false;
+        var item = QUESTIONS[current];
+        hudCount.textContent = "だい " + (current + 1) + " もん / " + QUESTIONS.length + " もん";
+        hudScore.textContent = "★ " + score;
+        progressBar.style.width = (current / QUESTIONS.length * 100) + "%";
+        qTag.textContent = item.tag;
+        qText.textContent = item.q;
+        feedback.className = "feedback";
+        nextArea.className = "next-area";
+        choicesEl.innerHTML = "";
+        item.choices.forEach(function (choice, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          var mark = document.createElement("span");
+          mark.className = "mark";
+          mark.textContent = MARKS[idx];
+          var label = document.createElement("span");
+          label.textContent = choice;
+          btn.appendChild(mark);
+          btn.appendChild(label);
+          btn.addEventListener("click", function () { answer(idx, btn); });
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function answer(idx, btn) {
+        if (answered) return;
+        answered = true;
+        var item = QUESTIONS[current];
+        var correct = idx === item.answer;
+        if (correct) score++;
+        results.push({ picked: idx, correct: correct });
+        hudScore.textContent = "★ " + score;
+        progressBar.style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+        var buttons = choicesEl.querySelectorAll(".choice-btn");
+        buttons.forEach(function (b, i) {
+          b.disabled = true;
+          if (i === item.answer) b.classList.add("is-correct");
+          else if (i === idx) b.classList.add("is-wrong");
+          else b.classList.add("is-dim");
+        });
+        feedback.className = "feedback show " + (correct ? "good" : "bad");
+        if (correct) {
+          feedbackTitle.textContent = "◎ せいかい！ " + PRAISE[Math.floor(Math.random() * PRAISE.length)];
+        } else {
+          feedbackTitle.textContent = "× おしい！ こたえは「" + item.choices[item.answer] + "」だよ。" + ENCOURAGE[Math.floor(Math.random() * ENCOURAGE.length)];
+        }
+        feedbackText.textContent = item.explain;
+        feedbackLyric.textContent = item.lyric;
+        nextBtn.textContent = current === QUESTIONS.length - 1 ? "けっかを みる！" : "つぎへ すすむ";
+        nextArea.className = "next-area show";
+        nextBtn.focus();
+      }
+
+      function showResult() {
+        quizScreen.hidden = true;
+        resultScreen.hidden = false;
+        document.getElementById("finalScore").textContent = score;
+        var starCount = score >= 9 ? 3 : score >= 6 ? 2 : score >= 3 ? 1 : 0;
+        var starsHtml = "";
+        for (var i = 0; i < 3; i++) {
+          starsHtml += '<span class="' + (i < starCount ? "on" : "off") + '">★</span>';
+        }
+        var starsEl = document.getElementById("finalStars");
+        starsEl.innerHTML = starsHtml;
+        starsEl.setAttribute("aria-label", "星 " + starCount + " つ");
+        var msg;
+        if (score === 10) msg = "全問正解！ きみは室町時代の歴史マスターだ！ テストで満点、間違いなし！";
+        else if (score >= 8) msg = "すごい！ あと少しで満点だよ。まちがえた問題をふりかえってみよう！";
+        else if (score >= 6) msg = "よくがんばったね！ 歌をもう一度聞くと、もっと覚えられるよ！";
+        else if (score >= 3) msg = "いいスタートだよ！ ふりかえりを読んで、もう一度ちょうせんしてみよう！";
+        else msg = "ちょうせんしてくれてありがとう！ 歌を聞いてから、もう一度あそんでみてね！";
+        document.getElementById("finalMsg").textContent = msg;
+
+        var list = document.getElementById("reviewList");
+        list.innerHTML = "";
+        QUESTIONS.forEach(function (item, i) {
+          var r = results[i];
+          var div = document.createElement("div");
+          div.className = "review-item";
+          var q = document.createElement("p");
+          q.className = "rq";
+          q.textContent = "第" + (i + 1) + "問（" + item.tag + "） " + item.q;
+          var a = document.createElement("p");
+          a.className = "ra";
+          if (r && r.correct) {
+            a.innerHTML = 'こたえ：<span class="ok">◎ ' + escapeHtml(item.choices[item.answer]) + "（せいかい！）</span>";
+          } else {
+            a.innerHTML = 'こたえ：<span class="ok">' + escapeHtml(item.choices[item.answer]) + '</span>　きみのこたえ：<span class="ng">× ' + escapeHtml(r ? item.choices[r.picked] : "―") + "</span>";
+          }
+          var e = document.createElement("p");
+          e.className = "re";
+          e.textContent = item.explain;
+          div.appendChild(q);
+          div.appendChild(a);
+          div.appendChild(e);
+          list.appendChild(div);
+        });
+
+        if (score >= 6) launchConfetti();
+        window.scrollTo(0, 0);
+      }
+
+      function escapeHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      function launchConfetti() {
+        var card = document.getElementById("resultCard");
+        var colors = ["#e8a812", "#e4572e", "#0e9594", "#3aa7d6", "#f5bc2e"];
+        for (var i = 0; i < 36; i++) {
+          var piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          piece.style.left = Math.random() * 100 + "%";
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+          piece.style.animationDelay = (Math.random() * 0.7) + "s";
+          card.appendChild(piece);
+          (function (p) { setTimeout(function () { p.remove(); }, 4200); })(piece);
+        }
+      }
+
+      document.getElementById("startBtn").addEventListener("click", startQuiz);
+      document.getElementById("againBtn").addEventListener("click", startQuiz);
+      document.getElementById("againBtn2").addEventListener("click", startQuiz);
+      nextBtn.addEventListener("click", function () {
+        current++;
+        if (current < QUESTIONS.length) showQuestion();
+        else showResult();
+        window.scrollTo(0, 0);
+      });
+    </script>
+  </body>
+</html>

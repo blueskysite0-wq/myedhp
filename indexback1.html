@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="学校現場で明日からすぐ使える生成AI・ICT活用ガイド。3分で読める校内研修テキスト、朝の会お話ポスター、Canva・NotebookLM・Gemini活用法を無料公開。先生のための実践的ポータルサイト。">
+  <!-- キャッシュ制御：常に最新版を表示 -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <!-- SEO -->
+  <meta name="keywords" content="生成AI 教育,教育DX,ICT活用,先生,教師,小学校,中学校,校内研修,朝の会,学級指導,ChatGPT 授業,Gemini 学校,Canva 教育,NotebookLM,授業改善,校務効率化,学習ポスター,学級経営,教材,生成AI活用,AI教育,情報モラル">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="先生のためのポータルサイト">
+  <meta name="google-site-verification" content="GEJORUCDtRD12qp8OhJ7UTVB0OC5KczrIRGHR-RU-94">
+  <link rel="canonical" href="https://blueskysite0-wq.github.io/myedhp/index.html">
+  <!-- OGP（SNSシェア用） -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="先生のためのポータルサイト | 教育DX・生成AI活用ナレッジベース">
+  <meta property="og:description" content="学校現場で明日からすぐ使える生成AI・ICT活用ガイド。3分で読める校内研修テキスト、朝の会お話ポスター、Canva・NotebookLM・Gemini活用法を無料公開。">
+  <meta property="og:url" content="https://blueskysite0-wq.github.io/myedhp/index.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="先生のためのポータルサイト">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="先生のためのポータルサイト | 教育DX・生成AI活用ナレッジベース">
+  <meta name="twitter:description" content="学校現場で明日からすぐ使える生成AI・ICT活用ガイド。3分で読める校内研修テキスト、朝の会お話ポスター、Canva・NotebookLM・Gemini活用法を無料公開。">
+  <!-- 構造化データ（JSON-LD） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "先生のためのポータルサイト",
+    "description": "学校現場で明日からすぐ使える生成AI・ICT活用ガイド。校内研修テキスト、朝の会お話ポスター、Canva・NotebookLM・Gemini活用法を無料公開。",
+    "url": "https://blueskysite0-wq.github.io/myedhp/index.html",
+    "inLanguage": "ja",
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "教師・教育関係者"
+    }
+  }
+  </script>
+  <title>先生のためのポータルサイト | 教育DX・生成AI活用ナレッジベース</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- PDF.js for Client-Side Auto Thumbnail Generation (Mozilla Open Source) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       CSS Variables & Reset
+       ========================================================================== */
+    :root {
+      --primary: #1E3A8A;           /* 信頼感のあるディープネイビー */
+      --primary-light: #3B82F6;     /* 鮮やかなブルー */
+      --primary-soft: #EFF6FF;      /* 背景用ソフトブルー */
+      --accent: #EA580C;            /* 朝の温かみを感じるオレンジ */
+      --accent-soft: #FFF7ED;
+      --teal: #0D9488;              /* 知的なティール・エメラルド */
+      --teal-soft: #F0FDFA;
+      --amber: #F59E0B;             /* 注目・注意を引くアンバー */
+      --amber-soft: #FEF3C7;
+      --surface: #FFFFFF;
+      --background: #F8FAFC;        /* 目に優しいスレート系オフホワイト */
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #94A3B8;
+      --border: #E2E8F0;
+      --border-focus: #93C5FD;
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 20px -3px rgba(15, 23, 42, 0.09), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 20px 25px -5px rgba(30, 58, 138, 0.12), 0 8px 10px -6px rgba(30, 58, 138, 0.06);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--background);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       Header & Hero Section
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, #0F2942 0%, #1E3A8A 60%, #1E40AF 100%);
+      color: #FFFFFF;
+      padding: 48px 0 52px;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 100px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #93C5FD;
+      margin-bottom: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-badge .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #34D399;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .hero-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #E2E8F0;
+      margin-bottom: 24px;
+    }
+
+    .hero-quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 100px;
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-nav-chip:hover {
+      background: #FFFFFF;
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ==========================================================================
+       News & Ticker Bar
+       ========================================================================== */
+    .news-ticker-bar {
+      background: linear-gradient(90deg, #1E40AF 0%, #2563EB 100%);
+      color: #FFFFFF;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .news-ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ticker-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ticker-text {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ticker-link {
+      color: #FDE047;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      margin-left: 8px;
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       Featured Section: 朝の会のお話 (Daily Story - Auto Synced)
+       ========================================================================== */
+    .section-daily-story {
+      padding: 40px 0;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-card {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .story-card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .story-poster-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .poster-frame {
+      width: 100%;
+      background: #FFF;
+      border: 2px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .poster-frame:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-light);
+    }
+
+    .poster-caption {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .story-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 12px;
+      border-radius: 100px;
+      width: fit-content;
+    }
+
+    .story-title {
+      font-size: 1.625rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .story-gem-callout {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      border-left: 4px solid #16A34A;
+      padding: 12px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 20px;
+      font-size: 0.875rem;
+      color: #166534;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .story-body {
+      font-size: 0.9375rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      background: var(--background);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .story-body::before {
+      content: '“';
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      font-size: 3rem;
+      font-family: Georgia, serif;
+      color: var(--primary-light);
+      opacity: 0.25;
+      line-height: 1;
+    }
+
+    .story-actions {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #1E40AF;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ==========================================================================
+       Main Section: 3分で読める生成AIテキスト (Grid Section)
+       ========================================================================== */
+    .section-materials {
+      padding: 56px 0 80px;
+    }
+
+    .section-header-band {
+      background: linear-gradient(135deg, #0F2942 0%, #1E3A8A 100%);
+      border-radius: var(--radius-lg);
+      padding: 28px 36px;
+      color: #FFFFFF;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .section-header-text h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .section-header-text p {
+      font-size: 0.9375rem;
+      color: #CBD5E1;
+      font-weight: 400;
+    }
+
+    .materials-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .filter-search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Category Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+    }
+
+    .filter-btn .count-badge {
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 100px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .filter-btn.active .count-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    /* Search Box & Sort */
+    .search-sort-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 260px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 14px 9px 38px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    .sort-select {
+      padding: 9px 14px;
+      font-size: 0.875rem;
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    /* Materials Grid */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1200px) {
+      .materials-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .materials-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .materials-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+    }
+
+    /* Material Card */
+    .material-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .material-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: #BFDBFE;
+    }
+
+    .card-thumb-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.414; /* A4比率 */
+      background: #F1F5F9;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-thumb-img, .pdf-canvas-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .material-card:hover .card-thumb-img,
+    .material-card:hover .pdf-canvas-thumb {
+      transform: scale(1.04);
+    }
+
+    /* Hover Overlay */
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.2) 60%, transparent 100%);
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      transition: var(--transition);
+    }
+
+    .material-card:hover .card-overlay {
+      opacity: 1;
+    }
+
+    .overlay-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      color: var(--primary);
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+    }
+
+    .pdf-badge-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(239, 68, 68, 0.95);
+      color: #FFFFFF;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      z-index: 2;
+    }
+
+    .vol-badge-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    .card-info {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .card-vol-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--primary-light);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .card-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.55em;
+    }
+
+    .card-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid #F1F5F9;
+      font-size: 0.6875rem;
+      color: var(--text-subtle);
+    }
+
+    .category-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      background: var(--background);
+      border-radius: 100px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-container {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      position: relative;
+      transform: scale(0.95);
+      transition: var(--transition);
+    }
+
+    .modal-backdrop.open .modal-container {
+      transform: scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      background: rgba(15, 23, 42, 0.08);
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: var(--transition);
+      z-index: 10;
+    }
+
+    .modal-body {
+      padding: 32px;
+    }
+
+    /* Scroll To Top */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      border: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: var(--transition);
+      z-index: 90;
+    }
+
+    .scroll-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .story-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .story-poster-col {
+        max-width: 340px;
+        margin: 0 auto;
+      }
+      .main-nav {
+        display: none;
+      }
+      .hero-title {
+        font-size: 1.75rem;
+      }
+    }
+
+    /* ==========================================================================
+       解説動画・アプリ集コーナー（vx- / ax-）
+       ========================================================================== */
+    #videos, #apps { scroll-margin-top: 90px; }
+    .vx-section { padding: 16px 0 32px; }
+    .ax-section { padding: 32px 0 80px; }
+    .vx-band { background: linear-gradient(135deg, #1E1B4B 0%, #4338CA 100%); }
+    .ax-band { background: linear-gradient(135deg, #78350F 0%, #C2410C 100%); }
+    .vx-band-badge {
+      display: inline-block; background: rgba(255,255,255,0.2); color: #FFFFFF;
+      padding: 6px 14px; border-radius: 100px; font-size: 0.8125rem; font-weight: 700;
+    }
+
+    .vx-thumb {
+      position: relative; display: block; width: 100%; aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #312E81, #4F46E5); overflow: hidden;
+    }
+    .vx-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .vx-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(to top, rgba(15,23,42,0.35), transparent 60%); }
+    .vx-play > span {
+      width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.95); color: #DC2626;
+      display: flex; align-items: center; justify-content: center; padding-left: 3px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3); transition: var(--transition);
+    }
+
+    .vx-featured {
+      display: grid; grid-template-columns: 1.35fr 1fr; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-md); margin-bottom: 24px; transition: var(--transition);
+    }
+    .vx-featured:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: #A5B4FC; }
+    .vx-featured:hover .vx-thumb img, .vx-card:hover .vx-thumb img { transform: scale(1.05); }
+    .vx-featured:hover .vx-play > span, .vx-card:hover .vx-play > span { transform: scale(1.12); background: #FFFFFF; }
+    .vx-featured .vx-play > span { width: 72px; height: 72px; }
+    .vx-featured-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .vx-new { width: fit-content; background: #EF4444; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 100px; }
+    .vx-featured-tag { font-size: 0.8125rem; font-weight: 800; color: #4F46E5; }
+    .vx-featured-title { font-size: 1.5rem; font-weight: 800; line-height: 1.35; color: var(--text-main); }
+    .vx-featured-title small { display: block; font-size: 1rem; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+    .vx-featured-text { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; }
+    .vx-cta {
+      width: fit-content; margin-top: 6px; background: #4F46E5; color: #FFFFFF; font-weight: 700;
+      font-size: 0.9375rem; padding: 11px 22px; border-radius: var(--radius-sm); box-shadow: 0 4px 12px rgba(79,70,229,0.3);
+    }
+
+    .vx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .vx-card {
+      display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition);
+    }
+    .vx-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: #A5B4FC; }
+    .vx-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+    .vx-tag { width: fit-content; font-size: 0.6875rem; font-weight: 800; color: #4338CA; background: #EEF2FF; padding: 2px 9px; border-radius: 100px; }
+    .vx-card-title { font-size: 0.9375rem; font-weight: 700; color: var(--text-main); line-height: 1.45; }
+    .vx-card-sub { font-size: 0.8125rem; color: var(--text-muted); }
+    .vx-card-cta { margin-top: auto; padding-top: 8px; font-size: 0.8125rem; font-weight: 700; color: #4F46E5; }
+
+    .vx-more { text-align: right; margin-top: 18px; font-size: 0.875rem; }
+    .vx-more a { color: var(--primary); font-weight: 700; }
+    .vx-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .ax-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .ax-card {
+      display: flex; flex-direction: column; gap: 6px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm); transition: var(--transition);
+    }
+    .ax-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: #FDBA74; }
+    .ax-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+    .ax-tag { width: fit-content; font-size: 0.6875rem; font-weight: 800; color: #C2410C; background: var(--accent-soft); padding: 2px 9px; border-radius: 100px; }
+    .ax-name { font-size: 1.0625rem; font-weight: 800; color: var(--text-main); line-height: 1.4; }
+    .ax-desc { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.65; }
+    .ax-cta { margin-top: auto; padding-top: 10px; font-size: 0.875rem; font-weight: 700; color: #EA580C; }
+    .ax-card:hover .ax-cta { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .vx-featured { grid-template-columns: 1fr; }
+      .vx-featured-body { padding: 22px; }
+      .vx-grid, .ax-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .vx-grid, .ax-grid { grid-template-columns: 1fr; }
+      .vx-featured-title { font-size: 1.25rem; }
+    }
+
+    /* ==========================================================================
+       先生のAIプロンプト集 リンク目印＆特設カード（黒板グリーン × チョークイエロー）
+       ========================================================================== */
+    .nav-link-prompt {
+      color: #0E6B57;
+      background: #ECFDF5;
+      border: 1.5px solid #0E6B57;
+      border-radius: 6px;
+      font-weight: 700;
+      padding: 7px 12px;
+      white-space: nowrap;
+    }
+    .nav-link-prompt:hover {
+      color: #FFFFFF;
+      background: #0E6B57;
+      border-color: #0E6B57;
+    }
+    .nav-badge-mark {
+      display: inline-block;
+      background: #FBE38A;
+      color: #3A2D00;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    .hero-nav-chip-prompt {
+      background: rgba(14, 107, 87, 0.72);
+      border-color: #34D399;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+    .hero-nav-chip-prompt:hover {
+      background: #FFFFFF;
+      color: #0E6B57;
+      border-color: #FFFFFF;
+    }
+    .hero-chip-mark {
+      background: #FBE38A;
+      color: #3A2D00;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    #prompts { scroll-margin-top: 90px; }
+    .section-prompts {
+      padding: 36px 0 0;
+    }
+    .prompt-spotlight {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      background: linear-gradient(135deg, #0B4F40 0%, #0E6B57 60%, #158068 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-lg);
+      border: 2px solid #34D399;
+      overflow: hidden;
+    }
+    .prompt-spotlight::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(251, 227, 138, 0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .prompt-spotlight-main {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .prompt-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .prompt-pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FBE38A;
+      color: #3A2D00;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .prompt-sub-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ECFDF5;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .prompt-spotlight-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .prompt-spotlight-desc {
+      font-size: 0.9375rem;
+      color: #E2F5EE;
+      line-height: 1.75;
+    }
+    .prompt-spotlight-desc mark {
+      background: #FBE38A;
+      color: #3A2D00;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .prompt-cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .prompt-cat-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ECFDF5;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .prompt-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .prompt-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FBE38A;
+      color: #3A2D00;
+      font-size: 0.9375rem;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: var(--transition);
+    }
+    .prompt-cta-btn:hover {
+      background: #FFFFFF;
+      color: #0E6B57;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+    }
+    .prompt-cta-note {
+      font-size: 0.8125rem;
+      color: #D1FAE5;
+      font-weight: 600;
+    }
+
+    .prompt-preview-card {
+      position: relative;
+      z-index: 1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .prompt-preview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #0E6B57;
+    }
+    .prompt-preview-tag {
+      background: #EDF2ED;
+      border: 1px solid #D6DDD6;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .prompt-preview-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #1C2A25;
+      margin-top: 2px;
+    }
+    .prompt-preview-box {
+      background: #F4F6F2;
+      border: 1px solid #D6DDD6;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.8125rem;
+      line-height: 1.75;
+      color: #1C2A25;
+    }
+    .prompt-preview-box mark {
+      background: #FBE38A;
+      color: #3A2D00;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+    .prompt-preview-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #566860;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 10px;
+    }
+    .prompt-preview-copy-pill {
+      background: #0E6B57;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 900px) {
+      .prompt-spotlight {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .prompt-spotlight-title {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* ===== 暗記ソング＆クイズ ===== */
+    .sg-section { padding: 56px 0 8px; }
+    .sg-intro { background: linear-gradient(135deg,#FFF7ED,#FEF3C7); border:1px solid #FDE68A; border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 24px; display:flex; gap:16px; align-items:flex-start; }
+    .sg-intro-icon { font-size: 2.2rem; line-height:1; }
+    .sg-intro h3 { margin:0 0 6px; font-size:1.1rem; color: var(--accent); }
+    .sg-intro p { margin:0; color: var(--text-main); line-height:1.8; font-size:.95rem; }
+    .sg-steps { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .sg-steps span { background:#fff; border:1px solid #FED7AA; border-radius:999px; padding:4px 12px; font-size:.8rem; font-weight:700; color:#9A3412; }
+    .sg-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+    .sg-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); overflow:hidden; display:flex; flex-direction:column; transition:var(--transition); }
+    .sg-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-3px); }
+    .sg-thumb { position:relative; display:block; aspect-ratio:16/9; background:#0F172A; overflow:hidden; }
+    .sg-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .sg-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(15,23,42,.25); }
+    .sg-play span { width:54px; height:54px; border-radius:50%; background:#DC2626; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+    .sg-body { padding:16px; display:flex; flex-direction:column; gap:12px; flex:1; }
+    .sg-title { font-size:1.1rem; font-weight:800; color:var(--primary); margin:0; }
+    .sg-sub { font-size:.82rem; color:var(--text-muted); margin:0; }
+    .sg-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto; }
+    .sg-btn { display:flex; align-items:center; justify-content:center; text-align:center; padding:11px 8px; border-radius:var(--radius-md); font-weight:800; font-size:.86rem; line-height:1.3; text-decoration:none; transition:var(--transition); }
+    .sg-btn-song { background:#DC2626; color:#fff; }
+    .sg-btn-song:hover { background:#B91C1C; }
+    .sg-btn-quiz { background:var(--primary); color:#fff; }
+    .sg-btn-quiz:hover { background:#1E40AF; }
+    @media (max-width:480px){ .sg-intro{flex-direction:column;padding:16px;} .sg-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#" class="brand">
+          <div class="brand-logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <line x1="9" y1="7" x2="15" y2="7"/>
+              <line x1="9" y1="11" x2="13" y2="11"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>先生のためのポータルサイト</h1>
+            <span>教育DX推進・生成AI実践ナレッジ</span>
+          </div>
+        </a>
+
+        <nav class="main-nav">
+          <a href="#materials" class="nav-link active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            3分で読める生成AIテキスト
+          </a>
+          <a href="#daily-story" class="nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            最新の朝のお話
+          </a>
+          <a href="index2.html" class="nav-link" style="color: #EA580C; font-weight: 700;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            今日のお話ポスター一覧 ↗
+          </a>
+          <a href="index3.html" class="nav-link" style="color: #D97706; font-weight: 700;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            心に火をつけるお話 ↗
+          </a>
+          <a href="#videos" class="nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            豆研修解説動画
+          </a>
+          <a href="prompt/prompt.html" class="nav-link nav-link-prompt" title="コピーして貼るだけ！先生のAIプロンプト集を開く">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            AIプロンプト集 ↗
+            <span class="nav-badge-mark">69選</span>
+          </a>
+          <a href="#apps" class="nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            校務アプリ集
+          </a>
+          <a href="moraru/index.html" class="nav-link" style="color: #0D9488; font-weight: 700; border: 1.5px solid #0D9488; border-radius: 6px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            情報モラル教材ポータル ↗
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          校内研修・校務効率化を強力にサポート
+        </div>
+        <h2 class="hero-title">学校現場で明日からすぐ使える、<br>実践的生成AIテキスト＆ICT活用ハブ</h2>
+        <p class="hero-desc">
+          「3分で読めるミニ研修シリーズ」をはじめ、授業や校務の時短・高度化に直結するアイディアとテキストをワンストップでお届けします。すべてのテキストはサムネイルからPDFを閲覧できます。
+        </p>
+        <div class="hero-quick-nav">
+          <a href="#materials" class="hero-nav-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            3分で読める生成AIテキスト一覧
+          </a>
+          <a href="index2.html" class="hero-nav-chip" style="background: rgba(234, 88, 12, 0.35); border-color: #F97316;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            今日のお話ポスター一覧 ↗
+          </a>
+          <a href="index3.html" class="hero-nav-chip" style="background: rgba(217, 119, 6, 0.35); border-color: #F59E0B;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            心に火をつけるお話ポスター集 ↗
+          </a>
+          <a href="#videos" class="hero-nav-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            解説動画
+          </a>
+          <a href="#apps" class="hero-nav-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            Canva・NotebookLM・GEM活用
+          </a>
+          <a href="moraru/index.html" class="hero-nav-chip" style="background: rgba(13, 148, 136, 0.35); border-color: #0D9488;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            情報モラル教材ポータル ↗
+          </a>
+          <a href="prompt/prompt.html" class="hero-nav-chip hero-nav-chip-prompt" title="コピーして貼るだけ！先生のAIプロンプト集を開く">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            先生のAIプロンプト集 ↗
+            <span class="hero-chip-mark">コピペOK・全69種</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News Ticker -->
+  <div class="news-ticker-bar">
+    <div class="container">
+      <div class="news-ticker-inner">
+        <span class="ticker-label">お知らせ・新着</span>
+        <div class="ticker-text" id="newsTickerText">
+          毎日更新！！今日の「朝の会のお話」！最新版ポスターを公開中！
+          <a href="index2.html" class="ticker-link">ポスターギャラリーを見る ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Daily Story Section (Auto Updated by Browser) -->
+  <section class="section-daily-story" id="daily-story">
+    <div class="container">
+      <div class="story-card">
+        <!-- Poster Column -->
+        <div class="story-poster-col">
+          <div class="poster-frame" id="openPosterModal" title="クリックして拡大表示" style="cursor: pointer; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-md); border: 2px solid #E2E8F0;">
+            <img id="featuredPosterImg" src="kyounoohanasi/1117small.jpg" alt="最新のお話ポスター" style="width: 100%; height: auto; display: block; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+          </div>
+          <span class="poster-caption">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            ポスターをクリックで拡大表示
+          </span>
+        </div>
+
+        <!-- Story Content Column -->
+        <div class="story-content-col">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+            <div class="story-meta-badge" id="featuredDateBadge" style="margin-bottom: 0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="featuredDateText">11月17日のお話</span>
+            </div>
+            <a href="index2.html" style="font-size: 0.8125rem; font-weight: 700; color: #EA580C; background: #FFF7ED; padding: 4px 12px; border-radius: 100px; border: 1px solid #FDBA74; display: inline-flex; align-items: center; gap: 4px;">
+              <span>ギャラリーを見る ↗</span>
+            </a>
+          </div>
+
+          <h3 class="story-title" id="featuredStoryTitle">スエズ運河の開通から学ぶ、<br>道をつくる工夫</h3>
+
+          <div class="story-gem-callout">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <div>
+              <strong>先生からのお話作成用GEM「今日は何の日！！」を活用</strong><br>
+              専用GEMで誰でも30秒で今日のお話を作成できます。（※学校専用アカウント限定アクセス）
+            </div>
+          </div>
+
+          <div class="story-body" id="featuredStoryBody">
+            みなさん、おはようございます。<br>
+            今日、11月17日は、今から150年以上前の1869年に、エジプトで「スエズ運河」が正式に開通した日です。<br><br>
+            それまでヨーロッパからアジアへ船で行くには、巨大なアフリカ大陸をぐるっと大回りしなければならず、何ヶ月もかかっていました。<br><br>
+            そこで人々は、砂漠を切り開いて海と海をつなぐ「運河」をつくるという大きな挑戦をしました。<br>
+            10年もの歳月と多くの人の知恵・努力によって、世界をつなぐ新しい近道が完成したのです。<br><br>
+            私たちの毎日にも、「遠回りで大変だな」「壁があって進めないな」と感じることがあります。<br>
+            そんなとき、諦めずに工夫を続けて新しい道をつくった人々の姿は、大きなヒントをくれます。<br><br>
+            今日はぜひ、勉強や係の仕事で「どうすればもっとうまくいくかな？」と一つ工夫をしてみてください。<br>
+            みなさんの小さなアイデアが、今日一日の新しい近道をつくりますよ。<br><br>
+            それでは、今日も一日元気に頑張りましょう！
+          </div>
+
+          <div class="story-actions" style="flex-wrap: wrap; gap: 10px;">
+            <a href="index2.html" class="btn btn-primary" style="background: #EA580C; box-shadow: 0 4px 12px rgba(234, 88, 12, 0.3);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              今日のお話ポスター一覧を見る ↗
+            </a>
+            <a href="index3.html" class="btn btn-primary" style="background: #D97706; box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              心に火をつけるお話ポスター集（全10話） ↗
+            </a>
+            <button class="btn btn-outline" id="btnPreviewPoster">
+              ポスターを拡大・印刷
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 先生のAIプロンプト集（特設目印バナー） ===== -->
+  <section class="section-prompts" id="prompts">
+    <div class="container">
+      <div class="prompt-spotlight">
+        <div class="prompt-spotlight-main">
+          <div class="prompt-kicker-row">
+            <span class="prompt-pin-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              特設ページ・コピーして貼るだけ
+            </span>
+            <span class="prompt-sub-badge">Gemini対応</span>
+            <span class="prompt-sub-badge">小学校・中学校対応</span>
+            <span class="prompt-sub-badge">全69件・13カテゴリ</span>
+          </div>
+
+          <h2 class="prompt-spotlight-title">先生のAIプロンプト集</h2>
+
+          <p class="prompt-spotlight-desc">
+            授業準備・教材づくり・所見・保護者対応・校務効率化まで、現場ですぐ使える指示文をまとめました。
+            カード内の <mark>[ ]</mark> の黄色い部分を書きかえて、ボタン1つでコピー＆貼り付けするだけ！
+            校種別・キーワード検索や、深津式・Google推奨形式、Geminiでの出力コツも収録しています。
+          </p>
+
+          <div class="prompt-cat-pills" aria-label="収録カテゴリ一覧">
+            <span class="prompt-cat-pill">一言でできる</span>
+            <span class="prompt-cat-pill">授業準備</span>
+            <span class="prompt-cat-pill">教材・テスト</span>
+            <span class="prompt-cat-pill">所見・連絡帳</span>
+            <span class="prompt-cat-pill">保護者対応</span>
+            <span class="prompt-cat-pill">生徒指導</span>
+            <span class="prompt-cat-pill">道徳・キャリア・特活</span>
+            <span class="prompt-cat-pill">校務の効率化</span>
+            <span class="prompt-cat-pill">研修・管理職</span>
+            <span class="prompt-cat-pill">画像生成</span>
+            <span class="prompt-cat-pill">Word・Excel・PPT</span>
+            <span class="prompt-cat-pill">アプリ・自動化</span>
+            <span class="prompt-cat-pill">AIの使いこなし</span>
+          </div>
+
+          <div class="prompt-cta-row">
+            <a href="prompt/prompt.html" class="prompt-cta-btn">
+              <span>先生のAIプロンプト集を開く（全69件） ↗</span>
+            </a>
+            <span class="prompt-cta-note">※ 黄色い [ ] を書きかえてそのまま使えます</span>
+          </div>
+        </div>
+
+        <a href="prompt/prompt.html" class="prompt-preview-card" title="先生のAIプロンプト集を開く">
+          <div>
+            <div class="prompt-preview-head">
+              <span>イメージ見本（授業準備・小中）</span>
+              <span class="prompt-preview-tag">ワンクリックでコピー</span>
+            </div>
+            <h3 class="prompt-preview-title">1時間の授業計画・所見・保護者対応など</h3>
+          </div>
+          <div class="prompt-preview-box">
+            あなたは<mark>[小学校6年生]</mark>のベテラン教員です。<br>
+            <mark>[理科・月と太陽]</mark>の授業計画を作ってください。授業時間は<mark>[45分]</mark>です。<br>
+            導入・展開・まとめの時間配分、教師の発問、予想される反応を表にしてください。
+          </div>
+          <div class="prompt-preview-foot">
+            <span>※ 困った時の「ひとこと」集つき</span>
+            <span class="prompt-preview-copy-pill">ページへ移動 ↗</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Materials Section: 3分で読める生成AIテキスト -->
+  <section class="section-materials" id="materials">
+    <div class="container">
+      
+      <!-- Section Header Band -->
+      <div class="section-header-band">
+        <div class="section-header-text">
+          <h2>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            3分で読める生成AIテキスト
+          </h2>
+          <p>サムネイルをクリックすると、高解像度PDFテキストがそのまま開きます（PDF自動サムネイル生成対応）</p>
+        </div>
+        <div class="header-status-badge">
+          <span style="background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 100px; font-size: 0.8125rem; font-weight: 700;">
+            ✨ 新規PDF追加時は自動でサムネイル生成
+          </span>
+        </div>
+      </div>
+
+      <!-- Controls: Category Filters & Search -->
+      <div class="materials-controls">
+        <div class="filter-search-row">
+          
+          <!-- Category Filter Tabs -->
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-btn active" data-category="all">
+              すべて <span class="count-badge" id="countAll">40</span>
+            </button>
+            <button class="filter-btn" data-category="mame">
+              豆研修シリーズ <span class="count-badge" id="countMame">16</span>
+            </button>
+            <button class="filter-btn" data-category="canva">
+              Canva・デザイン <span class="count-badge" id="countCanva">5</span>
+            </button>
+            <button class="filter-btn" data-category="koumu">
+              校務・自動化 <span class="count-badge" id="countKoumu">4</span>
+            </button>
+            <button class="filter-btn" data-category="prompt">
+              プロンプト・実践 <span class="count-badge" id="countPrompt">3</span>
+            </button>
+            <button class="filter-btn" data-category="basic">
+              基本編 <span class="count-badge" id="countBasic">6</span>
+            </button>
+          </div>
+
+          <!-- Search & Sort -->
+          <div class="search-sort-group">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="searchInput" placeholder="テキスト名やVOLで検索...">
+            </div>
+            <select class="sort-select" id="sortSelect">
+              <option value="newest">新しい順 (VOL降順)</option>
+              <option value="oldest">古い順 (VOL昇順)</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Materials Grid Container -->
+      <div class="materials-grid" id="materialsGrid">
+        <!-- Rendered via JavaScript dynamically with PDF.js support -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== 歴史 暗記ソング＆クイズ ===== -->
+  <section class="sg-section" id="songs">
+    <div class="container">
+      <div class="section-header-band vx-band">
+        <div class="section-header-text">
+          <h2>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            歴史 暗記ソング＆クイズ
+          </h2>
+          <p>歌で覚える日本史。聴いたあとはクイズで定着をチェックできます。</p>
+        </div>
+        <div>
+          <span class="vx-band-badge">♪ 全4曲 ／ クイズ付き</span>
+        </div>
+      </div>
+      <div class="sg-intro">
+        <div class="sg-intro-icon">🎵</div>
+        <div>
+          <h3>暗記ソングとは？</h3>
+          <p>歴史の重要ポイントを、リズムにのせた歌にまとめた動画です。メロディと一緒に何度も聴くうちに、出来事の流れや用語が自然に頭に残ります。授業の導入や復習、家庭学習にどうぞ。</p>
+          <div class="sg-steps"><span>① 歌を聴く</span><span>② クイズに挑戦</span><span>③ 解説で復習</span></div>
+        </div>
+      </div>
+      <div class="sg-grid">
+        <article class="sg-card">
+          <a class="sg-thumb" href="https://youtu.be/Lry-2eMIWFU" target="_blank" rel="noopener noreferrer" title="摂関政治の暗記ソングをYouTubeで聴く">
+            <img src="https://i.ytimg.com/vi/Lry-2eMIWFU/hqdefault.jpg" alt="摂関政治の暗記ソング" loading="lazy" onerror="this.style.display='none'">
+            <span class="sg-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+          </a>
+          <div class="sg-body">
+            <h3 class="sg-title">摂関政治</h3>
+            <p class="sg-sub">藤原氏が天皇を支えて政治を動かした時代</p>
+            <div class="sg-actions">
+              <a class="sg-btn sg-btn-song" href="https://youtu.be/Lry-2eMIWFU" target="_blank" rel="noopener noreferrer">▶ 暗記ソングを聴く</a>
+              <a class="sg-btn sg-btn-quiz" href="kuizu/%E6%91%82%E9%96%A2%E6%94%BF%E6%B2%BB%E3%82%AF%E3%82%A4%E3%82%BA.html">✏️ クイズに挑戦</a>
+            </div>
+          </div>
+        </article>
+        <article class="sg-card">
+          <a class="sg-thumb" href="https://youtu.be/pdCMeoW7V38" target="_blank" rel="noopener noreferrer" title="鎌倉幕府の暗記ソングをYouTubeで聴く">
+            <img src="https://i.ytimg.com/vi/pdCMeoW7V38/hqdefault.jpg" alt="鎌倉幕府の暗記ソング" loading="lazy" onerror="this.style.display='none'">
+            <span class="sg-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+          </a>
+          <div class="sg-body">
+            <h3 class="sg-title">鎌倉幕府</h3>
+            <p class="sg-sub">武士の世の始まり。源頼朝から執権政治へ</p>
+            <div class="sg-actions">
+              <a class="sg-btn sg-btn-song" href="https://youtu.be/pdCMeoW7V38" target="_blank" rel="noopener noreferrer">▶ 暗記ソングを聴く</a>
+              <a class="sg-btn sg-btn-quiz" href="kuizu/%E9%8E%8C%E5%80%89%E5%B9%95%E5%BA%9C%E3%82%AF%E3%82%A4%E3%82%BA.html">✏️ クイズに挑戦</a>
+            </div>
+          </div>
+        </article>
+        <article class="sg-card">
+          <a class="sg-thumb" href="https://youtu.be/qsA2rKv9Aj8" target="_blank" rel="noopener noreferrer" title="室町幕府の暗記ソングをYouTubeで聴く">
+            <img src="https://i.ytimg.com/vi/qsA2rKv9Aj8/hqdefault.jpg" alt="室町幕府の暗記ソング" loading="lazy" onerror="this.style.display='none'">
+            <span class="sg-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+          </a>
+          <div class="sg-body">
+            <h3 class="sg-title">室町幕府</h3>
+            <p class="sg-sub">足利氏の政権。南北朝から戦国への流れ</p>
+            <div class="sg-actions">
+              <a class="sg-btn sg-btn-song" href="https://youtu.be/qsA2rKv9Aj8" target="_blank" rel="noopener noreferrer">▶ 暗記ソングを聴く</a>
+              <a class="sg-btn sg-btn-quiz" href="kuizu/%E5%AE%A4%E7%94%BA%E5%B9%95%E5%BA%9C%E3%82%AF%E3%82%A4%E3%82%BA.html">✏️ クイズに挑戦</a>
+            </div>
+          </div>
+        </article>
+        <article class="sg-card">
+          <a class="sg-thumb" href="https://youtu.be/hXIJdDaSr5A" target="_blank" rel="noopener noreferrer" title="江戸の三大改革の暗記ソングをYouTubeで聴く">
+            <img src="https://i.ytimg.com/vi/hXIJdDaSr5A/hqdefault.jpg" alt="江戸の三大改革の暗記ソング" loading="lazy" onerror="this.style.display='none'">
+            <span class="sg-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+          </a>
+          <div class="sg-body">
+            <h3 class="sg-title">江戸の三大改革</h3>
+            <p class="sg-sub">享保・寛政・天保の改革をまとめて暗記</p>
+            <div class="sg-actions">
+              <a class="sg-btn sg-btn-song" href="https://youtu.be/hXIJdDaSr5A" target="_blank" rel="noopener noreferrer">▶ 暗記ソングを聴く</a>
+              <a class="sg-btn sg-btn-quiz" href="kuizu/%E6%B1%9F%E6%88%B8%E3%81%AE%E4%B8%89%E5%A4%A7%E6%94%B9%E9%9D%A9%E3%82%AF%E3%82%A4%E3%82%BA.html">✏️ クイズに挑戦</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 豆研修テキストの解説動画 ===== -->
+  <section class="vx-section" id="videos">
+    <div class="container">
+      <div class="section-header-band vx-band">
+        <div class="section-header-text">
+          <h2>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            豆研修テキストの解説動画
+          </h2>
+          <p>テキストの内容を動画でサクッと視聴。空き時間にスマホからでも視聴できる解説ショートムービー集です。</p>
+        </div>
+        <div>
+          <span class="vx-band-badge">▶ 全14本 ／ スマホでも視聴OK</span>
+        </div>
+      </div>
+
+      <a class="vx-featured" href="https://www.youtube.com/watch?v=tC2Hk2h0lFQ" target="_blank" rel="noopener noreferrer" title="GEMINI NOTEBOOK の立ち上げ方をYouTubeで見る">
+            <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/tC2Hk2h0lFQ/hqdefault.jpg" alt="GEMINI NOTEBOOK の立ち上げ方" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+            <span class="vx-featured-body">
+              <span class="vx-new">▶ 最新の解説動画</span>
+              <span class="vx-featured-tag">VOL.38 / Gemini Notebook</span>
+              <span class="vx-featured-title">GEMINI NOTEBOOK の立ち上げ方<small>教育DX推進 豆研修シリーズ38 関連動画</small></span>
+              <span class="vx-featured-text">空き時間にスマホからでもサクッと視聴できます。まずはこの1本からどうぞ。</span>
+              <span class="vx-cta">YouTubeで見る ▶</span>
+            </span>
+          </a>
+
+      <div class="vx-grid">
+            <a class="vx-card" href="https://www.youtube.com/watch?v=xyFU7HAm54Q" target="_blank" rel="noopener noreferrer" title="GEMINI NOTEBOOK で教材プリント作成をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/xyFU7HAm54Q/hqdefault.jpg" alt="GEMINI NOTEBOOK で教材プリント作成" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.38 / NEW</span>
+                <span class="vx-card-title">GEMINI NOTEBOOK で教材プリント作成</span>
+                <span class="vx-card-sub">Gemini Notebook 実践動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://www.youtube.com/watch?v=bWuLCYBqKcY&t=14s" target="_blank" rel="noopener noreferrer" title="GEMINI NOTEBOOKで手書きメモからパワポ作成をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/bWuLCYBqKcY/hqdefault.jpg" alt="GEMINI NOTEBOOKで手書きメモからパワポ作成" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.38 / NEW</span>
+                <span class="vx-card-title">GEMINI NOTEBOOKで手書きメモからパワポ作成</span>
+                <span class="vx-card-sub">Gemini Notebook 実践動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/JFbo-Xg2-TM" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ35（スキルへ）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/JFbo-Xg2-TM/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ35" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.35</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ35</span>
+                <span class="vx-card-sub">スキルへ</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://www.youtube.com/watch?v=EbH4vEQCGc8" target="_blank" rel="noopener noreferrer" title="BEPPU AI BUDDY スキル作成研修 完成版（解説動画）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/EbH4vEQCGc8/hqdefault.jpg" alt="BEPPU AI BUDDY スキル作成研修 完成版" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">スキル作成</span>
+                <span class="vx-card-title">BEPPU AI BUDDY</span>
+                <span class="vx-card-sub">スキル作成研修 完成版</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/MyPj8cHMiDM" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ（解説動画）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/MyPj8cHMiDM/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">豆研修</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ</span>
+                <span class="vx-card-sub">解説動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/HofX86DlM0Y" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ（GASでアンケート）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/HofX86DlM0Y/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">GAS</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ</span>
+                <span class="vx-card-sub">GASでアンケート</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/Xcw4wXl_akY" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ27（Canvaでプレゼン）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/Xcw4wXl_akY/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ27" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.27</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ27</span>
+                <span class="vx-card-sub">Canvaでプレゼン</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/lZLclr1VkNo" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ24（解説動画）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/lZLclr1VkNo/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ24" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.24</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ24</span>
+                <span class="vx-card-sub">解説動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/7Pts7L_oOhQ" target="_blank" rel="noopener noreferrer" title="初めてのCanvaログイン方法（教育DX推進 豆研修シリーズ ver2）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/7Pts7L_oOhQ/hqdefault.jpg" alt="初めてのCanvaログイン方法" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">Canva</span>
+                <span class="vx-card-title">初めてのCanvaログイン方法</span>
+                <span class="vx-card-sub">教育DX推進 豆研修シリーズ ver2</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/C99arNxtfWs" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ30（解説動画）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/C99arNxtfWs/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ30" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.30</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ30</span>
+                <span class="vx-card-sub">解説動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/NsxRhH20I0Q" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ29（解説動画）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/NsxRhH20I0Q/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ29" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.29</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ29</span>
+                <span class="vx-card-sub">解説動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/fWVyuAT4QO8" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ28（解説動画）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/fWVyuAT4QO8/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ28" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.28</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ28</span>
+                <span class="vx-card-sub">解説動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+            <a class="vx-card" href="https://youtu.be/Ayau7-FzyEc" target="_blank" rel="noopener noreferrer" title="教育DX推進 豆研修シリーズ3（解説動画）をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/Ayau7-FzyEc/hqdefault.jpg" alt="教育DX推進 豆研修シリーズ3" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.3</span>
+                <span class="vx-card-title">教育DX推進 豆研修シリーズ3</span>
+                <span class="vx-card-sub">解説動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
+      </div>
+
+      <p class="vx-more"><a href="#materials">動画対応テキストを探す →</a></p>
+    </div>
+  </section>
+
+  <!-- ===== 校務につかえるアプリ集 ===== -->
+  <section class="ax-section" id="apps">
+    <div class="container">
+      <div class="section-header-band ax-band">
+        <div class="section-header-text">
+          <h2>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            校務につかえるアプリ集
+          </h2>
+          <p>ブラウザで開くだけですぐ使えるWebアプリ集。校務や授業準備の「ちょっと面倒」を、すぐ解決します。</p>
+        </div>
+        <div>
+          <span class="vx-band-badge">🧰 全6アプリ</span>
+        </div>
+      </div>
+
+      <div class="ax-grid">
+        <a class="ax-card" href="https://blueskysite0-wq.github.io/bunkatuketugou2/" target="_blank" rel="noopener noreferrer" title="PDF分割・結合ソフトを開く">
+          <span class="ax-icon" style="background: #EEF2FF; color: #4F46E5;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </span>
+          <span class="ax-tag">PDF</span>
+          <span class="ax-name">PDF分割・結合ソフト</span>
+          <span class="ax-desc">PDFをページごとに分けたり、複数のPDFを1つにまとめたりできます。</span>
+          <span class="ax-cta">アプリを開く ↗</span>
+        </a>
+        <a class="ax-card" href="https://blueskysite0-wq.github.io/pdfwarituke/" target="_blank" rel="noopener noreferrer" title="PDF割付ソフトを開く">
+          <span class="ax-icon" style="background: #FEF3C7; color: #D97706;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+          </span>
+          <span class="ax-tag">PDF</span>
+          <span class="ax-name">PDF割付ソフト</span>
+          <span class="ax-desc">PDFのページを1枚の用紙に割り付けて、印刷用に整えます。</span>
+          <span class="ax-cta">アプリを開く ↗</span>
+        </a>
+        <a class="ax-card" href="https://blueskysite0-wq.github.io/codenew/" target="_blank" rel="noopener noreferrer" title="2次元コード生成ソフトを開く">
+          <span class="ax-icon" style="background: #ECFDF5; color: #059669;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><line x1="14" y1="14" x2="14" y2="14.01"/><line x1="18" y1="14" x2="21" y2="14"/><line x1="14" y1="18" x2="14" y2="21"/><line x1="18" y1="18" x2="21" y2="21"/></svg>
+          </span>
+          <span class="ax-tag">QRコード</span>
+          <span class="ax-name">2次元コード生成ソフト</span>
+          <span class="ax-desc">URLなどから2次元コード(QRコード)をすばやく作成できます。</span>
+          <span class="ax-cta">アプリを開く ↗</span>
+        </a>
+        <a class="ax-card" href="https://blueskysite0-wq.github.io/pdfpnghenkan/" target="_blank" rel="noopener noreferrer" title="PDF→PNG変換ソフトを開く">
+          <span class="ax-icon" style="background: #FFF7ED; color: #EA580C;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </span>
+          <span class="ax-tag">画像変換</span>
+          <span class="ax-name">PDF→PNG変換ソフト</span>
+          <span class="ax-desc">PDFのページを画像(PNG)に変換して、掲示物や資料づくりに使えます。</span>
+          <span class="ax-cta">アプリを開く ↗</span>
+        </a>
+        <a class="ax-card" href="https://singular-cheesecake-c917c9.netlify.app/" target="_blank" rel="noopener noreferrer" title="タイピングソフトを開く">
+          <span class="ax-icon" style="background: #EFF6FF; color: #2563EB;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="10.01"/><line x1="10" y1="10" x2="10" y2="10.01"/><line x1="14" y1="10" x2="14" y2="10.01"/><line x1="18" y1="10" x2="18" y2="10.01"/><line x1="8" y1="14" x2="16" y2="14"/></svg>
+          </span>
+          <span class="ax-tag">児童生徒向け</span>
+          <span class="ax-name">タイピングソフト</span>
+          <span class="ax-desc">児童生徒のタイピング練習に使えるソフトです。</span>
+          <span class="ax-cta">アプリを開く ↗</span>
+        </a>
+        <a class="ax-card" href="https://starlit-youtiao-f5a9e5.netlify.app/" target="_blank" rel="noopener noreferrer" title="時計クイズを開く">
+          <span class="ax-icon" style="background: #FDF2F8; color: #DB2777;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <span class="ax-tag">児童生徒向け</span>
+          <span class="ax-name">時計クイズ</span>
+          <span class="ax-desc">時計の読み方を、クイズ形式で楽しく練習できます。</span>
+          <span class="ax-cta">アプリを開く ↗</span>
+        </a>
+      </div>
+
+      <p class="vx-more"><a href="#materials">Canva・GAS・NotebookLMなどの活用テキストはこちら →</a></p>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer" style="background: #0F172A; color: #94A3B8; padding: 48px 0 32px; font-size: 0.875rem; border-top: 1px solid #1E293B;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #1E293B;">
+        <div>
+          <h2 style="color: #FFF; font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">先生のためのポータルサイト</h2>
+          <p style="font-size: 0.8125rem; color: #64748B;">教育DX推進プロジェクト | 先生の「困った」を生成AIで解決するポータル</p>
+        </div>
+        <div>
+          <a href="#materials" style="color: #94A3B8; margin-left: 20px;">教材一覧</a>
+          <a href="index2.html" style="color: #EA580C; margin-left: 20px; font-weight: 700;">今日のお話ギャラリー</a>
+          <a href="index3.html" style="color: #F59E0B; margin-left: 20px; font-weight: 700;">心に火をつけるお話</a>
+          <a href="prompt/prompt.html" style="color: #34D399; margin-left: 20px; font-weight: 700;">先生のAIプロンプト集 ↗</a>
+          <a href="moraru/index.html" style="color: #2DD4BF; margin-left: 20px; font-weight: 700;">情報モラル教材ポータル ↗</a>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.8125rem;">
+        <div>&copy; 2026 先生のためのポータルサイト. All Rights Reserved.</div>
+        <div>校内教育DX・ICT利活用推進リソース</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" id="scrollTopBtn" title="ページ最上部へ戻る">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Modal Dialog for Poster Zoom -->
+  <div class="modal-backdrop" id="posterModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="closePosterModal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-body">
+        <div style="text-align: center; margin-bottom: 20px;">
+          <h3 id="modalStoryHeading" style="font-size: 1.25rem; font-weight: 800; color: #1E3A8A; margin-bottom: 6px;">スエズ運河の開通から学ぶ、<br>道をつくる工夫</h3>
+          <p id="modalStorySub" style="font-size: 0.875rem; color: #64748B;">印刷や教室掲示にご活用ください。</p>
+        </div>
+        <div style="max-width: 440px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); border-radius: 8px; overflow: hidden; background: #000;">
+          <img id="modalFullImg" data-src="kyounoohanasi/1117.jpg" alt="今日のお話ポスター" style="width: 100%; height: auto; display: block;">
+        </div>
+        <div style="display: flex; justify-content: center; gap: 12px; margin-top: 24px; flex-wrap: wrap;">
+          <a id="btnDownloadFeatured" href="kyounoohanasi/1117.jpg" target="_blank" download class="btn btn-primary" style="background: #EA580C;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            ポスター画像をダウンロード
+          </a>
+          <button class="btn btn-outline" onclick="window.print()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            印刷する
+          </button>
+          <a href="index2.html" class="btn btn-outline" style="border-color: #EA580C; color: #EA580C;">
+            今日のお話ポスター一覧を見る ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       JavaScript: Dynamic Story Auto-Sync & PDF.js Auto Thumbnail Generation
+       ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. PDF.js Setup for Automatic Thumbnail Generation
+    // -------------------------------------------------------------------------
+    function ensurePdfJsWorker() {
+      if (typeof pdfjsLib !== 'undefined' && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+    }
+
+    // Function to render first page of a PDF into a Canvas element
+    async function renderPdfFirstPageToCanvas(pdfUrl, canvasElement) {
+      if (typeof pdfjsLib === 'undefined') return false;
+      ensurePdfJsWorker();
+      try {
+        const loadingTask = pdfjsLib.getDocument(pdfUrl);
+        const pdf = await loadingTask.promise;
+        const page = await pdf.getPage(1);
+        
+        // Calculate scale to fit width around 300px (high-DPI crisp thumbnail)
+        const viewport = page.getViewport({ scale: 1.0 });
+        const scale = 360 / viewport.width;
+        const scaledViewport = page.getViewport({ scale: scale });
+
+        canvasElement.width = scaledViewport.width;
+        canvasElement.height = scaledViewport.height;
+
+        const renderContext = {
+          canvasContext: canvasElement.getContext('2d'),
+          viewport: scaledViewport
+        };
+        await page.render(renderContext).promise;
+        return true;
+      } catch (err) {
+        console.warn('PDF.js auto thumbnail fallback for ' + pdfUrl, err);
+        return false;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. Daily Stories Registry (Auto-Detects and Resolves Latest Date)
+    // -------------------------------------------------------------------------
+    const knownStories = [
+      { id: "1117", month: 11, day: 17, large: "kyounoohanasi/1117.jpg", small: "kyounoohanasi/1117small.jpg", title: "スエズ運河の開通から学ぶ、<br>道をつくる工夫", body: "みなさん、おはようございます。<br>今日、11月17日は、今から150年以上前の1869年に、エジプトで「スエズ運河」が正式に開通した日です。<br><br>それまでヨーロッパからアジアへ船で行くには、巨大なアフリカ大陸をぐるっと大回りしなければならず、何ヶ月もかかっていました。<br><br>そこで人々は、砂漠を切り開いて海と海をつなぐ「運河」をつくるという大きな挑戦をしました。<br>10年もの歳月と多くの人の知恵・努力によって、世界をつなぐ新しい近道が完成したのです。<br><br>私たちの毎日にも、「遠回りで大変だな」「壁があって進めないな」と感じることがあります。<br>そんなとき、諦めずに工夫を続けて新しい道をつくった人々の姿は、大きなヒントをくれます。<br><br>今日はぜひ、勉強や係の仕事で「どうすればもっとうまくいくかな？」と一つ工夫をしてみてください。<br>みなさんの小さなアイデアが、今日一日の新しい近道をつくりますよ。<br><br>それでは、今日も一日元気に頑張りましょう！" },
+      { id: "1116", month: 11, day: 16, large: "kyounoohanasi/1116.jpg", small: "kyounoohanasi/1116small.jpg", title: "ユネスコ憲章の採択から学ぶ、<br>思いやりと学びの力", body: "おはようございます。今日、11月16日は、世界の国々が力を合わせて平和をつくるために、ユネスコ憲章が採択された日にちなんだお話です。<br><br>国や言葉、考え方がちがっていても、お互いを知り、学び合うことで、思いやりの心は広がっていきます。<br><br>今日一日、まわりの人の「ちがい」を認めて、学び合う気持ちを大切にして過ごしましょう！" },
+      { id: "1113", month: 11, day: 13, title: "世界初のヘリコプター飛行から学ぶ、<br>好奇心と小さな一歩の大切さ", body: "おはようございます。今日、11月13日は、今から119年前の1907年、フランスで「人間を乗せたヘリコプター」が世界で初めて空へ浮かび上がることに成功した日です。<br><br>このヘリコプターを作ったのは、なんと飛行機会社の人ではなく、自転車屋さんだったポール・コルニュという人物でした。彼は父親と一緒に研究を重ね、二つの大きなプロペラがついた自作の機体に乗り込みました。そのとき浮かんだ高さは地面からわずか30センチほど、時間もたった20秒間でした。でも、この小さな浮上が、今の救助活動などで大活躍するヘリコプターの出発点になったのです。<br><br>この出来事は、「やってみたい！」という好奇心から踏み出した小さな一歩が、やがて大きな未来を切り開くことを教えてくれます。<br><br>みなさんも今日一日、最初の一歩を恐れずに、いろいろなことにワクワクしながらチャレンジしてみましょう！" },
+      { id: "1112", month: 11, day: 12, title: "ボイジャー1号に学ぶ、未知への挑戦と好奇心", body: "皆さん、おはようございます！今日11月12日は、1980年にNASAの惑星探査機『ボイジャー1号』が土星に最も近づき、美しい環や未知の衛星の鮮明な写真を地球へ届けてくれた記念すべき日です。<br><br>ボイジャー1号はその後も休むことなく飛び続け、今では太陽系を飛び出して、人類が作ったものとして最も遠い星間空間を航行しています。暗い宇宙の中を進み続けるボイジャーの旅は、私たちに「未知の世界へ踏み出す勇気」と「あきらめずに挑戦し続ける力」を教えてくれます。<br><br>皆さんも今日、初めて習う問題やちょっと苦手なことに出会ったら、「ボイジャーのように一歩前へ！」と心の中で唱えて挑戦してみませんか？自分の可能性を広げる素晴らしい一日にしていきましょう！" },
+      { id: "1111", month: 11, day: 11, title: "思いやりと挑戦のアインシュタイン", body: "皆さん、おはようございます！今日11月11日は、アインシュタインの好奇心と思いやりの心から学ぶ一日です。難しい問題にも笑顔で向き合い、お互いを思いやる温かい心を大切にしましょう！" },
+      { id: "1110", month: 11, day: 10, title: "最後まで諦めない心", body: "皆さん、おはようございます！途中で投げ出さずに工夫を重ねて最後までやり切る力。日々の小さな挑戦の積み重ねが、大きな力へと成長します。" },
+      { id: "1109", month: 11, day: 9, title: "ベルリンの壁崩壊から学ぶ、心の中の壁をなくす勇気", body: "今日11月9日はベルリンの壁が崩壊した日です。対話と笑顔で心の中の壁を取り払い、温かい声かけを交わす一日にしていきましょう！" }
+    ];
+
+    // Helper to test if image exists (HEAD on HTTP/HTTPS, Image fallback on file://)
+    async function checkImageExists(url) {
+      if (window.location.protocol !== 'file:') {
+        try {
+          const res = await fetch(url, { method: 'HEAD' });
+          return res.ok;
+        } catch (e) {
+          return false;
+        }
+      }
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = url;
+      });
+    }
+
+    // kyounoohanasi フォルダ内の画像を探す（png / jpg / jpeg、small版があればサムネイルに使用）
+    async function findPosterImages(id) {
+      const exts = ['png', 'jpg', 'jpeg'];
+      if (window.location.protocol === 'file:') {
+        // file:// ではサムネイル(small)を先に探し、見つからなければ通常画像を探す
+        const smallHits = await Promise.all(
+          exts.map(ext => checkImageExists(`kyounoohanasi/${id}small.${ext}`).then(ok => ok ? `kyounoohanasi/${id}small.${ext}` : ''))
+        );
+        const small = smallHits.find(Boolean) || "";
+        if (small) {
+          const largeHits = await Promise.all(
+            exts.map(ext => checkImageExists(`kyounoohanasi/${id}.${ext}`).then(ok => ok ? `kyounoohanasi/${id}.${ext}` : ''))
+          );
+          const large = largeHits.find(Boolean) || "";
+          return { large: large || small, small };
+        }
+        const largeHits = await Promise.all(
+          exts.map(ext => checkImageExists(`kyounoohanasi/${id}.${ext}`).then(ok => ok ? `kyounoohanasi/${id}.${ext}` : ''))
+        );
+        const large = largeHits.find(Boolean) || "";
+        return large ? { large, small: large } : null;
+      }
+
+      const [largeHits, smallHits] = await Promise.all([
+        Promise.all(exts.map(ext => checkImageExists(`kyounoohanasi/${id}.${ext}`).then(ok => ok ? `kyounoohanasi/${id}.${ext}` : ''))),
+        Promise.all(exts.map(ext => checkImageExists(`kyounoohanasi/${id}small.${ext}`).then(ok => ok ? `kyounoohanasi/${id}small.${ext}` : '')))
+      ]);
+      const large = largeHits.find(Boolean) || "";
+      const small = smallHits.find(Boolean) || "";
+      if (!large && !small) return null;
+      return { large: large || small, small: small || large };
+    }
+
+    function applyFeaturedStory({ dateLabel, title, body, smallImg, largeImg }) {
+      document.getElementById("featuredDateText").textContent = dateLabel;
+      document.getElementById("featuredStoryTitle").innerHTML = title;
+      document.getElementById("featuredStoryBody").innerHTML = body;
+      document.getElementById("modalStoryHeading").innerHTML = title;
+      if (smallImg || largeImg) {
+        document.getElementById("featuredPosterImg").src = smallImg || largeImg;
+        const fullUrl = largeImg || smallImg;
+        const modalImg = document.getElementById("modalFullImg");
+        modalImg.dataset.src = fullUrl;
+        if (document.getElementById("posterModal").classList.contains("open")) {
+          modalImg.src = fullUrl;
+        }
+        document.getElementById("btnDownloadFeatured").href = fullUrl;
+      }
+    }
+
+    // 最新のお話を自動表示（明日〜数日先の先出し準備画像も含め、最新日を自動優先）
+    async function autoSyncDailyStory() {
+      const fallbackToKnown = () => {
+        const pub = knownStories[0];
+        if (!pub) return;
+        applyFeaturedStory({
+          dateLabel: `${pub.month}月${pub.day}日のお話`,
+          title: pub.title,
+          body: pub.body,
+          smallImg: pub.small,
+          largeImg: pub.large
+        });
+      };
+
+      const now = new Date();
+      const days = [];
+      const DAYS_AHEAD = 3;  // 明日や明後日など直近未来の準備分も探す
+      const DAYS_BACK = 14;  // 過去14日前まで探す
+
+      // 新しい日付から順に探す（+3日後 〜 -14日前）
+      for (let offset = DAYS_AHEAD; offset >= -DAYS_BACK; offset--) {
+        const d = new Date(now);
+        d.setDate(d.getDate() + offset);
+        days.push({
+          id: String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'),
+          month: d.getMonth() + 1,
+          day: d.getDate()
+        });
+      }
+
+      // 新しい日付側から数日ずつ確認し、見つかった時点で過去日の検索を打ち切る
+      let target = null;
+      let imgs = null;
+      const BATCH_SIZE = 4;
+      for (let i = 0; i < days.length; i += BATCH_SIZE) {
+        const batch = days.slice(i, i + BATCH_SIZE);
+        const results = await Promise.all(batch.map(d => findPosterImages(d.id)));
+        const idx = results.findIndex(r => r !== null);
+        if (idx !== -1) {
+          target = batch[idx];
+          imgs = results[idx];
+          break;
+        }
+      }
+
+      if (!target || !imgs) {
+        fallbackToKnown();
+        return;
+      }
+
+      const matched = knownStories.find(s => s.id === target.id);
+      applyFeaturedStory({
+        dateLabel: `${target.month}月${target.day}日のお話`,
+        title: matched ? matched.title : `${target.month}月${target.day}日のお話`,
+        body: matched ? matched.body : `「朝の会のお話」ポスターが公開されました！画像をクリックして拡大し、教室掲示や印刷にご活用ください。`,
+        smallImg: imgs.small,
+        largeImg: imgs.large
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. Materials Dataset & Dynamic Detection of Newly Added PDFs
+    // -------------------------------------------------------------------------
+    const baseMaterials = [
+      { id: "TEXT38v2", volNum: 38.5, volLabel: "VOL.38 v2", title: "手書きメモから資料作成！Gemini Notebook活用術（図解版）", subtitle: "教育DX推進啓発資料（豆研修vol38の内容）。手書きメモや板書写真からPowerPoint・計算プリントを一瞬で生成", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT38v2.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT38v2_page_001.jpg", pdfFallback: true, isAutoDetected: true },
+      { id: "TEXT38", volNum: 38, volLabel: "VOL.38", title: "アップデート！！「Gemini Notebook」解説動画あり", subtitle: "チャット欄から直接生成！手書きメモや写真からPowerPoint・Excel・Word・Webサイトを一瞬で資料化", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT38.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT38_page_001.jpg", pdfFallback: true, isAutoDetected: true },
+      { id: "TEXT36", volNum: 36, volLabel: "VOL.36", title: "GEMからSKILLSへ！", subtitle: "「今日のお話GEM」のカスタムプロンプトを貼り付けて、自分だけのSkillsを作成する手順", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT36.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT36_page_001.jpg", pdfFallback: true, isAutoDetected: true },
+      { id: "TEXT35", volNum: 35, volLabel: "VOL.35", title: "GEMがSKILLSに代わります！解説動画あり", subtitle: "GemとSkillsの違いを知り、保護者宛文書作成Skillsをつくってみよう", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT35.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT35_page_001.jpg", pdfFallback: true, isAutoDetected: true },
+      { id: "TEXT34", volNum: 34, volLabel: "VOL.34", title: "AIからCanvaへ", subtitle: "AIで生成したテキストや構成を素早くCanvaに取り込んでデザイン化する手順", category: "canva", categoryName: "Canva・デザイン", pdfPath: "TEXT/TEXT34.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT34_page_001.png" },
+      { id: "TEXT33", volNum: 33, volLabel: "VOL.33", title: "ポータルサイトリニューアル", subtitle: "教育DX推進のための校内ポータルサイト構築とリニューアルのポイント", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT33.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT33_page_001.png" },
+      { id: "TEXT32", volNum: 32, volLabel: "VOL.32", title: "プロンプトを打って校内ポスターを作ろう", subtitle: "プロンプトを工夫して魅力的でわかりやすい校内掲示・ポスターを瞬時に作成", category: "prompt", categoryName: "プロンプト活用", pdfPath: "TEXT/TEXT32.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT32_page_001.png" },
+      { id: "TEXT31", volNum: 31, volLabel: "VOL.31", title: "生成AI活用に関する教職員アンケート", subtitle: "教職員のAI活用意識調査と教育DX推進に向けたアンケート集計・分析結果", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT31.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT31_page_001.png" },
+      { id: "TEXT30", volNum: 30, volLabel: "VOL.30", title: "教育DX推進 豆研修シリーズ VOL.30", subtitle: "30回記念・校内での定着に向けたステップアップ活用術", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT30.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT30_page_001.png" },
+      { id: "TEXT29", volNum: 29, volLabel: "VOL.29", title: "GAS＆Googleフォーム自動化", subtitle: "Googleフォームとスプレッドシート・GASを連携した自動集計と通知", category: "koumu", categoryName: "校務効率化", pdfPath: "TEXT/TEXT29.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT29_page_001.png" },
+      { id: "TEXT28", volNum: 28, volLabel: "VOL.28", title: "GEMをつかってみよう！解説動画あり", subtitle: "カスタムGemINI（GEM）を作成して毎日のルーチン業務を自動化する実践法", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT28.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT28_page_001.png" },
+      { id: "TEXT27", volNum: 27, volLabel: "VOL.27", title: "CANVAでパワポをつくろう！解説動画あり", subtitle: "Canvaを活用して防災や授業のプレゼンテーションスライドを効率的に作成", category: "canva", categoryName: "Canva・デザイン", pdfPath: "TEXT/TEXT27.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT27_page_001.png" },
+      { id: "TEXT26_coming", volNum: 26, volLabel: "VOL.26", title: "次回テーマ：授業準備AI活用", subtitle: "ただいま作成中！もうしばらくお待ちください。すてきなページをご用意しています！", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "#", imgPath: "", status: "coming_soon" },
+      { id: "TEXT25_b", volNum: 25.5, volLabel: "VOL.25 補足", title: "豆研修シリーズを動画にしてみました！", subtitle: "動画解説版の作成ノウハウと動画視聴による効果的な自習ステップ", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT25_b.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT25_b_page_001.png" },
+      { id: "TEXT25", volNum: 25, volLabel: "VOL.25", title: "教育DX推進担当者会議から！", subtitle: "担当者会議で出た現場のリアルな意見と今後のDXロードマップ", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT25.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT25_page_001.png" },
+      { id: "TEXT24_coming", volNum: 24, volLabel: "VOL.24", title: "次回テーマ：校務アシスタント", subtitle: "ただいま作成中！もうしばらくお待ちください。すてきなページをご用意しています！", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "#", imgPath: "", status: "coming_soon" },
+      { id: "TEXT23", volNum: 23, volLabel: "VOL.23", title: "キャンバシリーズ！画像編集", subtitle: "写真の切り抜きや背景透過、魔法の拡張を使った画像編集の決定版", category: "canva", categoryName: "Canva・デザイン", pdfPath: "TEXT/TEXT23.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT23_page_001.png" },
+      { id: "TEXT22", volNum: 22, volLabel: "VOL.22", title: "キャンバシリーズ！基本編", subtitle: "学校向けCanva教育機関アカウントの初期設定と基本操作ガイド", category: "canva", categoryName: "Canva・デザイン", pdfPath: "TEXT/TEXT22.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT22_page_001.png" },
+      { id: "TEXT21", volNum: 21, volLabel: "VOL.21", title: "議事録の作成！！", subtitle: "職員会議や委員会での発言メモを生成AIでスマートな議事録に要約", category: "koumu", categoryName: "校務効率化", pdfPath: "TEXT/TEXT21.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT21_page_001.png" },
+      { id: "TEXT20_b", volNum: 20.5, volLabel: "VOL.20 BEST", title: "Gemini BEST 20選", subtitle: "Geminiの教育現場における厳選活用法・プロンプトベスト20", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT20_b.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT20_b_page_001.png" },
+      { id: "TEXT20", volNum: 20, volLabel: "VOL.20", title: "1学期のまとめ 生成AI使えるベスト5！", subtitle: "1学期の実践で見えてきた、先生方が本当に使える神機能ベスト5", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT20.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT20_page_001.png" },
+      { id: "TEXT19", volNum: 19, volLabel: "VOL.19", title: "NotebookLMがGemini Notebookに", subtitle: "ノートブック型AIの進化と授業案・教材研究での革命的活用法", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT19.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT19_page_001.png" },
+      { id: "TEXT18", volNum: 18, volLabel: "VOL.18", title: "NotebookLM 研修まとめ", subtitle: "学校の指導要領やPDF資料を読み込ませて専属AIアシスタントを作る", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT18.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT18_page_001.png" },
+      { id: "TEXT17", volNum: 17, volLabel: "VOL.17", title: "実践テキスト＆補足まとめ", subtitle: "基本テキスト17の補足事項と現場での疑問点を解消するQ&A", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT17.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT17_page_001.png" },
+      { id: "TEXT16", volNum: 16, volLabel: "VOL.16", title: "生成AI実践マスター 第16回", subtitle: "プロンプトの精度を高める条件付けと出力フォーマット指定の極意", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT16.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT16_page_001.png" },
+      { id: "TEXT15", volNum: 15, volLabel: "VOL.15", title: "校務に使える便利アプリ特集", subtitle: "毎日の事務作業を半分に減らす、厳選された無料＆教育向けアプリ", category: "koumu", categoryName: "校務効率化", pdfPath: "TEXT/TEXT15.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT15_page_001.png" },
+      { id: "TEXT14", volNum: 14, volLabel: "VOL.14", title: "Canva活用編 Part 2", subtitle: "テンプレートを活用した学級通信・プリントの時短デザイン技法", category: "canva", categoryName: "Canva・デザイン", pdfPath: "TEXT/TEXT14.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT14_page_001.png" },
+      { id: "TEXT13", volNum: 13, volLabel: "VOL.13", title: "学級目標が本物の歌に！", subtitle: "音楽AIを活用して、児童生徒と決めた学級目標をオリジナルソングに昇華", category: "prompt", categoryName: "プロンプト活用", pdfPath: "TEXT/TEXT13.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT13_page_001.png" },
+      { id: "TEXT12", volNum: 12, volLabel: "VOL.12", title: "写真を映画の世界に", subtitle: "学校行事の写真やイラストをAIでエモーショナルなシネマ風グラフィックに変換", category: "prompt", categoryName: "プロンプト活用", pdfPath: "TEXT/TEXT12.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT12_page_001.png" },
+      { id: "TEXT11", volNum: 11, volLabel: "VOL.11", title: "同僚ボットの作成・活用", subtitle: "いつでも相談できるAIの同僚パートナーをつくるための設計手順", category: "koumu", categoryName: "校務効率化", pdfPath: "TEXT/TEXT11.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT11_page_001.png" },
+      { id: "TEXT10", volNum: 10, volLabel: "VOL.10", title: "画像生成AIの基礎と実践", subtitle: "授業教材やワークシートに使えるイラスト・図解のプロンプト入門", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT10.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT10_page_001.png" },
+      { id: "TEXT9", volNum: 9, volLabel: "VOL.9", title: "魔法のプロンプト集", subtitle: "指示を変えるだけで劇的に回答が変わる、教員向け必携プロンプト集", category: "prompt", categoryName: "プロンプト活用", pdfPath: "TEXT/TEXT9.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT9_page_001.png" },
+      { id: "TEXT8", volNum: 8, volLabel: "VOL.8", title: "Canva入門ガイド", subtitle: "直感的操作でデザイン！Canva for Educationの初歩から応用まで", category: "canva", categoryName: "Canva・デザイン", pdfPath: "TEXT/TEXT8.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT8_page_001.png" },
+      { id: "TEXT7", volNum: 7, volLabel: "VOL.7", title: "生成AI基礎テキスト 7", subtitle: "安全な教育利用のための情報モラルと著作権・肖像権チェックポイント", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT7.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT7_page_001.png" },
+      { id: "TEXT6", volNum: 6, volLabel: "VOL.6", title: "生成AI基礎テキスト 6", subtitle: "授業案作成のステップアップ：単元目標と児童生徒のつまずき予測", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT6.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT6_page_001.png" },
+      { id: "TEXT5", volNum: 5, volLabel: "VOL.5", title: "生成AI基礎テキスト 5", subtitle: "テスト問題や小テストの作成支援と模範解答・解説の自動生成", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT5.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT5_page_001.png" },
+      { id: "TEXT4", volNum: 4, volLabel: "VOL.4", title: "生成AI基礎テキスト 4", subtitle: "長文の教育論文や文科省答申の要点を一瞬で抽出する要約テクニック", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT4.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT4_page_001.png" },
+      { id: "TEXT3", volNum: 3, volLabel: "VOL.3", title: "生成AI基礎テキスト 3", subtitle: "校外学習のしおりや保護者宛ての各種通知文の原案をすばやく作成", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT3.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT3_page_001.png" },
+      { id: "TEXT2", volNum: 2, volLabel: "VOL.2", title: "生成AI基礎テキスト 2", subtitle: "質問の仕方で差がつく！AIから最適な回答を引き出すための3つのコツ", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT2.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT2_page_001.png" },
+      { id: "TEXT1", volNum: 1, volLabel: "VOL.1", title: "生成AI基礎テキスト 1", subtitle: "生成AIのファーストステップ：教育現場での第一歩とアカウント設定", category: "basic", categoryName: "基本編", pdfPath: "TEXT/TEXT1.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT1_page_001.png" }
+    ];
+
+    let dynamicMaterials = [...baseMaterials];
+
+    // Helper to probe if a newly uploaded PDF exists (e.g. TEXT39, TEXT40...)
+    async function probeNewPdfs() {
+      let nextVol = 39; // TEXT35・TEXT36・TEXT38・TEXT38v2 は登録済み。TEXT39以降は自動検出
+      let foundNew = false;
+      while (nextVol <= 50) {
+        const testPdf = `TEXT/TEXT${nextVol}.pdf`;
+        try {
+          const res = await fetch(testPdf, { method: 'HEAD' });
+          if (res.ok) {
+            // New PDF found! Automatically add card without any HTML edits!
+            dynamicMaterials.unshift({
+              id: `TEXT${nextVol}`,
+              volNum: nextVol,
+              volLabel: `VOL.${nextVol}`,
+              title: `教育DX推進 豆研修 VOL.${nextVol}`,
+              subtitle: `最新アップロード教材。クリックして高解像度PDFテキストを閲覧できます。`,
+              category: "mame",
+              categoryName: "豆研修シリーズ",
+              pdfPath: testPdf,
+              imgPath: "", // Will be auto-rendered by PDF.js!
+              isAutoDetected: true
+            });
+            foundNew = true;
+            nextVol++;
+          } else {
+            break;
+          }
+        } catch (e) {
+          break;
+        }
+      }
+
+      if (foundNew) {
+        updateCategoryCounts();
+        renderMaterials();
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. Rendering & Dynamic Canvas Injection
+    // -------------------------------------------------------------------------
+    let currentCategory = "all";
+    let searchQuery = "";
+    let sortOrder = "newest";
+
+    const grid = document.getElementById("materialsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const filterTabs = document.getElementById("filterTabs");
+
+    function renderMaterials() {
+      let filtered = dynamicMaterials.filter(item => {
+        if (currentCategory === "all") return true;
+        return item.category === currentCategory;
+      });
+
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.toLowerCase().trim();
+        filtered = filtered.filter(item => {
+          return item.title.toLowerCase().includes(q) ||
+                 item.subtitle.toLowerCase().includes(q) ||
+                 item.volLabel.toLowerCase().includes(q) ||
+                 item.categoryName.toLowerCase().includes(q);
+        });
+      }
+
+      filtered.sort((a, b) => {
+        return sortOrder === "newest" ? (b.volNum - a.volNum) : (a.volNum - b.volNum);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: #fff; border-radius: 12px; border: 1px dashed #cbd5e1;">
+            <p style="font-size: 1.125rem; font-weight: 700; color: #64748B;">該当する教材が見つかりませんでした。</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        if (item.status === "coming_soon") {
+          return `
+            <div class="material-card" style="background: linear-gradient(135deg, #FEF9C3 0%, #FEF08A 100%); border: 2px dashed #EAB308;">
+              <div class="card-thumb-wrapper" style="background: transparent; flex-direction: column; padding: 20px; text-align: center;">
+                <span style="background: #DC2626; color: #FFF; font-weight: 800; font-size: 0.8125rem; padding: 4px 12px; border-radius: 100px; margin-bottom: 8px;">ただいま作成中</span>
+                <div style="font-size: 0.75rem; font-weight: 700; color: #854D0E;">もうしばらくお待ちください！</div>
+              </div>
+              <div class="card-info">
+                <div>
+                  <div class="card-vol-label" style="color: #D97706;">${item.volLabel}</div>
+                  <h4 class="card-title" style="color: #78350F;">${item.title}</h4>
+                  <p class="card-desc">${item.subtitle}</p>
+                </div>
+                <div class="card-footer">
+                  <span class="category-pill">準備中</span>
+                  <span>近日公開</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // If imagePath is empty, use a Canvas element for PDF.js to auto-render!
+        const mediaHtml = item.imgPath 
+          ? `<img src="${item.imgPath}" alt="${item.title}" class="card-thumb-img" loading="lazy"${item.pdfFallback ? ` onerror="thumbFallbackToPdf(this, '${item.pdfPath}')"` : ''}>`
+          : `<canvas class="pdf-canvas-thumb" data-pdf="${item.pdfPath}"></canvas>`;
+
+        return `
+          <div class="material-card" data-id="${item.id}">
+            <a href="${item.pdfPath}" target="_blank" rel="noopener noreferrer" class="card-thumb-wrapper" title="${item.title} をPDFで開く">
+              <span class="pdf-badge-tag">PDF</span>
+              <span class="vol-badge-tag">${item.volLabel}</span>
+              ${item.isAutoDetected ? '<span style="position:absolute; bottom:10px; left:10px; background:#10B981; color:#fff; font-size:0.6875rem; font-weight:800; padding:2px 8px; border-radius:100px; z-index:2;">NEW!</span>' : ''}
+              ${mediaHtml}
+              <div class="card-overlay">
+                <span class="overlay-action-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  PDFを開く ↗
+                </span>
+              </div>
+            </a>
+            <div class="card-info">
+              <div>
+                <div class="card-vol-label">${item.volLabel}</div>
+                <h4 class="card-title">
+                  <a href="${item.pdfPath}" target="_blank" rel="noopener noreferrer" style="color: inherit;">
+                    ${item.title}
+                  </a>
+                </h4>
+                <p class="card-desc">${item.subtitle}</p>
+              </div>
+              <div class="card-footer">
+                <span class="category-pill">${item.categoryName}</span>
+                <a href="${item.pdfPath}" target="_blank" rel="noopener noreferrer" style="color: var(--primary-light); font-weight: 700;">
+                  読む ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Trigger PDF.js rendering for any canvas thumbnails
+      document.querySelectorAll('canvas.pdf-canvas-thumb').forEach(canvas => {
+        const pdfUrl = canvas.getAttribute('data-pdf');
+        if (pdfUrl) {
+          renderPdfFirstPageToCanvas(pdfUrl, canvas);
+        }
+      });
+    }
+
+    // サムネイルPNGが無い場合は、PDFの1ページ目から自動生成して表示
+    function thumbFallbackToPdf(imgEl, pdfUrl) {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'pdf-canvas-thumb';
+      canvas.setAttribute('data-pdf', pdfUrl);
+      imgEl.replaceWith(canvas);
+      renderPdfFirstPageToCanvas(pdfUrl, canvas);
+    }
+
+    function updateCategoryCounts() {
+      const counts = {
+        all: dynamicMaterials.length,
+        mame: dynamicMaterials.filter(i => i.category === "mame").length,
+        canva: dynamicMaterials.filter(i => i.category === "canva").length,
+        koumu: dynamicMaterials.filter(i => i.category === "koumu").length,
+        prompt: dynamicMaterials.filter(i => i.category === "prompt").length,
+        basic: dynamicMaterials.filter(i => i.category === "basic").length
+      };
+
+      document.getElementById("countAll").textContent = counts.all;
+      document.getElementById("countMame").textContent = counts.mame;
+      document.getElementById("countCanva").textContent = counts.canva;
+      document.getElementById("countKoumu").textContent = counts.koumu;
+      document.getElementById("countPrompt").textContent = counts.prompt;
+      document.getElementById("countBasic").textContent = counts.basic;
+    }
+
+    // Modal Interaction
+    const posterModal = document.getElementById("posterModal");
+    const openPosterModal = document.getElementById("openPosterModal");
+    const btnPreviewPoster = document.getElementById("btnPreviewPoster");
+    const closePosterModal = document.getElementById("closePosterModal");
+
+    function openModal() {
+      const modalImg = document.getElementById("modalFullImg");
+      if (modalImg && modalImg.dataset.src && modalImg.getAttribute("src") !== modalImg.dataset.src) {
+        modalImg.src = modalImg.dataset.src;
+      }
+      posterModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal() {
+      posterModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    openPosterModal.addEventListener("click", openModal);
+    btnPreviewPoster.addEventListener("click", openModal);
+    closePosterModal.addEventListener("click", closeModal);
+    posterModal.addEventListener("click", (e) => {
+      if (e.target === posterModal) closeModal();
+    });
+
+    // Scroll to Top
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 400) {
+        scrollTopBtn.classList.add("visible");
+      } else {
+        scrollTopBtn.classList.remove("visible");
+      }
+    });
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Filter, Search, Sort Events
+    filterTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.dataset.category;
+      renderMaterials();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMaterials();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      sortOrder = e.target.value;
+      renderMaterials();
+    });
+
+    // Initialization: Render materials, check today's story, probe for new PDFs after deferred PDF.js loads
+    updateCategoryCounts();
+    renderMaterials();
+    autoSyncDailyStory();
+    window.addEventListener("DOMContentLoaded", () => {
+      ensurePdfJsWorker();
+      probeNewPdfs();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>江戸の三大改革クイズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fff7e8;
+        --bg2: #e8f7f4;
+        --card: #ffffff;
+        --ink: #2b2118;
+        --ink-soft: #5c4a38;
+        --orange: #f97316;
+        --orange-dark: #c2570b;
+        --teal: #0e9f8a;
+        --teal-dark: #0a7a68;
+        --yellow: #ffc93c;
+        --pink: #ff6b9d;
+        --line: #f0dfc8;
+        --good: #16a34a;
+        --good-bg: #e7f9ee;
+        --bad: #dc2626;
+        --bad-bg: #fdecec;
+        --choice-bg: #fffdf8;
+        --choice-hover: #fff3dd;
+        --shadow: 0 6px 0 rgba(43, 33, 24, 0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1d1712;
+          --bg2: #12211e;
+          --card: #2a211a;
+          --ink: #fdf3e3;
+          --ink-soft: #d8c3a5;
+          --orange: #fb923c;
+          --orange-dark: #fdba74;
+          --teal: #2dd4bf;
+          --teal-dark: #5eead4;
+          --yellow: #fcd34d;
+          --pink: #f9a8d4;
+          --line: #4a382a;
+          --good: #4ade80;
+          --good-bg: #14301f;
+          --bad: #f87171;
+          --bad-bg: #3a1a1a;
+          --choice-bg: #332820;
+          --choice-hover: #3f3125;
+          --shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 12% 8%, rgba(255, 201, 60, 0.35), transparent 34%),
+          radial-gradient(circle at 88% 92%, rgba(14, 159, 138, 0.22), transparent 38%),
+          linear-gradient(160deg, var(--bg), var(--bg2));
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+      button { font-family: inherit; cursor: pointer; }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      /* ---------- start screen ---------- */
+      .hero { text-align: center; padding: 28px 8px 8px; }
+      .chant {
+        display: inline-block;
+        background: var(--card);
+        border: 3px dashed var(--orange);
+        border-radius: 999px;
+        padding: 8px 20px;
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--orange-dark);
+        letter-spacing: 0.04em;
+      }
+      h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+        font-weight: 800;
+        margin: 18px 0 6px;
+        line-height: 1.25;
+      }
+      h1 .accent { color: var(--orange); }
+      .hero p.lead { font-size: 1.05rem; color: var(--ink-soft); margin: 6px auto 0; max-width: 30em; }
+      .reform-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 26px 0 8px; text-align: left; }
+      @media (min-width: 560px) { .reform-cards { grid-template-columns: repeat(4, 1fr); } }
+      .reform-card {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 18px;
+        padding: 14px 12px;
+        box-shadow: var(--shadow);
+      }
+      .reform-card .era { font-weight: 800; font-size: 1.05rem; }
+      .reform-card .who { font-size: 0.85rem; color: var(--ink-soft); margin-top: 2px; }
+      .reform-card.c1 { border-top: 8px solid var(--teal); }
+      .reform-card.c2 { border-top: 8px solid var(--yellow); }
+      .reform-card.c3 { border-top: 8px solid var(--pink); }
+      .reform-card.c4 { border-top: 8px solid var(--orange); }
+      .big-btn {
+        display: inline-block;
+        border: none;
+        background: var(--orange);
+        color: #fff;
+        font-size: 1.3rem;
+        font-weight: 800;
+        padding: 18px 44px;
+        border-radius: 999px;
+        box-shadow: 0 6px 0 var(--orange-dark);
+        margin-top: 26px;
+        min-height: 60px;
+        transition: transform 0.08s ease, box-shadow 0.08s ease;
+      }
+      .big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--orange-dark); }
+      .hero .note { margin-top: 14px; font-size: 0.9rem; color: var(--ink-soft); }
+
+      /* ---------- quiz screen ---------- */
+      .hidden { display: none !important; }
+      .progress-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+      .q-count { font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+      .score-chip {
+        background: var(--card); border: 2px solid var(--line); border-radius: 999px;
+        padding: 4px 14px; font-weight: 800; white-space: nowrap;
+      }
+      .score-chip .star { color: var(--yellow); }
+      .bar { height: 16px; background: var(--card); border: 2px solid var(--line); border-radius: 999px; overflow: hidden; margin: 12px 0 20px; }
+      .bar-fill { height: 100%; width: 0%; background: repeating-linear-gradient(45deg, var(--teal) 0 14px, #14b8a6 14px 28px); border-radius: 999px; transition: width 0.4s ease; }
+      @media (prefers-color-scheme: dark) { .bar-fill { background: repeating-linear-gradient(45deg, var(--teal) 0 14px, #0d9488 14px 28px); } }
+      .q-card {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 24px;
+        padding: 22px 18px;
+        box-shadow: var(--shadow);
+      }
+      .q-tag {
+        display: inline-block; font-size: 0.85rem; font-weight: 800;
+        background: var(--bg2); color: var(--teal-dark);
+        border-radius: 999px; padding: 4px 14px; margin-bottom: 10px;
+      }
+      .q-text { font-size: clamp(1.2rem, 5vw, 1.45rem); font-weight: 800; line-height: 1.5; margin: 0 0 18px; }
+      .q-text ruby rt { font-size: 0.55em; font-weight: 700; color: var(--ink-soft); }
+      .choices { display: grid; gap: 12px; }
+      .choice {
+        display: flex; align-items: center; gap: 12px;
+        width: 100%; text-align: left;
+        background: var(--choice-bg);
+        border: 3px solid var(--line);
+        border-radius: 18px;
+        padding: 14px 16px;
+        font-size: 1.1rem; font-weight: 700; color: var(--ink);
+        min-height: 60px;
+        transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+      }
+      .choice:hover:not(:disabled) { background: var(--choice-hover); border-color: var(--yellow); }
+      .choice:active:not(:disabled) { transform: scale(0.99); }
+      .choice .mark {
+        flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+        display: grid; place-items: center;
+        background: var(--bg); border: 2px solid var(--line);
+        font-weight: 800; font-size: 1rem;
+      }
+      .choice:disabled { cursor: default; opacity: 1; }
+      .choice.correct { border-color: var(--good); background: var(--good-bg); }
+      .choice.correct .mark { background: var(--good); border-color: var(--good); color: #fff; }
+      .choice.wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .choice.wrong .mark { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .choice.dim { opacity: 0.55; }
+
+      .feedback {
+        margin-top: 18px; border-radius: 18px; padding: 16px 18px;
+        border: 2px solid var(--line); background: var(--card);
+      }
+      .feedback.good { border-color: var(--good); background: var(--good-bg); }
+      .feedback.bad { border-color: var(--bad); background: var(--bad-bg); }
+      .praise { font-size: 1.25rem; font-weight: 800; margin: 0 0 6px; }
+      .feedback.good .praise { color: var(--good); }
+      .feedback.bad .praise { color: var(--bad); }
+      .explain { margin: 0; font-size: 1rem; }
+      .lyric {
+        margin: 10px 0 0; font-size: 0.92rem; color: var(--ink-soft);
+        border-top: 2px dashed var(--line); padding-top: 8px;
+      }
+      .lyric::before { content: "🎵 歌詞："; font-weight: 800; }
+      .next-row { text-align: center; margin-top: 18px; }
+      .next-btn {
+        border: none; background: var(--teal); color: #fff;
+        font-size: 1.15rem; font-weight: 800;
+        padding: 14px 38px; border-radius: 999px; min-height: 56px;
+        box-shadow: 0 5px 0 var(--teal-dark);
+        transition: transform 0.08s ease, box-shadow 0.08s ease;
+      }
+      .next-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--teal-dark); }
+      @media (prefers-color-scheme: dark) { .next-btn { color: #06231e; } .big-btn { color: #2b1503; } }
+
+      /* ---------- result screen ---------- */
+      .result-card {
+        background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+        padding: 28px 20px; text-align: center; box-shadow: var(--shadow); margin-top: 10px;
+      }
+      .result-card h2 { font-size: 1.6rem; margin: 0 0 4px; font-weight: 800; }
+      .stars { font-size: 3rem; letter-spacing: 0.12em; line-height: 1.2; margin: 8px 0 2px; }
+      .stars .on { color: var(--yellow); text-shadow: 0 2px 0 rgba(0,0,0,0.12); }
+      .stars .off { color: var(--line); }
+      .score-big { font-size: 2.6rem; font-weight: 800; margin: 4px 0; }
+      .score-big small { font-size: 1.1rem; color: var(--ink-soft); }
+      .result-msg { font-size: 1.05rem; color: var(--ink-soft); margin: 6px auto 0; max-width: 30em; }
+      .review { margin-top: 28px; text-align: left; }
+      .review h3 { font-size: 1.25rem; font-weight: 800; margin: 0 0 12px; text-align: center; }
+      .review-item {
+        background: var(--card); border: 2px solid var(--line); border-radius: 16px;
+        padding: 14px 16px; margin-bottom: 10px;
+      }
+      .review-item .rq { font-weight: 800; margin: 0 0 4px; }
+      .review-item .ra { margin: 0; font-size: 0.95rem; }
+      .review-item .ra .ok { color: var(--good); font-weight: 800; }
+      .review-item .ra .ng { color: var(--bad); font-weight: 800; }
+      .review-item .re { margin: 4px 0 0; font-size: 0.9rem; color: var(--ink-soft); }
+      .retry-row { text-align: center; margin-top: 8px; }
+      .burst { font-size: 1.6rem; letter-spacing: 0.4em; text-align: center; height: 1.6em; }
+      @media (prefers-reduced-motion: no-preference) {
+        .pop { animation: pop 0.35s ease; }
+        @keyframes pop { 0% { transform: scale(0.85); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- スタート画面 -->
+      <section id="start-screen">
+        <div class="hero">
+          <span class="chant">きょうほう　たぬま　かんせい　てんぽう！</span>
+          <h1>江戸の<span class="accent">三大改革</span>クイズ</h1>
+          <p class="lead">歌に出てきた改革を思い出して答えよう！ぜんぶで10問、4つの中から1つ選ぶクイズだよ。</p>
+          <div class="reform-cards">
+            <div class="reform-card c1"><div class="era">享保の改革</div><div class="who">徳川吉宗</div></div>
+            <div class="reform-card c2"><div class="era">田沼の政治</div><div class="who">田沼意次</div></div>
+            <div class="reform-card c3"><div class="era">寛政の改革</div><div class="who">松平定信</div></div>
+            <div class="reform-card c4"><div class="era">天保の改革</div><div class="who">水野忠邦</div></div>
+          </div>
+          <button class="big-btn" id="start-btn" type="button">クイズスタート！</button>
+          <p class="note">答えるたびに、歌詞にそった解説が出るよ。</p>
+        </div>
+      </section>
+
+      <!-- クイズ画面 -->
+      <section id="quiz-screen" class="hidden">
+        <div class="progress-head">
+          <span class="q-count" id="q-count">第1問 ／ 10問</span>
+          <span class="score-chip"><span class="star">★</span> 正解 <span id="score-now">0</span></span>
+        </div>
+        <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        <div class="q-card" id="q-card">
+          <span class="q-tag" id="q-tag"></span>
+          <p class="q-text" id="q-text"></p>
+          <div class="choices" id="choices"></div>
+          <div class="feedback hidden" id="feedback">
+            <p class="praise" id="praise"></p>
+            <p class="explain" id="explain"></p>
+            <p class="lyric" id="lyric"></p>
+          </div>
+          <div class="next-row hidden" id="next-row">
+            <button class="next-btn" id="next-btn" type="button">つぎの問題へ ▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 結果画面 -->
+      <section id="result-screen" class="hidden">
+        <div class="burst" id="burst" aria-hidden="true"></div>
+        <div class="result-card">
+          <h2>クイズ しゅうりょう！</h2>
+          <div class="stars" id="stars" aria-label="星評価"></div>
+          <p class="score-big"><span id="score-final">0</span><small> ／ 10点</small></p>
+          <p class="result-msg" id="result-msg"></p>
+          <div class="retry-row">
+            <button class="big-btn" id="retry-btn" type="button">もう一度あそぶ</button>
+          </div>
+        </div>
+        <div class="review">
+          <h3>全問題のふりかえり</h3>
+          <div id="review-list"></div>
+        </div>
+        <div class="retry-row">
+          <button class="big-btn" id="retry-btn2" type="button">もう一度あそぶ</button>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+      var QUESTIONS = [
+        {
+          tag: "享保の改革",
+          q: "享保（きょうほう）の改革をした、八代将軍はだれ？",
+          choices: ["徳川吉宗", "徳川家治", "松平定信", "水野忠邦"],
+          answer: 0,
+          explain: "八代将軍の徳川吉宗が、享保の改革をはじめました。米の改革で有名なので「米将軍」ともよばれます。",
+          lyric: "八代将軍 よしむね／享保の改革 はじまった"
+        },
+        {
+          tag: "享保の改革",
+          q: "吉宗が、人々の声を聞くためにおいた箱はどれ？",
+          choices: ["玉手箱", "目安箱", "宝箱", "意見箱"],
+          answer: 1,
+          explain: "目安箱（めやすばこ）です。人々が手紙を入れて、将軍に直接お願いや意見を届けられるようにしました。",
+          lyric: "目安箱で 声を聞き"
+        },
+        {
+          tag: "享保の改革",
+          q: "吉宗が決めた、裁判（さいばん）のルールをまとめた本はどれ？",
+          choices: ["御成敗式目", "武家諸法度", "公事方御定書", "五箇条の御誓文"],
+          answer: 2,
+          explain: "公事方御定書（くじかたおさだめがき）です。裁判の進め方や罰のルールを決めて、公平な裁判を目指しました。",
+          lyric: "公事方御定書 法を決め"
+        },
+        {
+          tag: "享保の改革",
+          q: "「足高（たしだか）の制」は、どんな仕組み？",
+          choices: [
+            "足の速い人を集める仕組み",
+            "身分にかかわらず、能力のある人を役人に選ぶ仕組み",
+            "背の高い人だけが将軍になれる仕組み",
+            "米をたくさん食べた人をほめる仕組み"
+          ],
+          answer: 1,
+          explain: "足高の制は、役職に必要な収入を幕府が足してあげることで、身分の低い人でも能力があれば大事な役職につけるようにした仕組みです。あわせて、大名に米を出させる「上米（あげまい）」も行いました。",
+          lyric: "上米させて 米を足し／足高の制で 人を選ぶ"
+        },
+        {
+          tag: "田沼意次",
+          q: "老中の田沼意次は、株仲間（かぶなかま）をどうした？",
+          choices: ["ぜんぶ禁止した", "解散させた", "認めて、税をとった", "外国に売った"],
+          answer: 2,
+          explain: "田沼意次は、商人の集まり「株仲間」を認めて、税をとりました。商業を大事にして、お金がまわる政治を目指したのです。",
+          lyric: "株仲間を 認めて 税をとる"
+        },
+        {
+          tag: "田沼意次",
+          q: "田沼意次が進めたことで、正しいのはどれ？",
+          choices: [
+            "印旛沼（いんばぬま）の干拓と、俵物（たわらもの）の輸出",
+            "鎖国をやめて開国した",
+            "キリスト教を広めた",
+            "新しい都を京都に作った"
+          ],
+          answer: 0,
+          explain: "田沼は印旛沼を干拓して新しい田んぼを作ろうとし、海産物の俵物を外国へ輸出して銀や金をかせごうとしました。",
+          lyric: "印旛沼 干拓 俵物 輸出／商業 重視で お金がまわる"
+        },
+        {
+          tag: "寛政の改革",
+          q: "寛政（かんせい）の改革をした松平定信が、ききんにそなえて米をたくわえた仕組みはどれ？",
+          choices: ["上米", "囲米", "俵物", "年貢"],
+          answer: 1,
+          explain: "囲米（かこいまい）です。豊作の年に米をたくわえておき、ききんの年に困った人々を助けるために使いました。",
+          lyric: "松平 定信 寛政の改革／米をたくわえる 囲米"
+        },
+        {
+          tag: "寛政の改革",
+          q: "松平定信が出した「棄捐令（きえんれい）」とは、どんな命令？",
+          choices: [
+            "古い家をこわす命令",
+            "旗本や御家人の借金を、ちゃら（なし）にする命令",
+            "学校をぜんぶ閉める命令",
+            "米を食べるのを禁止する命令"
+          ],
+          answer: 1,
+          explain: "棄捐令は、お金に困っていた旗本・御家人の借金を帳消しにする命令です。でも、お金を貸す人がいなくなって、かえって困る人も出ました。",
+          lyric: "借金ちゃらの 棄捐令"
+        },
+        {
+          tag: "寛政の改革",
+          q: "「寛政異学の禁（かんせいいがくのきん）」で、定信が教えるように決めた学問はどれ？",
+          choices: ["蘭学", "国学", "朱子学", "仏教"],
+          answer: 2,
+          explain: "幕府の学校では朱子学（しゅしがく）だけを正しい学問とし、それ以外の学問を教えることを禁止しました。これが寛政異学の禁です。",
+          lyric: "朱子学いがいは ダメ！ 寛政異学の禁"
+        },
+        {
+          tag: "天保の改革",
+          q: "天保（てんぽう）の改革の水野忠邦は、株仲間をどうした？田沼とは逆だよ！",
+          choices: ["認めて税をとった", "解散させた", "外国に作らせた", "何もしなかった"],
+          answer: 1,
+          explain: "水野忠邦は株仲間を解散させて、物価を下げようとしました。田沼が「認めた」のと正反対です。でも、江戸・大阪の近くの土地を取り上げる「上知令（あげちれい）」は反対が強く、水野は失脚してしまいました。",
+          lyric: "株仲間を 認めた 田沼／株仲間を 解散 水野／逆だよ 逆！"
+        }
+      ];
+
+      var PRAISE = [
+        "すごい！大正解！🎉",
+        "やったね！その通り！✨",
+        "かんぺき！よく覚えていたね！🌟",
+        "大正解！きみは改革マスターだ！🏆",
+        "ピッタリ正解！すばらしい！👏"
+      ];
+      var CHEER = [
+        "おしい！でも大丈夫、解説で覚えよう！",
+        "ドンマイ！ここで覚えればバッチリだよ！",
+        "まちがえても平気！歌を思い出してみよう！",
+        "あと少し！正解を確認して進もう！"
+      ];
+
+      var startScreen = document.getElementById("start-screen");
+      var quizScreen = document.getElementById("quiz-screen");
+      var resultScreen = document.getElementById("result-screen");
+      var qCount = document.getElementById("q-count");
+      var scoreNow = document.getElementById("score-now");
+      var barFill = document.getElementById("bar-fill");
+      var qTag = document.getElementById("q-tag");
+      var qText = document.getElementById("q-text");
+      var qCard = document.getElementById("q-card");
+      var choicesEl = document.getElementById("choices");
+      var feedback = document.getElementById("feedback");
+      var praiseEl = document.getElementById("praise");
+      var explainEl = document.getElementById("explain");
+      var lyricEl = document.getElementById("lyric");
+      var nextRow = document.getElementById("next-row");
+      var nextBtn = document.getElementById("next-btn");
+
+      var current = 0;
+      var score = 0;
+      var answers = []; // {picked: index, correct: bool}
+      var answered = false;
+
+      function show(el) { el.classList.remove("hidden"); }
+      function hide(el) { el.classList.add("hidden"); }
+
+      function startQuiz() {
+        current = 0;
+        score = 0;
+        answers = [];
+        scoreNow.textContent = "0";
+        hide(startScreen);
+        hide(resultScreen);
+        show(quizScreen);
+        renderQuestion();
+        window.scrollTo({ top: 0 });
+      }
+
+      function renderQuestion() {
+        answered = false;
+        var q = QUESTIONS[current];
+        qCount.textContent = "第" + (current + 1) + "問 ／ " + QUESTIONS.length + "問";
+        barFill.style.width = (current / QUESTIONS.length * 100) + "%";
+        qTag.textContent = q.tag;
+        qText.textContent = q.q;
+        choicesEl.innerHTML = "";
+        hide(feedback);
+        hide(nextRow);
+        feedback.classList.remove("good", "bad");
+
+        var labels = ["A", "B", "C", "D"];
+        q.choices.forEach(function (choice, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice";
+          var mark = document.createElement("span");
+          mark.className = "mark";
+          mark.textContent = labels[i];
+          var txt = document.createElement("span");
+          txt.textContent = choice;
+          btn.appendChild(mark);
+          btn.appendChild(txt);
+          btn.addEventListener("click", function () { pickAnswer(i, btn); });
+          choicesEl.appendChild(btn);
+        });
+
+        if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+          qCard.classList.remove("pop");
+          void qCard.offsetWidth;
+          qCard.classList.add("pop");
+        }
+      }
+
+      function pickAnswer(i, btn) {
+        if (answered) return;
+        answered = true;
+        var q = QUESTIONS[current];
+        var correct = i === q.answer;
+        answers.push({ picked: i, correct: correct });
+        if (correct) {
+          score++;
+          scoreNow.textContent = String(score);
+        }
+        var buttons = choicesEl.querySelectorAll(".choice");
+        buttons.forEach(function (b, idx) {
+          b.disabled = true;
+          if (idx === q.answer) b.classList.add("correct");
+          else if (idx === i) b.classList.add("wrong");
+          else b.classList.add("dim");
+        });
+        praiseEl.textContent = correct
+          ? PRAISE[Math.floor(Math.random() * PRAISE.length)]
+          : CHEER[Math.floor(Math.random() * CHEER.length)] + " 正解は「" + q.choices[q.answer] + "」だよ。";
+        explainEl.textContent = q.explain;
+        lyricEl.textContent = q.lyric;
+        feedback.classList.add(correct ? "good" : "bad");
+        show(feedback);
+        nextBtn.textContent = current === QUESTIONS.length - 1 ? "結果を見る 🎉" : "つぎの問題へ ▶";
+        show(nextRow);
+        barFill.style.width = ((current + 1) / QUESTIONS.length * 100) + "%";
+        nextBtn.focus();
+      }
+
+      function nextQuestion() {
+        current++;
+        if (current < QUESTIONS.length) {
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          showResult();
+        }
+      }
+
+      function starCount() {
+        if (score >= 9) return 3;
+        if (score >= 6) return 2;
+        if (score >= 3) return 1;
+        return 0;
+      }
+
+      function showResult() {
+        hide(quizScreen);
+        show(resultScreen);
+        document.getElementById("score-final").textContent = String(score);
+        var n = starCount();
+        var starsEl = document.getElementById("stars");
+        starsEl.innerHTML = "";
+        for (var s = 0; s < 3; s++) {
+          var sp = document.createElement("span");
+          sp.className = s < n ? "on" : "off";
+          sp.textContent = "★";
+          starsEl.appendChild(sp);
+        }
+        starsEl.setAttribute("aria-label", "星" + n + "つ");
+        var msg;
+        if (score === 10) msg = "全問正解！きみは江戸の三大改革マスターだ！歌もバッチリ覚えたね。";
+        else if (score >= 8) msg = "すごい！あと少しで全問正解。まちがえた問題をふりかえってみよう。";
+        else if (score >= 5) msg = "よくがんばったね！ふりかえりで歌詞を思い出せば、もっと点が上がるよ。";
+        else msg = "チャレンジありがとう！歌をもう一度聞いてから、ふりかえりをチェックしてみよう。";
+        document.getElementById("result-msg").textContent = msg;
+        document.getElementById("burst").textContent = score >= 8 ? "🎉 ⭐ 🎉" : score >= 5 ? "⭐ ⭐" : "⭐";
+
+        var list = document.getElementById("review-list");
+        list.innerHTML = "";
+        QUESTIONS.forEach(function (q, idx) {
+          var a = answers[idx];
+          var item = document.createElement("div");
+          item.className = "review-item";
+          var rq = document.createElement("p");
+          rq.className = "rq";
+          rq.textContent = (a && a.correct ? "⭕ " : "❌ ") + "第" + (idx + 1) + "問：" + q.q;
+          var ra = document.createElement("p");
+          ra.className = "ra";
+          if (a && a.correct) {
+            ra.innerHTML = "";
+            var ok = document.createElement("span");
+            ok.className = "ok";
+            ok.textContent = "正解！";
+            ra.appendChild(ok);
+            ra.appendChild(document.createTextNode("「" + q.choices[q.answer] + "」"));
+          } else {
+            ra.innerHTML = "";
+            var ng = document.createElement("span");
+            ng.className = "ng";
+            ng.textContent = "きみの答え：「" + (a ? q.choices[a.picked] : "―") + "」";
+            var ok2 = document.createElement("span");
+            ok2.className = "ok";
+            ok2.textContent = "　正解：「" + q.choices[q.answer] + "」";
+            ra.appendChild(ng);
+            ra.appendChild(ok2);
+          }
+          var re = document.createElement("p");
+          re.className = "re";
+          re.textContent = q.explain;
+          item.appendChild(rq);
+          item.appendChild(ra);
+          item.appendChild(re);
+          list.appendChild(item);
+        });
+        window.scrollTo({ top: 0 });
+      }
+
+      document.getElementById("start-btn").addEventListener("click", startQuiz);
+      document.getElementById("retry-btn").addEventListener("click", startQuiz);
+      document.getElementById("retry-btn2").addEventListener("click", startQuiz);
+      nextBtn.addEventListener("click", nextQuestion);
+    </script>
+  </body>
+</html>

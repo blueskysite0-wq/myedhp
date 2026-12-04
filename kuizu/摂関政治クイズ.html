@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>摂関政治クイズ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#fff6d9;
+    --bg-dot:#ffe9a8;
+    --card:#ffffff;
+    --ink:#3a2e1e;
+    --ink-soft:#7a6a52;
+    --accent:#ff7a45;
+    --accent-dark:#e85d26;
+    --teal:#1db8a6;
+    --teal-dark:#0e9484;
+    --yellow:#ffc93c;
+    --pink:#ff6b9d;
+    --sky:#4dabf7;
+    --good:#e8fbf3;
+    --good-border:#1db8a6;
+    --bad:#fff0f0;
+    --bad-border:#ff8787;
+    --choice-bg:#fffaf0;
+    --choice-border:#ffd9a0;
+    --shadow:0 10px 30px rgba(180,120,20,.18);
+    --track:#ffeec2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#241d33;
+      --bg-dot:#322747;
+      --card:#322a47;
+      --ink:#fdf6e3;
+      --ink-soft:#cfc3e8;
+      --accent:#ff8f5e;
+      --accent-dark:#ffa07a;
+      --teal:#2dd4bf;
+      --teal-dark:#5eead4;
+      --yellow:#ffd34d;
+      --pink:#ff8fb5;
+      --sky:#74c0fc;
+      --good:#173d33;
+      --good-border:#2dd4bf;
+      --bad:#472626;
+      --bad-border:#ff8787;
+      --choice-bg:#3b3157;
+      --choice-border:#5a4a85;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+      --track:#453a63;
+    }
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+    background:
+      radial-gradient(circle, var(--bg-dot) 3px, transparent 3.5px) 0 0/34px 34px,
+      var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+    padding:20px 14px 48px;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- 共通カード ---------- */
+  .card{
+    background:var(--card);
+    border-radius:28px;
+    box-shadow:var(--shadow);
+    padding:28px 22px;
+    border:3px solid transparent;
+  }
+  .hidden{display:none !important;}
+
+  /* ---------- スタート画面 ---------- */
+  .start{text-align:center;padding:36px 22px 32px;}
+  .moons{font-size:2rem;letter-spacing:.3em;color:var(--yellow);text-shadow:0 2px 0 rgba(0,0,0,.08);}
+  .start h1{
+    font-size:clamp(1.9rem,7vw,2.7rem);
+    font-weight:800;line-height:1.25;margin:10px 0 6px;
+  }
+  .start h1 .hl{color:var(--accent);}
+  .start .sub{
+    font-size:clamp(1rem,4vw,1.15rem);font-weight:700;color:var(--ink-soft);margin:0 0 6px;
+  }
+  .song-line{
+    display:inline-block;margin:14px 0 4px;padding:10px 18px;border-radius:999px;
+    background:var(--track);font-weight:800;font-size:1rem;
+  }
+  .start p.desc{font-size:1rem;line-height:1.8;color:var(--ink-soft);font-weight:500;margin:14px auto 24px;max-width:30em;}
+  .topics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px;padding:0;list-style:none;}
+  .topics li{
+    background:var(--choice-bg);border:2px solid var(--choice-border);
+    border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem;
+  }
+  .big-btn{
+    display:inline-block;border:none;border-radius:999px;
+    background:var(--accent);color:#fff;
+    font-size:1.35rem;font-weight:800;
+    padding:18px 44px;min-height:64px;min-width:min(320px,100%);
+    box-shadow:0 6px 0 var(--accent-dark);
+    transition:transform .08s, box-shadow .08s;
+  }
+  .big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--accent-dark);}
+  .big-btn.teal{background:var(--teal);box-shadow:0 6px 0 var(--teal-dark);}
+  .big-btn.teal:active{box-shadow:0 2px 0 var(--teal-dark);}
+
+  /* ---------- クイズ画面 ---------- */
+  .progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;}
+  .q-count{font-weight:800;font-size:1.05rem;white-space:nowrap;}
+  .q-count b{color:var(--accent);font-size:1.4rem;}
+  .score-chip{
+    background:var(--track);border-radius:999px;padding:8px 16px;
+    font-weight:800;font-size:.95rem;white-space:nowrap;
+  }
+  .track{height:16px;border-radius:999px;background:var(--track);overflow:hidden;margin-bottom:22px;}
+  .track-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:repeating-linear-gradient(45deg,var(--yellow) 0 12px,#ffb020 12px 24px);
+    transition:width .45s ease;
+  }
+  .theme-tag{
+    display:inline-block;background:var(--sky);color:#fff;font-weight:800;
+    font-size:.85rem;border-radius:999px;padding:5px 14px;margin-bottom:12px;
+  }
+  .question{
+    font-size:clamp(1.25rem,5.2vw,1.6rem);font-weight:800;line-height:1.55;margin:0 0 8px;
+  }
+  .question .song{
+    display:block;font-size:.92rem;font-weight:700;color:var(--ink-soft);margin-top:8px;line-height:1.6;
+  }
+  .choices{display:grid;gap:12px;margin-top:18px;}
+  .choice{
+    display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+    background:var(--choice-bg);border:3px solid var(--choice-border);
+    border-radius:18px;padding:16px 18px;min-height:64px;
+    font-size:clamp(1.02rem,4.4vw,1.18rem);font-weight:700;color:var(--ink);
+    transition:transform .08s, border-color .15s, background .15s;
+  }
+  .choice:active{transform:scale(.985);}
+  .choice .mark{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+    background:var(--card);border:2.5px solid var(--choice-border);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1.05rem;color:var(--accent);
+  }
+  .choice:disabled{cursor:default;opacity:1;}
+  .choice.correct{background:var(--good);border-color:var(--good-border);}
+  .choice.correct .mark{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .choice.wrong{background:var(--bad);border-color:var(--bad-border);}
+  .choice.wrong .mark{background:#ff6b6b;border-color:#ff6b6b;color:#fff;}
+  .choice.dim{opacity:.45;}
+
+  .feedback{
+    margin-top:20px;border-radius:20px;padding:20px;
+    border:3px dashed var(--choice-border);
+  }
+  .feedback.good{background:var(--good);border-color:var(--good-border);}
+  .feedback.bad{background:var(--bad);border-color:var(--bad-border);}
+  .praise{font-size:1.35rem;font-weight:800;margin:0 0 8px;}
+  .feedback.good .praise{color:var(--teal-dark);}
+  .feedback.bad .praise{color:#e03131;}
+  @media (prefers-color-scheme: dark){ .feedback.bad .praise{color:#ffa8a8;} }
+  .explain{font-size:1rem;line-height:1.85;font-weight:500;margin:0 0 18px;}
+  .explain b{font-weight:800;}
+  .next-btn{width:100%;}
+
+  /* ---------- 結果画面 ---------- */
+  .result{text-align:center;}
+  .result .stars{font-size:clamp(2.6rem,12vw,3.6rem);letter-spacing:.12em;line-height:1.2;margin:6px 0 2px;}
+  .stars .on{color:var(--yellow);text-shadow:0 3px 0 rgba(0,0,0,.1);}
+  .stars .off{color:var(--track);}
+  .result h2{font-size:clamp(1.6rem,6vw,2.1rem);font-weight:800;margin:8px 0 4px;}
+  .result .score-big{font-size:1.2rem;font-weight:800;color:var(--ink-soft);margin:0 0 6px;}
+  .result .score-big b{font-size:2.2rem;color:var(--accent);}
+  .result .cheer{font-size:1.05rem;line-height:1.8;font-weight:700;margin:10px auto 22px;max-width:30em;}
+  .review{text-align:left;margin:26px 0;}
+  .review h3{font-size:1.15rem;font-weight:800;margin:0 0 12px;text-align:center;}
+  .review-item{
+    border:2.5px solid var(--choice-border);border-radius:16px;
+    padding:14px 16px;margin-bottom:10px;background:var(--choice-bg);
+  }
+  .review-item.ok{border-color:var(--good-border);}
+  .review-item.ng{border-color:var(--bad-border);}
+  .review-item .rq{font-weight:800;font-size:.98rem;line-height:1.6;margin:0 0 6px;}
+  .review-item .ra{font-size:.92rem;line-height:1.7;margin:0;font-weight:500;}
+  .review-item .ra .badge{
+    display:inline-block;font-weight:800;border-radius:999px;padding:1px 10px;margin-right:6px;font-size:.82rem;color:#fff;
+  }
+  .badge.ok{background:var(--teal);}
+  .badge.ng{background:#ff6b6b;}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50;}
+  .confetti i{
+    position:absolute;top:-16px;width:11px;height:16px;border-radius:3px;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(110vh) rotate(720deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .confetti i{animation:none;display:none;}
+    .track-fill{transition:none;}
+  }
+  footer.note{text-align:center;color:var(--ink-soft);font-size:.85rem;font-weight:500;margin-top:18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- スタート画面 -->
+  <section class="card start" id="screen-start">
+    <div class="moons" aria-hidden="true">● ● ●</div>
+    <h1>摂関政治と<br /><span class="hl">国風文化</span>クイズ</h1>
+    <p class="sub">歌で覚えた歴史を、クイズでたしかめよう！</p>
+    <div class="song-line">♪ 摂政 関白 国風文化！ ♪</div>
+    <p class="desc">藤原氏の政治から、仮名文字とすてきな文化、浄土信仰まで。<br />ぜんぶで <b>10問</b> の四択クイズだよ。</p>
+    <ul class="topics">
+      <li>藤原良房と基経</li>
+      <li>外戚政治</li>
+      <li>菅原の道真</li>
+      <li>藤原の道長</li>
+      <li>平等院鳳凰堂</li>
+      <li>仮名文字</li>
+      <li>紫式部・清少納言・紀貫之</li>
+      <li>摂政と関白</li>
+      <li>浄土信仰</li>
+    </ul>
+    <button class="big-btn" id="btn-start" type="button">クイズ スタート！</button>
+  </section>
+
+  <!-- クイズ画面 -->
+  <section class="card hidden" id="screen-quiz">
+    <div class="progress-head">
+      <div class="q-count"><b id="q-now">1</b> / 10 問目</div>
+      <div class="score-chip">★ 正解 <span id="score-now">0</span> 問</div>
+    </div>
+    <div class="track" role="progressbar" aria-label="クイズの進み具合"><div class="track-fill" id="track-fill"></div></div>
+    <span class="theme-tag" id="q-theme"></span>
+    <p class="question"><span id="q-text"></span><span class="song" id="q-song"></span></p>
+    <div class="choices" id="choices"></div>
+    <div class="feedback hidden" id="feedback">
+      <p class="praise" id="praise"></p>
+      <p class="explain" id="explain"></p>
+      <button class="big-btn teal next-btn" id="btn-next" type="button">つぎの問題へ</button>
+    </div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section class="card result hidden" id="screen-result">
+    <div class="stars" id="stars" aria-label="星評価"></div>
+    <h2 id="result-title"></h2>
+    <p class="score-big"><b id="score-final">0</b> / 10 問 正解！</p>
+    <p class="cheer" id="result-cheer"></p>
+    <button class="big-btn" id="btn-retry" type="button">もう一度 あそぶ</button>
+    <div class="review">
+      <h3>全問題の ふりかえり</h3>
+      <div id="review-list"></div>
+    </div>
+    <button class="big-btn teal" id="btn-retry2" type="button">もう一度 あそぶ</button>
+  </section>
+
+  <footer class="note">「摂関政治と国風文化」の歌の内容から作ったクイズです</footer>
+</div>
+<div class="confetti hidden" id="confetti" aria-hidden="true"></div>
+
+<script>
+var QUESTIONS = [
+  {
+    theme: "摂関政治のはじまり",
+    q: "初めて「摂政（せっしょう）」になった藤原氏の人は、だれでしょう？",
+    song: "歌のフレーズ：「藤原良房 初めての 摂政」",
+    choices: ["藤原良房", "藤原基経", "藤原の道長", "藤原頼通"],
+    answer: 0,
+    explain: "正解は <b>藤原良房</b>！良房は、藤原氏で初めて摂政になった人だよ。摂政は、幼い天皇の代わりに政治を行う役職。ここから藤原氏の摂関政治が始まったんだ。"
+  },
+  {
+    theme: "摂関政治のはじまり",
+    q: "初めて「関白（かんぱく）」になったのは、良房の養子になった だれでしょう？",
+    song: "歌のフレーズ：「基経は 初めての 関白」",
+    choices: ["菅原の道真", "藤原基経", "藤原頼通", "空也"],
+    answer: 1,
+    explain: "正解は <b>藤原基経</b>！基経は良房の養子で、初めて関白になった人だよ。関白は、大人の天皇を支えて政治を行う役職。良房＝摂政、基経＝関白とセットで覚えよう！"
+  },
+  {
+    theme: "外戚政治",
+    q: "藤原氏が力を強くした「外戚（がいせき）政治」とは、どんなやり方でしょう？",
+    song: "歌のフレーズ：「娘を 后に 産ませた 子を 天皇に／外戚に なって 政治を 動かす」",
+    choices: [
+      "戦で勝って、力ずくで政治を動かす",
+      "娘を天皇の后（きさき）にして、その子を天皇にし、母方の親せきとして政治を動かす",
+      "お金をたくさん集めて政治を動かす",
+      "外国と仲良くして政治を動かす"
+    ],
+    answer: 1,
+    explain: "正解は、<b>娘を后にして生まれた子を天皇にし、その母方の親せき（外戚）として政治を動かす</b>やり方！天皇のおじいちゃんやおじさんの立場で、大きな力を持ったんだ。これが摂関政治のしくみだよ。"
+  },
+  {
+    theme: "菅原の道真と遣唐使",
+    q: "菅原の道真が提案して、白紙に戻された（やめることになった）のは何でしょう？",
+    song: "歌のフレーズ：「菅原の 道真 提案した／白紙に戻す 遣唐使」",
+    choices: ["遣隋使", "遣新羅使", "南蛮貿易", "遣唐使"],
+    answer: 3,
+    explain: "正解は <b>遣唐使</b>！中国の唐へ行く遣唐使は、危なかったり唐が弱ったりしていたので、道真の提案でやめることになったんだ。ここから日本独自の文化が育っていくよ。"
+  },
+  {
+    theme: "藤原の道長",
+    q: "藤原の道長が詠んだ歌「この世をば わが世とぞ思ふ 望月の 欠けたることも なしと思へば」で、道長は自分の力を何に例えたでしょう？",
+    song: "歌のフレーズ：「この世をば わが世とぞ思ふ 望月の／欠けたることも なしと思へば」",
+    choices: ["欠けることのない満月（望月）", "明るい太陽", "大きく流れる川", "高い山のてっぺん"],
+    answer: 0,
+    explain: "正解は <b>欠けることのない満月</b>！「望月」は満月のこと。道長は三人の娘を后にして、摂政として政治を独り占めするほど力を持ち、「自分の世は満月のように欠けることがない」と詠んだんだ。"
+  },
+  {
+    theme: "頼通と平等院鳳凰堂",
+    q: "道長の子・藤原頼通が、宇治に建てた建物はどれでしょう？",
+    song: "歌のフレーズ：「子供の 頼通が 次の 関白／平等院 鳳凰堂 宇治に 建てた」",
+    choices: ["金閣", "銀閣", "平等院鳳凰堂", "法隆寺"],
+    answer: 2,
+    explain: "正解は <b>平等院鳳凰堂</b>！頼通は道長の次の関白で、宇治に平等院鳳凰堂を建てたよ。十円玉に描かれている建物だから、今度見かけたら思い出してね。"
+  },
+  {
+    theme: "仮名文字と国風文化",
+    q: "遣唐使をやめたあと日本風の文化が育ちました。その中で生まれた文字はどれでしょう？",
+    song: "歌のフレーズ：「ひらがな カタカナ 仮名文字が 生まれた」",
+    choices: ["漢字だけの文字", "仮名文字（ひらがな・カタカナ）", "アルファベット", "ローマ字"],
+    answer: 1,
+    explain: "正解は <b>仮名文字</b>！中国の文化の影響から離れて、日本風の「国風文化」が花開いたんだ。ひらがなとカタカナが生まれたおかげで、日本人の気持ちを自由に書けるようになったよ。"
+  },
+  {
+    theme: "国風文化の文学",
+    q: "国風文化の文学作品と作者の組み合わせで、正しいものはどれでしょう？",
+    song: "歌のフレーズ：「紫式部 源氏物語／清少納言 枕草子／紀貫之 古今和歌集」",
+    choices: [
+      "紫式部＝枕草子、清少納言＝源氏物語、紀貫之＝古今和歌集",
+      "紫式部＝源氏物語、清少納言＝枕草子、紀貫之＝古今和歌集",
+      "紫式部＝古今和歌集、清少納言＝源氏物語、紀貫之＝枕草子",
+      "紫式部＝源氏物語、清少納言＝古今和歌集、紀貫之＝枕草子"
+    ],
+    answer: 1,
+    explain: "正解は <b>紫式部＝『源氏物語』、清少納言＝『枕草子』、紀貫之＝『古今和歌集』</b>！紀貫之は『土佐日記』も仮名で書いたよ。仮名文字があったからこそ生まれた名作たちだね。"
+  },
+  {
+    theme: "摂政と関白の違い",
+    q: "「摂政」と「関白」の違いとして、正しいものはどれでしょう？",
+    song: "歌のフレーズ：「摂政は 幼い 天皇の 代わり／関白は 大人の 天皇の 支え」",
+    choices: [
+      "摂政は大人の天皇の支え、関白は幼い天皇の代わり",
+      "どちらも同じ役職で、違いはない",
+      "摂政は幼い天皇の代わり、関白は大人の天皇の支え",
+      "摂政は外国へ行く役職、関白は都に残る役職"
+    ],
+    answer: 2,
+    explain: "正解は、<b>摂政は幼い天皇の代わり、関白は大人の天皇の支え</b>！歌のブリッジでも「間違えるな 間違えるな！」と歌っていた大事なポイントだよ。ここを押さえればテストでもバッチリ！"
+  },
+  {
+    theme: "浄土信仰",
+    q: "浄土信仰にまつわる人と役割の組み合わせで、正しいものはどれでしょう？",
+    song: "歌のフレーズ：「空也が 広め 源信は 往生要集／阿弥陀如来は 定朝の 作品」",
+    choices: [
+      "空也が広めた、源信は『往生要集』、定朝は阿弥陀如来像を作った",
+      "源信が広めた、空也は『往生要集』、頼通は阿弥陀如来像を作った",
+      "定朝が広めた、源信は阿弥陀如来像、空也は『往生要集』",
+      "空也が広めた、定朝は『往生要集』、源信は阿弥陀如来像を作った"
+    ],
+    answer: 0,
+    explain: "正解は <b>空也が広め、源信が『往生要集』を書き、定朝が阿弥陀如来像を作った</b>組み合わせ！この世の終わりが来ると不安だった人々は、阿弥陀仏に祈る浄土信仰を信じたんだ。極楽浄土を表したのが平等院鳳凰堂だよ。"
+  }
+];
+
+var PRAISE_GOOD = [
+  "やったね！大正解！",
+  "すごい！その調子！",
+  "完璧！よく覚えていたね！",
+  "ピカピカの正解！",
+  "天才！その通り！",
+  "バッチリ！満点まっしぐら！",
+  "すばらしい！歴史博士みたい！"
+];
+var PRAISE_BAD = [
+  "おしい！あと少しだったね",
+  "大丈夫、ここで覚えちゃおう！",
+  "ドンマイ！間違いは覚えるチャンス！",
+  "惜しかったね、解説を読んでみよう"
+];
+
+var idx = 0, score = 0, answered = false, results = [];
+var el = function(id){ return document.getElementById(id); };
+
+function show(id){
+  ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+    el(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){
+  idx = 0; score = 0; results = [];
+  el("score-now").textContent = "0";
+  show("screen-quiz");
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered = false;
+  var q = QUESTIONS[idx];
+  el("q-now").textContent = String(idx + 1);
+  el("track-fill").style.width = (idx / QUESTIONS.length * 100) + "%";
+  el("q-theme").textContent = q.theme;
+  el("q-text").textContent = q.q;
+  el("q-song").textContent = q.song;
+  el("feedback").classList.add("hidden");
+  var box = el("choices");
+  box.innerHTML = "";
+  var labels = ["A","B","C","D"];
+  q.choices.forEach(function(text, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice";
+    var mark = document.createElement("span");
+    mark.className = "mark";
+    mark.textContent = labels[i];
+    var span = document.createElement("span");
+    span.textContent = text;
+    btn.appendChild(mark);
+    btn.appendChild(span);
+    btn.addEventListener("click", function(){ pick(i, btn); });
+    box.appendChild(btn);
+  });
+}
+
+function pick(i, btn){
+  if (answered) return;
+  answered = true;
+  var q = QUESTIONS[idx];
+  var ok = (i === q.answer);
+  if (ok) score++;
+  results.push({ chosen: i, correct: ok });
+  el("score-now").textContent = String(score);
+  el("track-fill").style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+
+  var buttons = el("choices").querySelectorAll(".choice");
+  buttons.forEach(function(b, bi){
+    b.disabled = true;
+    if (bi === q.answer) b.classList.add("correct");
+    else if (bi === i) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+
+  var fb = el("feedback");
+  fb.classList.remove("hidden","good","bad");
+  fb.classList.add(ok ? "good" : "bad");
+  el("praise").textContent = ok
+    ? PRAISE_GOOD[Math.floor(Math.random() * PRAISE_GOOD.length)]
+    : PRAISE_BAD[Math.floor(Math.random() * PRAISE_BAD.length)] + "（正解は「" + q.choices[q.answer] + "」）";
+  el("explain").innerHTML = q.explain;
+  el("btn-next").textContent = (idx === QUESTIONS.length - 1) ? "結果を見る！" : "つぎの問題へ";
+  fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function nextQuestion(){
+  idx++;
+  if (idx >= QUESTIONS.length) showResult();
+  else renderQuestion();
+}
+
+function starCount(){
+  if (score >= 9) return 3;
+  if (score >= 6) return 2;
+  if (score >= 3) return 1;
+  return 0;
+}
+
+function showResult(){
+  show("screen-result");
+  el("score-final").textContent = String(score);
+  var n = starCount();
+  var starsHtml = "";
+  for (var s = 0; s < 3; s++){
+    starsHtml += '<span class="' + (s < n ? "on" : "off") + '">★</span>';
+  }
+  el("stars").innerHTML = starsHtml;
+
+  var title, cheer;
+  if (score === 10){
+    title = "全問正解！歴史マスター！";
+    cheer = "すごすぎる！藤原氏から国風文化、浄土信仰まで全部バッチリだね。「覚えたら もう 忘れない！」その通りになったよ！";
+  } else if (score >= 8){
+    title = "とってもよくできました！";
+    cheer = "あと少しで満点！間違えたところをふりかえりで確認すれば、次は全問正解まちがいなしだよ。";
+  } else if (score >= 5){
+    title = "よくがんばったね！";
+    cheer = "大事なポイントはつかめているよ。ふりかえりで歌のフレーズを思い出せば、もっと点が伸びるはず！";
+  } else {
+    title = "チャレンジありがとう！";
+    cheer = "大丈夫、最初はみんなここからスタート。ふりかえりを見てから、もう一度あそぶとグンと覚えられるよ。歌を思い出しながら挑戦してみてね。";
+  }
+  el("result-title").textContent = title;
+  el("result-cheer").textContent = cheer;
+
+  var list = el("review-list");
+  list.innerHTML = "";
+  QUESTIONS.forEach(function(q, i){
+    var r = results[i];
+    var item = document.createElement("div");
+    item.className = "review-item " + (r.correct ? "ok" : "ng");
+    var rq = document.createElement("p");
+    rq.className = "rq";
+    rq.textContent = "Q" + (i + 1) + ". " + q.q;
+    var ra = document.createElement("p");
+    ra.className = "ra";
+    var badge = document.createElement("span");
+    badge.className = "badge " + (r.correct ? "ok" : "ng");
+    badge.textContent = r.correct ? "正解" : "おしい";
+    ra.appendChild(badge);
+    var detail = document.createElement("span");
+    detail.textContent = r.correct
+      ? "正解は「" + q.choices[q.answer] + "」"
+      : "あなたは「" + q.choices[r.chosen] + "」／ 正解は「" + q.choices[q.answer] + "」";
+    ra.appendChild(detail);
+    item.appendChild(rq);
+    item.appendChild(ra);
+    list.appendChild(item);
+  });
+
+  if (score >= 8) launchConfetti();
+}
+
+function launchConfetti(){
+  var box = el("confetti");
+  box.innerHTML = "";
+  box.classList.remove("hidden");
+  var colors = ["#ff7a45","#ffc93c","#1db8a6","#ff6b9d","#4dabf7"];
+  for (var i = 0; i < 60; i++){
+    var piece = document.createElement("i");
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = (1.6 + Math.random() * 1.8) + "s";
+    piece.style.animationDelay = (Math.random() * 0.6) + "s";
+    box.appendChild(piece);
+  }
+  setTimeout(function(){ box.classList.add("hidden"); box.innerHTML = ""; }, 4200);
+}
+
+el("btn-start").addEventListener("click", startQuiz);
+el("btn-next").addEventListener("click", nextQuestion);
+el("btn-retry").addEventListener("click", startQuiz);
+el("btn-retry2").addEventListener("click", startQuiz);
+</script>
+</body>
+</html>

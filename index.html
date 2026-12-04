@@ -1304,6 +1304,32 @@
         font-size: 1.4rem;
       }
     }
+
+    /* ===== 暗記ソング＆クイズ ===== */
+    .sg-section { padding: 56px 0 8px; }
+    .sg-intro { background: linear-gradient(135deg,#FFF7ED,#FEF3C7); border:1px solid #FDE68A; border-radius: var(--radius-lg); padding: 20px 24px; margin-bottom: 24px; display:flex; gap:16px; align-items:flex-start; }
+    .sg-intro-icon { font-size: 2.2rem; line-height:1; }
+    .sg-intro h3 { margin:0 0 6px; font-size:1.1rem; color: var(--accent); }
+    .sg-intro p { margin:0; color: var(--text-main); line-height:1.8; font-size:.95rem; }
+    .sg-steps { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .sg-steps span { background:#fff; border:1px solid #FED7AA; border-radius:999px; padding:4px 12px; font-size:.8rem; font-weight:700; color:#9A3412; }
+    .sg-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+    .sg-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-md); overflow:hidden; display:flex; flex-direction:column; transition:var(--transition); }
+    .sg-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-3px); }
+    .sg-thumb { position:relative; display:block; aspect-ratio:16/9; background:#0F172A; overflow:hidden; }
+    .sg-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .sg-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(15,23,42,.25); }
+    .sg-play span { width:54px; height:54px; border-radius:50%; background:#DC2626; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(0,0,0,.35); }
+    .sg-body { padding:16px; display:flex; flex-direction:column; gap:12px; flex:1; }
+    .sg-title { font-size:1.1rem; font-weight:800; color:var(--primary); margin:0; }
+    .sg-sub { font-size:.82rem; color:var(--text-muted); margin:0; }
+    .sg-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:auto; }
+    .sg-btn { display:flex; align-items:center; justify-content:center; text-align:center; padding:11px 8px; border-radius:var(--radius-md); font-weight:800; font-size:.86rem; line-height:1.3; text-decoration:none; transition:var(--transition); }
+    .sg-btn-song { background:#DC2626; color:#fff; }
+    .sg-btn-song:hover { background:#B91C1C; }
+    .sg-btn-quiz { background:var(--primary); color:#fff; }
+    .sg-btn-quiz:hover { background:#1E40AF; }
+    @media (max-width:480px){ .sg-intro{flex-direction:column;padding:16px;} .sg-grid{grid-template-columns:1fr;} }
   </style>
 </head>
 <body>
@@ -1899,6 +1925,90 @@
       </div>
 
       <p class="vx-more"><a href="#materials">Canva・GAS・NotebookLMなどの活用テキストはこちら →</a></p>
+    </div>
+  </section>
+
+  <!-- ===== 歴史 暗記ソング＆クイズ ===== -->
+  <section class="sg-section" id="songs">
+    <div class="container">
+      <div class="section-header-band vx-band">
+        <div class="section-header-text">
+          <h2>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            歴史 暗記ソング＆クイズ
+          </h2>
+          <p>歌で覚える日本史。聴いたあとはクイズで定着をチェックできます。</p>
+        </div>
+        <div>
+          <span class="vx-band-badge">♪ 全4曲 ／ クイズ付き</span>
+        </div>
+      </div>
+      <div class="sg-intro">
+        <div class="sg-intro-icon">🎵</div>
+        <div>
+          <h3>暗記ソングとは？</h3>
+          <p>歴史の重要ポイントを、リズムにのせた歌にまとめた動画です。メロディと一緒に何度も聴くうちに、出来事の流れや用語が自然に頭に残ります。授業の導入や復習、家庭学習にどうぞ。</p>
+          <div class="sg-steps"><span>① 歌を聴く</span><span>② クイズに挑戦</span><span>③ 解説で復習</span></div>
+        </div>
+      </div>
+      <div class="sg-grid">
+        <article class="sg-card">
+          <a class="sg-thumb" href="https://youtu.be/Lry-2eMIWFU" target="_blank" rel="noopener noreferrer" title="摂関政治の暗記ソングをYouTubeで聴く">
+            <img src="https://i.ytimg.com/vi/Lry-2eMIWFU/hqdefault.jpg" alt="摂関政治の暗記ソング" loading="lazy" onerror="this.style.display='none'">
+            <span class="sg-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+          </a>
+          <div class="sg-body">
+            <h3 class="sg-title">摂関政治</h3>
+            <p class="sg-sub">藤原氏が天皇を支えて政治を動かした時代</p>
+            <div class="sg-actions">
+              <a class="sg-btn sg-btn-song" href="https://youtu.be/Lry-2eMIWFU" target="_blank" rel="noopener noreferrer">▶ 暗記ソングを聴く</a>
+              <a class="sg-btn sg-btn-quiz" href="kuizu/%E6%91%82%E9%96%A2%E6%94%BF%E6%B2%BB%E3%82%AF%E3%82%A4%E3%82%BA.html">✏️ クイズに挑戦</a>
+            </div>
+          </div>
+        </article>
+        <article class="sg-card">
+          <a class="sg-thumb" href="https://youtu.be/pdCMeoW7V38" target="_blank" rel="noopener noreferrer" title="鎌倉幕府の暗記ソングをYouTubeで聴く">
+            <img src="https://i.ytimg.com/vi/pdCMeoW7V38/hqdefault.jpg" alt="鎌倉幕府の暗記ソング" loading="lazy" onerror="this.style.display='none'">
+            <span class="sg-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+          </a>
+          <div class="sg-body">
+            <h3 class="sg-title">鎌倉幕府</h3>
+            <p class="sg-sub">武士の世の始まり。源頼朝から執権政治へ</p>
+            <div class="sg-actions">
+              <a class="sg-btn sg-btn-song" href="https://youtu.be/pdCMeoW7V38" target="_blank" rel="noopener noreferrer">▶ 暗記ソングを聴く</a>
+              <a class="sg-btn sg-btn-quiz" href="kuizu/%E9%8E%8C%E5%80%89%E5%B9%95%E5%BA%9C%E3%82%AF%E3%82%A4%E3%82%BA.html">✏️ クイズに挑戦</a>
+            </div>
+          </div>
+        </article>
+        <article class="sg-card">
+          <a class="sg-thumb" href="https://youtu.be/qsA2rKv9Aj8" target="_blank" rel="noopener noreferrer" title="室町幕府の暗記ソングをYouTubeで聴く">
+            <img src="https://i.ytimg.com/vi/qsA2rKv9Aj8/hqdefault.jpg" alt="室町幕府の暗記ソング" loading="lazy" onerror="this.style.display='none'">
+            <span class="sg-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+          </a>
+          <div class="sg-body">
+            <h3 class="sg-title">室町幕府</h3>
+            <p class="sg-sub">足利氏の政権。南北朝から戦国への流れ</p>
+            <div class="sg-actions">
+              <a class="sg-btn sg-btn-song" href="https://youtu.be/qsA2rKv9Aj8" target="_blank" rel="noopener noreferrer">▶ 暗記ソングを聴く</a>
+              <a class="sg-btn sg-btn-quiz" href="kuizu/%E5%AE%A4%E7%94%BA%E5%B9%95%E5%BA%9C%E3%82%AF%E3%82%A4%E3%82%BA.html">✏️ クイズに挑戦</a>
+            </div>
+          </div>
+        </article>
+        <article class="sg-card">
+          <a class="sg-thumb" href="https://youtu.be/hXIJdDaSr5A" target="_blank" rel="noopener noreferrer" title="江戸の三大改革の暗記ソングをYouTubeで聴く">
+            <img src="https://i.ytimg.com/vi/hXIJdDaSr5A/hqdefault.jpg" alt="江戸の三大改革の暗記ソング" loading="lazy" onerror="this.style.display='none'">
+            <span class="sg-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+          </a>
+          <div class="sg-body">
+            <h3 class="sg-title">江戸の三大改革</h3>
+            <p class="sg-sub">享保・寛政・天保の改革をまとめて暗記</p>
+            <div class="sg-actions">
+              <a class="sg-btn sg-btn-song" href="https://youtu.be/hXIJdDaSr5A" target="_blank" rel="noopener noreferrer">▶ 暗記ソングを聴く</a>
+              <a class="sg-btn sg-btn-quiz" href="kuizu/%E6%B1%9F%E6%88%B8%E3%81%AE%E4%B8%89%E5%A4%A7%E6%94%B9%E9%9D%A9%E3%82%AF%E3%82%A4%E3%82%BA.html">✏️ クイズに挑戦</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
