@@ -1443,7 +1443,7 @@
     }
 
     async function findFirstExisting(base) {
-      const exts = ['png', 'jpg', 'jpeg'];
+      const exts = ['webp', 'png', 'jpg', 'jpeg'];
       const hits = await Promise.all(
         exts.map(ext => imageExists(`${base}.${ext}`).then(ok => ok ? `${base}.${ext}` : ''))
       );

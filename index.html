@@ -2175,7 +2175,7 @@
 
     // kyounoohanasi フォルダ内の画像を探す（png / jpg / jpeg、small版があればサムネイルに使用）
     async function findPosterImages(id) {
-      const exts = ['png', 'jpg', 'jpeg'];
+      const exts = ['webp', 'png', 'jpg', 'jpeg'];
       if (window.location.protocol === 'file:') {
         // file:// ではサムネイル(small)を先に探し、見つからなければ通常画像を探す
         const smallHits = await Promise.all(

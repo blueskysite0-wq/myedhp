@@ -8,7 +8,7 @@ $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
-$extOrder = @('.png', '.jpg', '.jpeg')
+$extOrder = @('.webp', '.png', '.jpg', '.jpeg')
 
 function Pick-ByExtOrder {
     param([hashtable]$Map)
@@ -94,24 +94,28 @@ foreach ($num in ($yumeMap.Keys | Sort-Object)) {
     }
 }
 
-# 3. yumespeech/ のスキャン (yume{N}.txt / .text、空ファイルは除外)
+# 3. yumespeech/ および yume/ のスキャン (yume{N}.txt / .text、空ファイルは除外、yumespeech優先)
 $speechMap = @{}
-$speechDir = Join-Path $root "yumespeech"
 $speechExtOrder = @('.txt', '.text')
-if (Test-Path $speechDir) {
-    Get-ChildItem -Path $speechDir -File | ForEach-Object {
-        $ext = $_.Extension.ToLowerInvariant()
-        if ($speechExtOrder -contains $ext) {
-            $base = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
-            if ($base -match '^(yume\d+)$') {
-                $id = $Matches[1]
-                if ($_.Length -gt 0) {
-                    $content = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8).Trim()
-                    if ($content.Length -gt 0) {
-                        if (-not $speechMap.ContainsKey($id)) {
-                            $speechMap[$id] = @{}
+foreach ($dirName in @('yumespeech', 'yume')) {
+    $speechDir = Join-Path $root $dirName
+    if (Test-Path $speechDir) {
+        Get-ChildItem -Path $speechDir -File | ForEach-Object {
+            $ext = $_.Extension.ToLowerInvariant()
+            if ($speechExtOrder -contains $ext) {
+                $base = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
+                if ($base -match '^(yume\d+)$') {
+                    $id = $Matches[1]
+                    if ($_.Length -gt 0) {
+                        $content = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8).Trim()
+                        if ($content.Length -gt 0) {
+                            if (-not $speechMap.ContainsKey($id)) {
+                                $speechMap[$id] = @{}
+                            }
+                            if (-not $speechMap[$id].ContainsKey($ext)) {
+                                $speechMap[$id][$ext] = $content
+                            }
                         }
-                        $speechMap[$id][$ext] = $content
                     }
                 }
             }
@@ -199,3 +203,5 @@ Write-Host "  kyounoohanasi: $($kyouOut.Count) 日分"
 Write-Host "  yume:          $($yumeOut.Count) 話分"
 Write-Host "  yumespeech:    $($speechOut.Count) 件"
 Write-Host "  textPdfs:      $($pdfOut.Count) 件"
+Write-Host ""
+Write-Host "完了しました！ git add . -> git commit -> git push でGitHubに反映できます。" -ForegroundColor Cyan

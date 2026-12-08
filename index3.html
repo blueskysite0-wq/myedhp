@@ -719,6 +719,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
       overflow-y: auto;
       background: #FFFFFF;
     }
@@ -1234,24 +1235,27 @@
         `).join("");
     }
 
-    // スピーチ原稿（manifest.js があれば通信なしで即取得、無ければ yumespeech/ から取得）
+    // スピーチ原稿（manifest.js があれば通信なしで即取得、無ければ yumespeech/ → yume/ から取得）
     async function findSpeechText(id) {
       const manifestSpeech = window.SITE_MANIFEST && window.SITE_MANIFEST.yumespeech;
       if (manifestSpeech) {
         return manifestSpeech[id] || "";
       }
+      const folders = ['yumespeech', 'yume'];
       const exts = ['txt', 'text'];
-      for (const ext of exts) {
-        try {
-          const res = await fetch(`yumespeech/${id}.${ext}`);
-          if (res.ok) {
-            const text = await res.text();
-            if (text && text.trim().length > 0) {
-              return text.trim();
+      for (const folder of folders) {
+        for (const ext of exts) {
+          try {
+            const res = await fetch(`${folder}/${id}.${ext}`);
+            if (res.ok) {
+              const text = await res.text();
+              if (text && text.trim().length > 0) {
+                return text.trim();
+              }
             }
+          } catch (e) {
+            // 読み込みエラーはスキップ
           }
-        } catch (e) {
-          // 読み込みエラーはスキップ
         }
       }
       return "";
@@ -1388,7 +1392,7 @@
     }
 
     async function findFirstExisting(base) {
-      const exts = ['png', 'jpg', 'jpeg'];
+      const exts = ['webp', 'png', 'jpg', 'jpeg'];
       const hits = await Promise.all(
         exts.map(ext => imageExists(`${base}.${ext}`).then(ok => ok ? `${base}.${ext}` : ''))
       );
