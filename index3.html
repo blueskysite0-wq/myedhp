@@ -49,7 +49,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&family=Yuji+Boku&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -1111,6 +1111,7 @@
   </div>
 
   <!-- JavaScript: Dataset & Interactive Logic -->
+  <script src="manifest.js"></script>
   <script>
     // =========================================================================
     // 心に火をつけるお話：データ（画像は yume フォルダ内の yume1.png〜yume9.png）
@@ -1201,7 +1202,7 @@
             <div class="card-media">
               <span class="date-badge">${item.label}</span>
               ${item.isLatest ? '<span class="latest-pill">最新！</span>' : ''}
-              <img src="${item.thumbImg}" alt="${esc(item.title)}" loading="lazy">
+              <img src="${item.thumbImg}" alt="${esc(item.title)}" loading="lazy" decoding="async">
               <div class="card-hover-overlay">
                 <span class="overlay-zoom-pill">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -1233,8 +1234,12 @@
         `).join("");
     }
 
-    // スピーチ原稿（yumespeech/yume13.txt を最優先で自動取得）
+    // スピーチ原稿（manifest.js があれば通信なしで即取得、無ければ yumespeech/ から取得）
     async function findSpeechText(id) {
+      const manifestSpeech = window.SITE_MANIFEST && window.SITE_MANIFEST.yumespeech;
+      if (manifestSpeech) {
+        return manifestSpeech[id] || "";
+      }
       const exts = ['txt', 'text'];
       for (const ext of exts) {
         try {
@@ -1437,8 +1442,46 @@
       if (hasUpdate) renderCards();
     }
 
+    function loadYumeFromManifest() {
+      const manifest = window.SITE_MANIFEST;
+      if (!manifest || !manifest.yume) return false;
+
+      const speechMap = manifest.yumespeech || {};
+      const known = new Set(storiesData.map(s => s.sortKey));
+
+      // 既存データにスピーチ原稿を即座に紐付け（モーダル時の不要なfetchも抑止）
+      storiesData.forEach(s => {
+        if (s.speechText === undefined) {
+          s.speechText = speechMap[s.id] || "";
+        }
+      });
+
+      for (const [numStr, entry] of Object.entries(manifest.yume)) {
+        const n = parseInt(numStr, 10);
+        if (!n || known.has(n) || !entry || !entry.large) continue;
+        const id = `yume${n}`;
+        known.add(n);
+        storiesData.push({
+          id: id,
+          sortKey: n,
+          label: `第${n}話`,
+          title: (storyMeta[n] && storyMeta[n].title) || `心に火をつけるお話 第${n}話`,
+          desc: (storyMeta[n] && storyMeta[n].desc) || `心に火をつけるお話 第${n}話のポスターです。画像をクリックして拡大表示や印刷ができます。`,
+          note: (storyMeta[n] && storyMeta[n].note) || "",
+          largeImg: entry.large,
+          thumbImg: entry.small || entry.large,
+          isLatest: false,
+          speechText: speechMap[id] || ""
+        });
+      }
+      return true;
+    }
+
+    const loadedYumeFromManifest = loadYumeFromManifest();
     refreshAll();
-    probeNewStories();
+    if (!loadedYumeFromManifest) {
+      probeNewStories();
+    }
   </script>
 </body>
 </html>

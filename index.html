@@ -45,10 +45,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- PDF.js for Client-Side Auto Thumbnail Generation (Mozilla Open Source) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -1459,7 +1456,7 @@
         <!-- Poster Column -->
         <div class="story-poster-col">
           <div class="poster-frame" id="openPosterModal" title="クリックして拡大表示" style="cursor: pointer; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--shadow-md); border: 2px solid #E2E8F0;">
-            <img id="featuredPosterImg" src="kyounoohanasi/1117small.jpg" alt="最新のお話ポスター" style="width: 100%; height: auto; display: block; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+            <img id="featuredPosterImg" alt="最新のお話ポスター" decoding="async" style="width: 100%; height: auto; display: block; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
           </div>
           <span class="poster-caption">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
@@ -2083,10 +2080,32 @@
   <!-- =========================================================================
        JavaScript: Dynamic Story Auto-Sync & PDF.js Auto Thumbnail Generation
        ========================================================================= -->
+  <script src="manifest.js"></script>
   <script>
     // -------------------------------------------------------------------------
-    // 1. PDF.js Setup for Automatic Thumbnail Generation
+    // 1. PDF.js Setup (サムネイル未生成PDFが存在する場合のみオンデマンド読み込み)
     // -------------------------------------------------------------------------
+    let pdfJsLoadPromise = null;
+    function loadPdfJs() {
+      if (typeof pdfjsLib !== 'undefined') {
+        ensurePdfJsWorker();
+        return Promise.resolve(true);
+      }
+      if (!pdfJsLoadPromise) {
+        pdfJsLoadPromise = new Promise((resolve) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+          script.onload = () => {
+            ensurePdfJsWorker();
+            resolve(typeof pdfjsLib !== 'undefined');
+          };
+          script.onerror = () => resolve(false);
+          document.head.appendChild(script);
+        });
+      }
+      return pdfJsLoadPromise;
+    }
+
     function ensurePdfJsWorker() {
       if (typeof pdfjsLib !== 'undefined' && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -2095,7 +2114,8 @@
 
     // Function to render first page of a PDF into a Canvas element
     async function renderPdfFirstPageToCanvas(pdfUrl, canvasElement) {
-      if (typeof pdfjsLib === 'undefined') return false;
+      const ok = await loadPdfJs();
+      if (!ok || typeof pdfjsLib === 'undefined') return false;
       ensurePdfJsWorker();
       try {
         const loadingTask = pdfjsLib.getDocument(pdfUrl);
@@ -2233,18 +2253,34 @@
         });
       }
 
-      // 新しい日付側から数日ずつ確認し、見つかった時点で過去日の検索を打ち切る
+      const manifestKyou = window.SITE_MANIFEST && window.SITE_MANIFEST.kyounoohanasi;
       let target = null;
       let imgs = null;
-      const BATCH_SIZE = 4;
-      for (let i = 0; i < days.length; i += BATCH_SIZE) {
-        const batch = days.slice(i, i + BATCH_SIZE);
-        const results = await Promise.all(batch.map(d => findPosterImages(d.id)));
-        const idx = results.findIndex(r => r !== null);
-        if (idx !== -1) {
-          target = batch[idx];
-          imgs = results[idx];
-          break;
+
+      if (manifestKyou) {
+        for (const d of days) {
+          const entry = manifestKyou[d.id];
+          if (entry && (entry.large || entry.small)) {
+            target = d;
+            imgs = {
+              large: entry.large || entry.small,
+              small: entry.small || entry.large
+            };
+            break;
+          }
+        }
+      } else {
+        // マニフェスト未読み込み時のフォールバック
+        const BATCH_SIZE = 4;
+        for (let i = 0; i < days.length; i += BATCH_SIZE) {
+          const batch = days.slice(i, i + BATCH_SIZE);
+          const results = await Promise.all(batch.map(d => findPosterImages(d.id)));
+          const idx = results.findIndex(r => r !== null);
+          if (idx !== -1) {
+            target = batch[idx];
+            imgs = results[idx];
+            break;
+          }
         }
       }
 
@@ -2311,8 +2347,38 @@
 
     let dynamicMaterials = [...baseMaterials];
 
-    // Helper to probe if a newly uploaded PDF exists (e.g. TEXT39, TEXT40...)
-    async function probeNewPdfs() {
+    // Helper to detect newly uploaded PDFs (e.g. TEXT39, TEXT40...)
+    async function probeNewPdfs(skipRender = false) {
+      const manifestPdfs = window.SITE_MANIFEST && window.SITE_MANIFEST.textPdfs;
+      if (manifestPdfs) {
+        let foundNew = false;
+        const knownIds = new Set(dynamicMaterials.map(m => m.id));
+        const extra = Object.entries(manifestPdfs)
+          .filter(([id, info]) => info && info.vol >= 39 && !knownIds.has(id))
+          .sort((a, b) => a[1].vol - b[1].vol);
+        for (const [id, info] of extra) {
+          dynamicMaterials.unshift({
+            id,
+            volNum: info.vol,
+            volLabel: `VOL.${info.vol}`,
+            title: `教育DX推進 豆研修 VOL.${info.vol}`,
+            subtitle: `最新アップロード教材。クリックして高解像度PDFテキストを閲覧できます。`,
+            category: "mame",
+            categoryName: "豆研修シリーズ",
+            pdfPath: info.pdfPath,
+            imgPath: info.imgPath || "",
+            pdfFallback: !info.imgPath,
+            isAutoDetected: true
+          });
+          foundNew = true;
+        }
+        if (foundNew && !skipRender) {
+          updateCategoryCounts();
+          renderMaterials();
+        }
+        return;
+      }
+
       let nextVol = 39; // TEXT35・TEXT36・TEXT38・TEXT38v2 は登録済み。TEXT39以降は自動検出
       let foundNew = false;
       while (nextVol <= 50) {
@@ -2415,7 +2481,7 @@
 
         // If imagePath is empty, use a Canvas element for PDF.js to auto-render!
         const mediaHtml = item.imgPath 
-          ? `<img src="${item.imgPath}" alt="${item.title}" class="card-thumb-img" loading="lazy"${item.pdfFallback ? ` onerror="thumbFallbackToPdf(this, '${item.pdfPath}')"` : ''}>`
+          ? `<img src="${item.imgPath}" alt="${item.title}" class="card-thumb-img" loading="lazy" decoding="async"${item.pdfFallback ? ` onerror="thumbFallbackToPdf(this, '${item.pdfPath}')"` : ''}>`
           : `<canvas class="pdf-canvas-thumb" data-pdf="${item.pdfPath}"></canvas>`;
 
         return `
@@ -2548,14 +2614,18 @@
       renderMaterials();
     });
 
-    // Initialization: Render materials, check today's story, probe for new PDFs after deferred PDF.js loads
+    // Initialization: Render materials, check today's story, sync manifest PDFs
+    if (window.SITE_MANIFEST) {
+      probeNewPdfs(true);
+    }
     updateCategoryCounts();
     renderMaterials();
     autoSyncDailyStory();
-    window.addEventListener("DOMContentLoaded", () => {
-      ensurePdfJsWorker();
-      probeNewPdfs();
-    });
+    if (!window.SITE_MANIFEST) {
+      window.addEventListener("DOMContentLoaded", () => {
+        probeNewPdfs();
+      });
+    }
   </script>
 </body>
 </html>
