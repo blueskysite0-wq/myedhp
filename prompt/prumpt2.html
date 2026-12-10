@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>すぐに使えるGeminiプロンプト集</title>
+<meta name="claude:search" content="先生向けのGeminiプロンプト集。校種と場面で絞り込み、内容を書き換えてコピーできる。学級だより、小テスト、指導案、保護者対応、議事録、アンケートの例。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 1列の見出し+絞り込み、下に2列のカード */
+:root{--bg:#f3f6f5;--card:#fff;--fg:#18302b;--sub:#52665f;--line:#cfdcd7;--accent:#1f6f5c;--on:#fff;--font:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a18;--card:#182522;--fg:#e4eeeb;--sub:#9fb4ad;--line:#2e423d;--accent:#6fc7ad;--on:#0c1a16;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a18;--card:#182522;--fg:#e4eeeb;--sub:#9fb4ad;--line:#2e423d;--accent:#6fc7ad;--on:#0c1a16;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.7 var(--font);padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:960px;margin:auto}
+h1{font-size:clamp(22px,5vw,32px);line-height:1.35;margin:0 0 8px;text-wrap:balance}
+p{margin:0 0 8px;color:var(--sub)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.f span{width:3em;font-size:13px;color:var(--sub)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;padding:5px 14px}
+button[aria-pressed="true"],.copy{background:var(--accent);border-color:var(--accent);color:var(--on)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:24px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+h2{font-size:18px;margin:0}
+small{color:var(--sub);font-variant-numeric:tabular-nums}
+textarea{width:100%;flex:1;min-height:240px;resize:vertical;font:14px/1.7 var(--font);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.a{display:flex;gap:8px;justify-content:flex-end}
+</style>
+<main>
+<h1>すぐに使えるGeminiプロンプト集</h1>
+<p>「コピー」を押して、Geminiに貼り付けて指示してください。枠の中は、自分に合うように書き換えてからコピーできます。</p>
+<p>児童生徒や保護者の個人情報は入力しないでください。出来上がった文章は、内容を確認してから使いましょう。</p>
+<div class="f" id="s"><span>校種</span></div>
+<div class="f" id="c"><span>場面</span></div>
+<div id="list"></div>
+</main>
+<script>
+const D=[{"v": 1, "t": "学級だより", "s": "小学校", "c": "保護者・地域対応", "p": "6年1組の学級だよりを作成してください。\n\n今月の行事:修学旅行(長崎、熊本方面)\n\n子どもたちの様子:実行委員が中心となって班別行動計画を話し合っている\n\nお願い事項:しおりの記入・持ち物の最終確認、体調管理のお願い\n\nトーン:保護者に親しみやすく、前向きな印象になるように"}, {"v": 2, "t": "理科の小テスト", "s": "中学校", "c": "授業・学習指導", "p": "以下の学習内容の理解度を確認する小テストを作成してください。\n\n中学2年生 理科「化学変化と原子・分子」(化学反応式の作成、質量保存の法則)\n\n条件:選択式3問、記述式2問、難易度は基礎〜標準、解答と配点も添付"}, {"v": 3, "t": "算数の指導案", "s": "小学校", "c": "授業・学習指導", "p": "あなたは小学校5年生の算数担当教員です。\n\n単元「単位量あたりの大きさ」について、以下を作成してください。\n\n・本時のねらい(1文)\n\n・導入・展開・まとめの3段階の指導案(各段階の時間配分と発問例つき)\n\n・つまずきやすいポイントと支援方法\n\n・ICTを活用できる場面があれば1つ提案"}, {"v": 4, "t": "運動会の練習計画", "s": "小学校", "c": "学級・生徒指導", "p": "運動会の「大玉送り」の練習計画を、本番まで残り4回の練習時間で立ててください。\n\n条件:学年は小学3年生、児童の人数は32人、体育館が使える曜日は火曜・木曜"}, {"v": 5, "t": "保護者向けの行事案内", "s": "小学校", "c": "保護者・地域対応", "p": "保護者向けの欠席連絡・行事案内の文面を作成してください。\n\n内容:\n\n・2学期終業式は12月24日(水)の午前授業\n\n・下校時刻が通常より2時間早まる\n\n・冬休みの過ごし方についてのプリントを配布予定\n\n条件:丁寧だが簡潔に、200字程度、連絡帳またはメール配信を想定"}, {"v": 6, "t": "保護者への返信文案", "s": "中学校", "c": "保護者・地域対応", "p": "以下の保護者からの問い合わせ・要望(概要のみ、個人情報は含めない)に対する返信文案を3パターン作成してください。\n\n状況概要:部活動(サッカー部)の練習時間について、下校時刻が遅いのではという指摘があった\n\n条件:謝罪から入るパターン/事実確認を優先するパターン/次のアクションを提示するパターンの3つ"}, {"v": 7, "t": "職員会議の議事録", "s": "中学校", "c": "校務・事務", "p": "以下の内容を職員会議用の議事録フォーマットに整理してください。\n\n議題:\n\n・来年度の運動会日程案(2案)について\n\n・タブレット端末の破損報告と管理ルールの見直し\n\n・生活指導部からいじめアンケート結果の共有\n\n条件:決定事項/検討事項/次回への持ち越し事項に分けて整理"}, {"v": 8, "t": "満足度アンケート", "s": "小学校", "c": "校務・事務", "p": "「学校生活に関する満足度調査」のアンケート項目を作成してください。\n\n目的:学校運営協議会に提出するため、児童・保護者の学校への満足度を把握する\n\n対象:小学4〜6年生の保護者\n\n条件:選択式中心、回答時間5分以内を目安に設問数を調整"}], sel={s:"すべて",c:"すべて"}, list=document.getElementById("list");
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const cards=D.map(d=>{
+ const a=el("article"),t=el("textarea"),r=el("div","","a"),b=el("button","コピー","copy"),u=el("button","元に戻す");
+ t.id="p"+d.v;t.value=d.p;t.setAttribute("aria-label",d.t+"のプロンプト");
+ b.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();t.setSelectionRange(0,t.value.length);try{ok=document.execCommand("copy")}catch(_){}if(ok){getSelection().removeAllRanges();t.blur()}}b.textContent=ok?"コピーしました":"選択しました。コピーしてください";setTimeout(()=>b.textContent="コピー",2000)};
+ u.onclick=()=>t.value=d.p;
+ r.append(u,b);a.append(el("small","vol."+d.v+"　"+d.s+"｜"+d.c),el("h2",d.t),t,r);list.append(a);return a});
+for(const k of ["s","c"]){
+ const box=document.getElementById(k);
+ ["すべて",...new Set(D.map(d=>d[k]))].forEach(v=>{
+  const b=el("button",v);b.setAttribute("aria-pressed",v==="すべて");
+  b.onclick=()=>{sel[k]=v;box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+   D.forEach((d,i)=>cards[i].hidden=!["s","c"].every(j=>sel[j]==="すべて"||sel[j]===d[j]))};
+  box.append(b)})}
+</script>
+
+</body></html>
