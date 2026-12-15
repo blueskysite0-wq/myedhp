@@ -996,12 +996,17 @@
     .vx-featured:hover .vx-thumb img, .vx-card:hover .vx-thumb img { transform: scale(1.05); }
     .vx-featured:hover .vx-play > span, .vx-card:hover .vx-play > span { transform: scale(1.12); background: #FFFFFF; }
     .vx-featured .vx-play > span { width: 72px; height: 72px; }
-    .vx-featured-body { padding: 32px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .vx-featured-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
     .vx-new { width: fit-content; background: #EF4444; color: #FFFFFF; font-size: 0.75rem; font-weight: 800; padding: 3px 10px; border-radius: 100px; }
     .vx-featured-tag { font-size: 0.8125rem; font-weight: 800; color: #4F46E5; }
     .vx-featured-title { font-size: 1.5rem; font-weight: 800; line-height: 1.35; color: var(--text-main); }
-    .vx-featured-title small { display: block; font-size: 1rem; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+    .vx-featured-title small { display: block; font-size: 0.9375rem; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
     .vx-featured-text { font-size: 0.875rem; color: var(--text-muted); line-height: 1.7; }
+    .vx-featured-points { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .vx-featured-point {
+      font-size: 0.75rem; font-weight: 700; color: #3730A3; background: #EEF2FF;
+      border: 1px solid #C7D2FE; padding: 3px 10px; border-radius: 100px;
+    }
     .vx-cta {
       width: fit-content; margin-top: 6px; background: #4F46E5; color: #FFFFFF; font-weight: 700;
       font-size: 0.9375rem; padding: 11px 22px; border-radius: var(--radius-sm); box-shadow: 0 4px 12px rgba(79,70,229,0.3);
@@ -1019,7 +1024,7 @@
     .vx-card-sub { font-size: 0.8125rem; color: var(--text-muted); }
     .vx-card-cta { margin-top: auto; padding-top: 8px; font-size: 0.8125rem; font-weight: 700; color: #4F46E5; }
 
-    .vx-more { text-align: right; margin-top: 18px; font-size: 0.875rem; }
+    .vx-more { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-size: 0.875rem; }
     .vx-more a { color: var(--primary); font-weight: 700; }
     .vx-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -1667,32 +1672,49 @@
           <p>テキストの内容を動画でサクッと視聴。空き時間にスマホからでも視聴できる解説ショートムービー集です。</p>
         </div>
         <div>
-          <span class="vx-band-badge">▶ 全14本 ／ スマホでも視聴OK</span>
+          <span class="vx-band-badge">▶ 全15本 ／ スマホでも視聴OK</span>
         </div>
       </div>
 
-      <a class="vx-featured" href="https://www.youtube.com/watch?v=tC2Hk2h0lFQ" target="_blank" rel="noopener noreferrer" title="GEMINI NOTEBOOK の立ち上げ方をYouTubeで見る">
+      <a class="vx-featured" href="https://youtu.be/jM93t7yE6MQ?si=IQZYN1wc69051-Hj" target="_blank" rel="noopener noreferrer" title="豆研修39回解説ビデオ『Geminiに相談』① WEB検索編をYouTubeで見る">
             <span class="vx-thumb">
-                <img src="https://i.ytimg.com/vi/tC2Hk2h0lFQ/hqdefault.jpg" alt="GEMINI NOTEBOOK の立ち上げ方" loading="lazy" onerror="this.style.display='none'">
+                <img src="images/video_vol39_thumb.jpg" alt="豆研修39回解説ビデオ「Geminiに相談」① WEB検索編（Gemini in Chrome）" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/jM93t7yE6MQ/hqdefault.jpg';">
                 <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
               </span>
             <span class="vx-featured-body">
               <span class="vx-new">▶ 最新の解説動画</span>
-              <span class="vx-featured-tag">VOL.38 / Gemini Notebook</span>
-              <span class="vx-featured-title">GEMINI NOTEBOOK の立ち上げ方<small>教育DX推進 豆研修シリーズ38 関連動画</small></span>
-              <span class="vx-featured-text">空き時間にスマホからでもサクッと視聴できます。まずはこの1本からどうぞ。</span>
+              <span class="vx-featured-tag">VOL.39 / Gemini in Chrome・約3分</span>
+              <span class="vx-featured-title">「Geminiに相談」① WEB検索編<small>そのページ、読まなくていいんです ― 豆研修シリーズ第39回 解説ビデオ</small></span>
+              <span class="vx-featured-text">400ページもある文科省「次期学習指導要領等に向けた審議まとめ」PDFを開いたまま、Chrome右上の「Geminiに相談」からコピペなしで要点整理・該当ページ特定・原文確認まで行う実践手順を約3分で解説します。</span>
+              <span class="vx-featured-points">
+                <span class="vx-featured-point">① 全体像を先生向けに要約</span>
+                <span class="vx-featured-point">② 記載ページを即特定</span>
+                <span class="vx-featured-point">③ 原文を開いて確認</span>
+              </span>
               <span class="vx-cta">YouTubeで見る ▶</span>
             </span>
           </a>
 
       <div class="vx-grid">
+            <a class="vx-card" href="https://www.youtube.com/watch?v=tC2Hk2h0lFQ" target="_blank" rel="noopener noreferrer" title="GEMINI NOTEBOOK の立ち上げ方をYouTubeで見る">
+              <span class="vx-thumb">
+                <img src="https://i.ytimg.com/vi/tC2Hk2h0lFQ/hqdefault.jpg" alt="GEMINI NOTEBOOK の立ち上げ方" loading="lazy" onerror="this.style.display='none'">
+                <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
+              </span>
+              <span class="vx-card-body">
+                <span class="vx-tag">VOL.38</span>
+                <span class="vx-card-title">GEMINI NOTEBOOK の立ち上げ方</span>
+                <span class="vx-card-sub">教育DX推進 豆研修シリーズ38 関連動画</span>
+                <span class="vx-card-cta">動画を見る ▶</span>
+              </span>
+            </a>
             <a class="vx-card" href="https://www.youtube.com/watch?v=xyFU7HAm54Q" target="_blank" rel="noopener noreferrer" title="GEMINI NOTEBOOK で教材プリント作成をYouTubeで見る">
               <span class="vx-thumb">
                 <img src="https://i.ytimg.com/vi/xyFU7HAm54Q/hqdefault.jpg" alt="GEMINI NOTEBOOK で教材プリント作成" loading="lazy" onerror="this.style.display='none'">
                 <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
               </span>
               <span class="vx-card-body">
-                <span class="vx-tag">VOL.38 / NEW</span>
+                <span class="vx-tag">VOL.38</span>
                 <span class="vx-card-title">GEMINI NOTEBOOK で教材プリント作成</span>
                 <span class="vx-card-sub">Gemini Notebook 実践動画</span>
                 <span class="vx-card-cta">動画を見る ▶</span>
@@ -1704,7 +1726,7 @@
                 <span class="vx-play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg></span></span>
               </span>
               <span class="vx-card-body">
-                <span class="vx-tag">VOL.38 / NEW</span>
+                <span class="vx-tag">VOL.38</span>
                 <span class="vx-card-title">GEMINI NOTEBOOKで手書きメモからパワポ作成</span>
                 <span class="vx-card-sub">Gemini Notebook 実践動画</span>
                 <span class="vx-card-cta">動画を見る ▶</span>
@@ -1844,7 +1866,10 @@
             </a>
       </div>
 
-      <p class="vx-more"><a href="#materials">動画対応テキストを探す →</a></p>
+      <div class="vx-more">
+        <a href="TEXT/TEXT39.pdf" target="_blank" rel="noopener noreferrer">VOL.39「Geminiに相談」テキストPDFを開く ↗</a>
+        <a href="#materials">動画対応テキストを探す →</a>
+      </div>
     </div>
   </section>
 
@@ -2303,6 +2328,7 @@
     // 3. Materials Dataset & Dynamic Detection of Newly Added PDFs
     // -------------------------------------------------------------------------
     const baseMaterials = [
+      { id: "TEXT39", volNum: 39, volLabel: "VOL.39", title: "「Geminiに相談」① WEB検索編　解説動画あり", subtitle: "ブラウザで資料を開いたまま横から質問！400ページの次期学習指導要領審議まとめを要点整理・箇所特定・原文確認で効率調査", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT39.pdf", imgPath: "", pdfFallback: true, isAutoDetected: true },
       { id: "TEXT38v2", volNum: 38.5, volLabel: "VOL.38 v2", title: "手書きメモから資料作成！Gemini Notebook活用術（図解版）", subtitle: "教育DX推進啓発資料（豆研修vol38の内容）。手書きメモや板書写真からPowerPoint・計算プリントを一瞬で生成", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT38v2.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT38v2_page_001.jpg", pdfFallback: true, isAutoDetected: true },
       { id: "TEXT38", volNum: 38, volLabel: "VOL.38", title: "アップデート！！「Gemini Notebook」解説動画あり", subtitle: "チャット欄から直接生成！手書きメモや写真からPowerPoint・Excel・Word・Webサイトを一瞬で資料化", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT38.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT38_page_001.jpg", pdfFallback: true, isAutoDetected: true },
       { id: "TEXT36", volNum: 36, volLabel: "VOL.36", title: "GEMからSKILLSへ！", subtitle: "「今日のお話GEM」のカスタムプロンプトを貼り付けて、自分だけのSkillsを作成する手順", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT36.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT36_page_001.jpg", pdfFallback: true, isAutoDetected: true },
