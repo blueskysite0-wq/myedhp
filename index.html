@@ -2252,7 +2252,7 @@
     async function checkImageExists(url) {
       if (window.location.protocol !== 'file:') {
         try {
-          const res = await fetch(url, { method: 'HEAD' });
+          const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
           return res.ok;
         } catch (e) {
           return false;
@@ -2263,6 +2263,20 @@
         img.onload = () => resolve(true);
         img.onerror = () => resolve(false);
         img.src = url;
+      });
+    }
+
+    // ブラウザキャッシュを回避して最新の manifest.js を再読み込みする
+    function refreshManifestScript() {
+      if (window.location.protocol === 'file:') {
+        return Promise.resolve(Boolean(window.SITE_MANIFEST));
+      }
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = `manifest.js?v=${Date.now()}`;
+        script.onload = () => resolve(Boolean(window.SITE_MANIFEST));
+        script.onerror = () => resolve(Boolean(window.SITE_MANIFEST));
+        document.head.appendChild(script);
       });
     }
 
@@ -2349,9 +2363,11 @@
       const manifestKyou = window.SITE_MANIFEST && window.SITE_MANIFEST.kyounoohanasi;
       let target = null;
       let imgs = null;
+      let manifestIdx = days.length;
 
       if (manifestKyou) {
-        for (const d of days) {
+        for (let i = 0; i < days.length; i++) {
+          const d = days[i];
           const entry = manifestKyou[d.id];
           if (entry && (entry.large || entry.small)) {
             target = d;
@@ -2359,14 +2375,18 @@
               large: entry.large || entry.small,
               small: entry.small || entry.large
             };
+            manifestIdx = i;
             break;
           }
         }
-      } else {
-        // マニフェスト未読み込み時のフォールバック
+      }
+
+      // manifest未更新やキャッシュが残っている場合でも、より新しい日付の画像を直接確認
+      const probeDays = days.slice(0, manifestIdx);
+      if (probeDays.length > 0) {
         const BATCH_SIZE = 4;
-        for (let i = 0; i < days.length; i += BATCH_SIZE) {
-          const batch = days.slice(i, i + BATCH_SIZE);
+        for (let i = 0; i < probeDays.length; i += BATCH_SIZE) {
+          const batch = probeDays.slice(i, i + BATCH_SIZE);
           const results = await Promise.all(batch.map(d => findPosterImages(d.id)));
           const idx = results.findIndex(r => r !== null);
           if (idx !== -1) {
@@ -2708,18 +2728,16 @@
       renderMaterials();
     });
 
-    // Initialization: Render materials, check today's story, sync manifest PDFs
+    // Initialization: Render materials, refresh manifest without cache, sync today's story
     if (window.SITE_MANIFEST) {
       probeNewPdfs(true);
     }
     updateCategoryCounts();
     renderMaterials();
-    autoSyncDailyStory();
-    if (!window.SITE_MANIFEST) {
-      window.addEventListener("DOMContentLoaded", () => {
-        probeNewPdfs();
-      });
-    }
+    refreshManifestScript().then(() => {
+      probeNewPdfs(false);
+      autoSyncDailyStory();
+    });
   </script>
 </body>
 </html>
