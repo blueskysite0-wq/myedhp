@@ -965,7 +965,7 @@
     /* ==========================================================================
        解説動画・アプリ集コーナー（vx- / ax-）
        ========================================================================== */
-    #videos, #apps { scroll-margin-top: 90px; }
+    #videos, #apps, #sites { scroll-margin-top: 170px; }
     .vx-section { padding: 16px 0 32px; }
     .ax-section { padding: 32px 0 80px; }
     .vx-band { background: linear-gradient(135deg, #1E1B4B 0%, #4338CA 100%); }
@@ -1385,6 +1385,33 @@
       font-weight: 700;
       color: #9A3412;
     }
+
+    /* ===== 上部メニューの折り返し・文字切れ対策 ===== */
+    .header-inner { height: auto; min-height: 72px; padding: 8px 0; gap: 12px; }
+    .brand { flex-shrink: 0; }
+    .brand-text h1, .brand-text span { white-space: nowrap; }
+    .main-nav { flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; gap: 6px 6px; }
+    .main-nav .nav-link { white-space: nowrap; padding: 7px 10px; font-size: 0.8125rem; }
+
+    /* ===== 校務につかえるサイト作成 ===== */
+    .sc-section { padding: 0 0 80px; }
+    .sc-band { background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%); }
+    .sc-lead { background: #F0FDFA; border: 1px solid #99F6E4; border-radius: var(--radius-lg); padding: 18px 22px; margin-bottom: 24px; color: #134E4A; line-height: 1.8; font-size: 0.95rem; }
+    .sc-lead strong { color: #0F766E; }
+    .sc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .sc-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; display: flex; flex-direction: column; transition: var(--transition); color: inherit; text-decoration: none; }
+    .sc-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: #5EEAD4; }
+    .sc-thumb { display: block; aspect-ratio: 16 / 9; background: #E2E8F0; overflow: hidden; }
+    .sc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+    .sc-card:hover .sc-thumb img { transform: scale(1.04); }
+    .sc-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .sc-tag { width: fit-content; font-size: 0.6875rem; font-weight: 800; color: #0F766E; background: #CCFBF1; padding: 2px 9px; border-radius: 100px; }
+    .sc-name { font-size: 1.05rem; font-weight: 800; color: var(--text-main); line-height: 1.4; }
+    .sc-desc { font-size: 0.84rem; color: var(--text-muted); line-height: 1.7; }
+    .sc-cta { margin-top: auto; padding-top: 8px; font-size: 0.875rem; font-weight: 700; color: #0D9488; }
+    .sc-card:hover .sc-cta { text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 960px) { .sc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .sc-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -1452,9 +1479,9 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             校務アプリ集
           </a>
-          <a href="moraru/index.html" class="nav-link" style="color: #0D9488; font-weight: 700; border: 1.5px solid #0D9488; border-radius: 6px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            情報モラル教材ポータル ↗
+          <a href="#sites" class="nav-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            校務サイト作成
           </a>
         </nav>
       </div>
@@ -1494,9 +1521,9 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
             Canva・NotebookLM・GEM活用
           </a>
-          <a href="moraru/index.html" class="hero-nav-chip" style="background: rgba(13, 148, 136, 0.35); border-color: #0D9488;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            情報モラル教材ポータル ↗
+          <a href="#sites" class="hero-nav-chip">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            校務につかえるサイト作成
           </a>
           <a href="prompt/prompt.html" class="hero-nav-chip hero-nav-chip-prompt" title="コピーして貼るだけ！先生のAIプロンプト集を開く">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2026,6 +2053,54 @@
     </div>
   </section>
 
+  <!-- ===== 校務につかえるサイト作成 ===== -->
+  <section class="sc-section" id="sites">
+    <div class="container">
+      <div class="section-header-band sc-band">
+        <div class="section-header-text">
+          <h2>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            校務につかえるサイト作成
+          </h2>
+          <p>生成AIを使えば、先生でも本格的な教材サイトが作れます。</p>
+        </div>
+        <div>
+          <span class="vx-band-badge">🌐 AIで作ったサイト 全3本</span>
+        </div>
+      </div>
+      <div class="sc-lead"><strong>AIを使ってサイトが作れます！</strong> プログラミングの知識がなくても、AIに相談しながら教材サイトを形にできます。次のサイトを実際に作ってみました。ぜひのぞいてみてください！</div>
+      <div class="sc-grid">
+        <a class="sc-card" href="moraru/index.html" target="_blank" rel="noopener noreferrer" title="情報モラル教材ポータルを開く">
+          <span class="sc-thumb"><img src="jyoumorarurinkusaitogazo.jpg" alt="情報モラル教材ポータルのサムネイル" loading="lazy" onerror="this.style.display='none'"></span>
+          <span class="sc-body">
+            <span class="sc-tag">情報モラル</span>
+            <span class="sc-name">情報モラル教材ポータル</span>
+            <span class="sc-desc">学習指導要領に沿った情報モラル教材をぎゅっとまとめたポータルサイト。授業づくりの入り口に、AIで作ってみました！</span>
+            <span class="sc-cta">サイトを見る ↗</span>
+          </span>
+        </a>
+        <a class="sc-card" href="morarumanga1/MorarumangaIndex.html" target="_blank" rel="noopener noreferrer" title="情報モラルマンガを開く">
+          <span class="sc-thumb"><img src="jyouhoumorarugazo.jpg" alt="情報モラルマンガのサムネイル" loading="lazy" onerror="this.style.display='none'"></span>
+          <span class="sc-body">
+            <span class="sc-tag">マンガ教材</span>
+            <span class="sc-name">情報モラルマンガ</span>
+            <span class="sc-desc">ネット依存・SNSの誤解・写真投稿のトラブルをマンガで学べる教材集。朝の会や学活でそのまま使えます。これもAIで作りました！</span>
+            <span class="sc-cta">サイトを見る ↗</span>
+          </span>
+        </a>
+        <a class="sc-card" href="seikatutyuui1/huyuseikatuindex.html" target="_blank" rel="noopener noreferrer" title="冬休みの生活マンガを開く">
+          <span class="sc-thumb"><img src="huyuyasumisaitogazo.jpg" alt="冬休みの生活マンガのサムネイル" loading="lazy" onerror="this.style.display='none'"></span>
+          <span class="sc-body">
+            <span class="sc-tag">冬休み</span>
+            <span class="sc-name">冬休みの生活マンガ</span>
+            <span class="sc-desc">冬休み前の指導にぴったり。生活リズム・ネット・安全の注意をマンガ8本で伝えます。AIで作ったサイトをのぞいてみてください！</span>
+            <span class="sc-cta">サイトを見る ↗</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 歴史 暗記ソング＆クイズ ===== -->
   <section class="sg-section" id="songs">
     <div class="container">
@@ -2125,6 +2200,8 @@
           <a href="index3.html" style="color: #F59E0B; margin-left: 20px; font-weight: 700;">心に火をつけるお話</a>
           <a href="prompt/prompt.html" style="color: #34D399; margin-left: 20px; font-weight: 700;">先生のAIプロンプト集 ↗</a>
           <a href="moraru/index.html" style="color: #2DD4BF; margin-left: 20px; font-weight: 700;">情報モラル教材ポータル ↗</a>
+          <a href="morarumanga1/MorarumangaIndex.html" style="color: #2DD4BF; margin-left: 20px; font-weight: 700;">情報モラルマンガ ↗</a>
+          <a href="seikatutyuui1/huyuseikatuindex.html" style="color: #2DD4BF; margin-left: 20px; font-weight: 700;">冬休みの生活マンガ ↗</a>
         </div>
       </div>
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 0.8125rem;">
