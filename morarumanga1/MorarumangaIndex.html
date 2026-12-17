@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="小・中学生のためのマンガで学ぶ情報モラル教材集。全8作品を「発端→問いかけ→解決」の3ステップで学べます。">
+  <title>マンガで学ぶ！小・中学生の情報モラル</title>
+
+
+  <style>
+    :root {
+      --primary: #0F4C81;
+      --primary-dark: #0A3256;
+      --primary-light: #2563EB;
+      --primary-soft: #EFF6FF;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --accent: #EA580C;
+      --accent-soft: #FFF7ED;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --indigo: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --rose: #BE123C;
+      --rose-soft: #FFF1F2;
+      --surface: #FFFFFF;
+      --bg: #F8FAFC;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --border: #E2E8F0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 32px rgba(15, 76, 129, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--primary) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+    .nav-pill:hover {
+      color: var(--primary);
+      border-color: #93C5FD;
+      background: var(--primary-soft);
+    }
+    .nav-pill.nav-home {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: #BFDBFE;
+    }
+    .nav-pill.nav-moraru {
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-color: #99F6E4;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #0A3256 0%, #0F4C81 55%, #0D9488 100%);
+      color: #fff;
+      padding: 44px 0 40px;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -80px;
+      top: -100px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #CCFBF1;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero-desc {
+      font-size: 0.95rem;
+      color: #E2E8F0;
+      margin-bottom: 20px;
+      line-height: 1.75;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+    .hero-chip:hover {
+      background: #fff;
+      color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Teacher 3-step card in Hero */
+    .hero-guide-card {
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--text);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: 0 18px 36px rgba(10, 50, 86, 0.28);
+    }
+    .hero-guide-title {
+      font-size: 0.9375rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    .step-item span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Controls Bar */
+    .controls-section {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-subtle);
+      margin-right: 4px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .filter-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 8px rgba(15, 76, 129, 0.22);
+    }
+    .filter-btn.theme-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.24);
+    }
+    .search-wrap {
+      position: relative;
+      width: 260px;
+      max-width: 100%;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 8px 14px 8px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.875rem;
+      font-family: inherit;
+      background: var(--bg);
+      color: var(--text);
+      transition: var(--transition);
+    }
+    .search-wrap input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+    .result-status {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Main Content Sections */
+    .main-content {
+      padding: 36px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    .manga-section {
+      scroll-margin-top: 86px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .kicker-elem { background: var(--accent-soft); color: var(--accent); border: 1px solid #FED7AA; }
+    .kicker-pack { background: var(--primary-soft); color: var(--primary); border: 1px solid #BFDBFE; }
+    .kicker-junior { background: var(--indigo-soft); color: var(--indigo); border: 1px solid #C7D2FE; }
+    .section-head h2 {
+      font-size: 1.375rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .section-head p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Pack Banner */
+    .pack-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: linear-gradient(135deg, #EFF6FF 0%, #E0F2FE 100%);
+      border: 1px solid #BAE6FD;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .pack-banner-info strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 2px;
+    }
+    .pack-banner-info span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .cards-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .manga-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .manga-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: #93C5FD;
+    }
+    .thumb-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1.414 / 1; /* A4横 */
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .thumb-link.ratio-16-9 {
+      aspect-ratio: 16 / 9;
+    }
+    .thumb-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .manga-card:hover .thumb-link img {
+      transform: scale(1.04);
+    }
+    .thumb-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .badge-pdf {
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-size: 0.6875rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .badge-grade {
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .thumb-hover {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, transparent 55%);
+      opacity: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      transition: var(--transition);
+    }
+    .manga-card:hover .thumb-hover {
+      opacity: 1;
+    }
+    .thumb-hover span {
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.8125rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .theme-pill {
+      font-size: 0.6875rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .theme-seikatsu { background: #FEF3C7; color: #92400E; }
+    .theme-relation { background: #FCE7F3; color: #9D174D; }
+    .theme-privacy { background: #DBEAFE; color: #1E40AF; }
+    .theme-danger { background: #FEE2E2; color: #991B1B; }
+    .page-info {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-subtle);
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .card-summary {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .card-question {
+      background: var(--teal-soft);
+      border-left: 3px solid var(--teal);
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.78rem;
+      color: #115E59;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      border: none;
+      transition: var(--transition);
+    }
+    .btn-pdf {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 76, 129, 0.2);
+    }
+    .btn-pdf:hover {
+      background: var(--primary-dark);
+    }
+    .btn-hint {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-hint:hover {
+      background: var(--primary-soft);
+      border-color: #93C5FD;
+      color: var(--primary);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed #CBD5E1;
+      border-radius: var(--radius-md);
+    }
+    .empty-state.visible { display: block; }
+
+    /* Consultation & Rules Footer Box */
+    .support-box {
+      background: linear-gradient(135deg, #FFF7ED 0%, #FEF3C7 100%);
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .support-box h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #9A3412;
+      margin-bottom: 8px;
+    }
+    .support-box p {
+      font-size: 0.875rem;
+      color: #78350F;
+      line-height: 1.7;
+    }
+    .support-points {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .support-point {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #FED7AA;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #7C2D12;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0F172A;
+      color: #94A3B8;
+      padding: 32px 0;
+      font-size: 0.8125rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #CBD5E1;
+      font-weight: 700;
+    }
+    .footer-links a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    /* Hint Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #F1F5F9;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: #E2E8F0; }
+    .modal-thumb {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-prompts {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 14px 0 18px;
+    }
+    .modal-prompts h4 {
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .modal-prompts ul {
+      padding-left: 18px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 1080px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .support-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .cards-grid, .cards-grid.two-col { grid-template-columns: 1fr; }
+      .search-wrap { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#" class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">マンガで学ぶ 情報モラル教育</div>
+            <div class="brand-sub">小学校・中学校 朝の会・学活・家庭連携教材</div>
+          </div>
+        </a>
+
+        <nav class="header-nav" aria-label="ページ内およびポータル移動">
+          <a href="#elementary" class="nav-pill">小学校向け</a>
+          <a href="#gekiga-pack" class="nav-pill">劇画4話パック</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">小・中学生向け ／ 軽量サムネイル → PDFマンガ直結</div>
+          <h1>マンガで学ぶ！<br>小・中学生の情報モラル</h1>
+          <p class="hero-desc">
+            「発端編 → 問いかけ編 → 解決編」のわかりやすいストーリーで、スマホ・SNS・オンラインゲームの身近なトラブルを自分のこととして考えられます。<br>
+            小さいサムネイルをクリックすると、印刷や教室投影に使いやすいPDFマンガがすぐに開きます。
+          </p>
+          <div class="hero-chips">
+            <a href="#elementary" class="hero-chip">小学校向け（基本ルール4選）</a>
+            <a href="#gekiga-pack" class="hero-chip">小・中学生（劇画4話パック）</a>
+          </div>
+        </div>
+
+        <aside class="hero-guide-card" aria-label="授業や家庭での活用ステップ">
+          <div class="hero-guide-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            3分でできる授業・家庭での使い方
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <span class="step-num">1</span>
+              <div>
+                <strong>サムネイルからPDFマンガを開く</strong>
+                <span>一覧は軽量画像なのでタブレットでもすぐ開けます。</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">2</span>
+              <div>
+                <strong>「問いかけ編」で一度立ち止まる</strong>
+                <span>「なぜだろう？」「自分ならどうする？」をクラスや家族で話し合います。</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">3</span>
+              <div>
+                <strong>「解決編」で自分のルールを決める</strong>
+                <span>「相談する・記録する・見直す」行動へつなげます。</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls-section" aria-label="絞り込みと検索">
+    <div class="container">
+      <div class="controls-stack">
+        <div class="controls-row">
+          <div class="filter-group" id="gradeFilters">
+            <span class="filter-label">対象：</span>
+            <button type="button" class="filter-btn active" data-grade="all">すべて</button>
+            <button type="button" class="filter-btn" data-grade="elementary">小学校向け</button>
+            <button type="button" class="filter-btn" data-grade="both">小・中学生向け</button>
+          </div>
+
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="キーワード検索（例：既読、位置情報）">
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="filter-group" id="themeFilters">
+            <span class="filter-label">テーマ：</span>
+            <button type="button" class="filter-btn theme-btn active" data-theme="all">全テーマ</button>
+            <button type="button" class="filter-btn theme-btn" data-theme="seikatsu">生活リズム・依存</button>
+            <button type="button" class="filter-btn theme-btn" data-theme="relation">人間関係・いじめ</button>
+            <button type="button" class="filter-btn theme-btn" data-theme="privacy">個人情報・写真投稿</button>
+            <button type="button" class="filter-btn theme-btn" data-theme="danger">ネットの危険・誘い</button>
+          </div>
+          <div class="result-status" id="resultStatus">全8コンテンツを表示中</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <div class="empty-state" id="emptyState">
+      <p style="font-weight: 800; font-size: 1.05rem; color: var(--text-muted); margin-bottom: 10px;">条件に一致するマンガが見つかりませんでした。</p>
+      <button type="button" class="btn btn-hint" id="resetFiltersBtn">絞り込みをすべてリセットする</button>
+    </div>
+
+    <!-- Section 1: 小学校向け -->
+    <section class="manga-section" id="elementary" data-section="elementary">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker kicker-elem">小学校向け・A4 1枚完結PDF</span>
+          <h2>基本・生活モラル編（4作品）</h2>
+          <p>ゲーム時間・文字だけの誤解・写真の安全・ネットの誘いを「発端→問いかけ→解決」で学べます。</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="gridElementary"></div>
+    </section>
+
+    <!-- Section 2: 小・中学生向け 劇画4話パック -->
+    <section class="manga-section" id="gekiga-pack" data-section="both">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker kicker-pack">小・中学生向け・印刷用4話パックPDF</span>
+          <h2>日常トラブル予防・劇画シリーズ（全4話）</h2>
+          <p>各話のサムネイルから1話ずつのPDFを開けます。4話まとめPDFでまとめて印刷することも可能です。</p>
+        </div>
+      </div>
+
+      <div class="pack-banner">
+        <div class="pack-banner-info">
+          <strong>A4印刷用 4話まとめPDF（全4ページ）</strong>
+          <span>「通知が止まらない朝」「既読なのに、返事がない」「制服と校門が写ってる！」「ゲームの先輩、ほんとに中学生？」を1冊に収録</span>
+        </div>
+        <a href="scenarios01-04_gekiga_A4-print.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-pdf" style="flex: 0 0 auto; padding: 10px 18px;">
+          4話まとめPDFを開く（全4ページ） ↗
+        </a>
+      </div>
+
+      <div class="cards-grid" id="gridPack"></div>
+    </section>
+
+
+    <!-- Consultation Guide -->
+    <section class="support-box" aria-label="困ったときの約束と相談先">
+      <div>
+        <h3>すべてのマンガに共通する「3つの約束」</h3>
+        <p>
+          情報モラルでいちばん大切なのは、「失敗しないこと」以上に「困ったときに一人で抱え込まず、すぐ立ち止まって相談すること」です。学校やご家庭で、次の3つを合言葉にしてみてください。
+        </p>
+      </div>
+      <div class="support-points">
+        <div class="support-point">① 送る前・載せる前に「一度立ち止まって確認」する</div>
+        <div class="support-point">② 不安な画面や悪口は「消さずにスクリーンショットで保存」する</div>
+        <div class="support-point">③ 一人で抱えず「家族・先生・消費者ホットライン（188）」へ相談する</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>情報モラルマンガ教材（全8作品）</div>
+        
+      </div>
+    </div>
+  </footer>
+
+  <!-- Teacher Hint & Preview Modal -->
+  <div class="modal-backdrop" id="hintModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="閉じる">×</button>
+      <div style="margin-bottom: 10px; display: flex; gap: 8px; flex-wrap: wrap;" id="modalBadges"></div>
+      <h3 id="modalTitle" style="font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px;"></h3>
+      <p id="modalSummary" style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 14px;"></p>
+      <img id="modalThumbImg" class="modal-thumb" alt="マンガサムネイルプレビュー">
+      <div class="modal-prompts">
+        <h4>授業・朝の会で使える「発問のヒント」</h4>
+        <ul id="modalPromptsList"></ul>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a id="modalPdfBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-pdf">PDFマンガを開く ↗</a>
+        <a id="modalAltBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-hint" style="display: none;"></a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mangaItems = [
+      // Section 1: 小学校向け
+      {
+        id: "elem-01",
+        section: "elementary",
+        grade: "elementary",
+        gradeLabel: "小学校向け",
+        theme: "seikatsu",
+        themeLabel: "生活リズム・依存",
+        themeClass: "theme-seikatsu",
+        title: "「あと少しだけ…」が止まらない！",
+        pages: "A4 1枚（PDF）",
+        thumb: "thumbs/01_net-izon_seikatsu.jpg",
+        pdf: "pdfs/01_net-izon_seikatsu_A4.pdf",
+        summary: "夜11時半までゲームを続けてしまい朝ねむくなる主人公。「なぜやめられなかったのか」を振り返り、タイマーと家族ルールで生活リズムを守る方法を学びます。",
+        question: "発問例：なぜ「あと少しだけ」が止まらなくなるのかな？",
+        prompts: [
+          "夜おそくまでゲームをすると、次の日の体や勉強にどんな影響があるかな？",
+          "「やめよう」と思っても止まらないとき、どんな工夫（タイマー・置き場所・家族との約束）ができそう？"
+        ],
+        keywords: "ゲーム 依存 夜ふかし タイマー 家族ルール 生活習慣 ねむい"
+      },
+      {
+        id: "elem-02",
+        section: "elementary",
+        grade: "elementary",
+        gradeLabel: "小学校向け",
+        theme: "relation",
+        themeLabel: "人間関係・いじめ",
+        themeClass: "theme-relation",
+        title: "文字だけだと、気持ちは伝わる？",
+        pages: "A4 1枚（PDF）",
+        thumb: "thumbs/02_communication.jpg",
+        pdf: "pdfs/02_communication_A4.pdf",
+        summary: "「返事がない…無視された？」という文字だけのやりとりによる不安と誤解。表情が見えない文字の難しさを知り、直接話すこと・大人への相談につなげます。",
+        question: "発問例：本当に相手は「無視」をしていたのかな？",
+        prompts: [
+          "顔が見えないチャットやメッセージは、どうして誤解が生まれやすいのだろう？",
+          "もしグループの中で悪口や仲間外れを見かけたら、自分一人で抱えず誰に相談できるかな？"
+        ],
+        keywords: "文字 コミュニケーション 誤解 無視 グループ 悪口 相談"
+      },
+      {
+        id: "elem-03",
+        section: "elementary",
+        grade: "elementary",
+        gradeLabel: "小学校向け",
+        theme: "privacy",
+        themeLabel: "個人情報・写真投稿",
+        themeClass: "theme-privacy",
+        title: "その写真、大丈夫？",
+        pages: "A4 1枚（PDF）",
+        thumb: "thumbs/03_privacy_security.jpg",
+        pdf: "pdfs/03_privacy_security_A4.pdf",
+        summary: "何気なく投稿した写真の「背景」や「位置情報」から家や学校が特定されるリスクを描きます。投稿前チェックと「1234」のような単純パスワードの危険性も学べます。",
+        question: "発問例：写真の中に、場所がわかるヒントは何が写っていた？",
+        prompts: [
+          "名前を書いていなくても、写真の背景や位置情報からどんな個人情報がわかってしまうだろう？",
+          "パスワードを「1234」にしたり使い回したりすると危険なのはなぜ？"
+        ],
+        keywords: "写真 ポスト 投稿 位置情報 背景 家 バレる パスワード 個人情報 鍵"
+      },
+      {
+        id: "elem-04",
+        section: "elementary",
+        grade: "elementary",
+        gradeLabel: "小学校向け",
+        theme: "danger",
+        themeLabel: "ネットの危険・誘い",
+        themeClass: "theme-danger",
+        title: "ネットの「友達」と「無料」に注意！",
+        pages: "A4 1枚（PDF）",
+        thumb: "thumbs/04_dangerous-invitation.jpg",
+        pdf: "pdfs/04_dangerous-invitation_A4.pdf",
+        summary: "ゲーム内で「写真を送って」「無料だよ！」と近づく相手。画面の向こうの相手が本当に同い年か確かめられないことを知り、「送らない・押さない・すぐ相談」を身につけます。",
+        question: "発問例：画面の中の「同い年」「無料」は本当に信用できる？",
+        prompts: [
+          "ネット上で仲良くなった人から「写真」や「会おう」と言われたらどう行動する？",
+          "怪しいボタンや請求画面が出たとき、家族・先生以外に「消費生活センター」などの相談先があることも知っておこう。"
+        ],
+        keywords: "無料 友達 なりすまし 写真 詐欺 課金 消費生活センター 相談"
+      },
+
+      // Section 2: 小・中学生向け 劇画4話パック
+      {
+        id: "pack-01",
+        section: "both",
+        grade: "both",
+        gradeLabel: "小・中学生向け",
+        theme: "seikatsu",
+        themeLabel: "生活リズム・依存",
+        themeClass: "theme-seikatsu",
+        title: "第1話：通知が止まらない朝",
+        pages: "A4 1枚（PDF）",
+        thumb: "thumbs/gekiga_p1.jpg",
+        pdf: "pdfs/scenario01_notification-morning_gekiga_A4.pdf",
+        altLabel: "4話まとめPDF（全4ページ）を開く",
+        altUrl: "scenarios01-04_gekiga_A4-print.pdf",
+        summary: "朝の支度中も鳴り止まないスマホの通知。見るつもりはなかったのに時間が過ぎていく仕組みに気づき、「支度が終わってから見る」ルールを自分で作ります。",
+        question: "発問例：見るつもりはなかったのに、なぜ止まれなかったのかな？",
+        prompts: [
+          "通知音が鳴ったり画面が光ったりすると、ついスマホを見てしまうのはなぜだろう？",
+          "「通知に呼ばれない朝」にするために、朝の時間帯は通知をオフにするなどできる工夫を考えよう。"
+        ],
+        keywords: "通知 朝 スマホ 支度 時間 ルール 依存"
+      },
+      {
+        id: "pack-02",
+        section: "both",
+        grade: "both",
+        gradeLabel: "小・中学生向け",
+        theme: "relation",
+        themeLabel: "人間関係・いじめ",
+        themeClass: "theme-relation",
+        title: "第2話：既読なのに、返事がない",
+        pages: "A4 1枚（PDF）",
+        thumb: "thumbs/gekiga_p2.jpg",
+        pdf: "pdfs/scenario02_kidoku_gekiga_A4.pdf",
+        altLabel: "4話まとめPDF（全4ページ）を開く",
+        altUrl: "scenarios01-04_gekiga_A4-print.pdf",
+        summary: "既読がついたのに返信が来ず「無視された」と落ち込む場面。部活の練習中など相手の事情に気づき、「既読＝無視と決めつけない」想像力を育てます。",
+        question: "発問例：「既読＝無視」と決めつけていいのかな？",
+        prompts: [
+          "メッセージを読んだあと、すぐ返事をしたくてもできないのはどんな時がある？",
+          "もし不安になったとき、画面の前で悩み続けずに次の日直接確認できるかな？"
+        ],
+        keywords: "既読 スルー 返事 無視 想像力 コミュニケーション 部活"
+      },
+      {
+        id: "pack-03",
+        section: "both",
+        grade: "both",
+        gradeLabel: "小・中学生向け",
+        theme: "privacy",
+        themeLabel: "個人情報・写真投稿",
+        themeClass: "theme-privacy",
+        title: "第3話：制服と校門が写ってる！",
+        pages: "A4 1枚（PDF）",
+        thumb: "thumbs/gekiga_p3.jpg",
+        pdf: "pdfs/scenario03_uniform-school-gate_gekiga_A4.pdf",
+        altLabel: "4話まとめPDF（全4ページ）を開く",
+        altUrl: "scenarios01-04_gekiga_A4-print.pdf",
+        summary: "校門前で撮った楽しい写真をそのままSNSに投稿しようとする2人。制服の校章、校門、コンビニの看板、位置情報、そして「友達の許可」をチェックする大切さを学びます。",
+        question: "発問例：名前がなくても、学校や場所が分かるのはなぜ？",
+        prompts: [
+          "制服・校門・近くの看板・位置情報のうち、どれが一番見落としやすいかな？",
+          "友達が一緒に写っている写真を載せる前に、必ず確認すべきことは何だろう？"
+        ],
+        keywords: "制服 校門 写真 投稿 位置情報 友達 許可 プライバシー"
+      },
+      {
+        id: "pack-04",
+        section: "both",
+        grade: "both",
+        gradeLabel: "小・中学生向け",
+        theme: "danger",
+        themeLabel: "ネットの危険・誘い",
+        themeClass: "theme-danger",
+        title: "第4話：ゲームの先輩、ほんとに中学生？",
+        pages: "A4 1枚（PDF）",
+        thumb: "thumbs/gekiga_p4.jpg",
+        pdf: "pdfs/scenario04_game-senpai_gekiga_A4.pdf",
+        altLabel: "4話まとめPDF（全4ページ）を開く",
+        altUrl: "scenarios01-04_gekiga_A4-print.pdf",
+        summary: "ゲームで優しくしてくれた相手から「学校はどこ？写真を送って」と聞かれる場面。画面越しでは相手の年齢も正体も分からないため、送らずブロック・相談することを学びます。",
+        question: "発問例：優しい人は、本当に同じ中学生なのかな？",
+        prompts: [
+          "アイコンやプロフィール、やさしい言葉だけで相手の年齢や人柄を判断できるかな？",
+          "学校名や写真を求められたら、相手を傷つけるかもと迷わず「ブロックして大人に相談」していい理由を確認しよう。"
+        ],
+        keywords: "ゲーム 先輩 中学生 なりすまし 年齢 ブロック 相談 個人情報"
+      }
+    ];
+
+    let activeGrade = "all";
+    let activeTheme = "all";
+    let searchKeyword = "";
+
+    const gridElementary = document.getElementById("gridElementary");
+    const gridPack = document.getElementById("gridPack");
+    const resultStatus = document.getElementById("resultStatus");
+    const emptyState = document.getElementById("emptyState");
+
+    function createCardHtml(item) {
+      const safePdfUrl = encodeURI(item.pdf);
+      const ratioClass = item.isWideThumb ? "ratio-16-9" : "";
+      return `
+        <article class="manga-card" data-id="${item.id}">
+          <a href="${safePdfUrl}" target="_blank" rel="noopener noreferrer" class="thumb-link ${ratioClass}" title="${item.title} をPDFで開く">
+            <img src="${item.thumb}" alt="${item.title} サムネイル" loading="lazy" decoding="async">
+            <div class="thumb-badges">
+              <span class="badge-pdf">PDF</span>
+              <span class="badge-grade">${item.gradeLabel}</span>
+            </div>
+            <div class="thumb-hover"><span>PDFマンガを開く ↗</span></div>
+          </a>
+          <div class="card-body">
+            <div class="card-meta-row">
+              <span class="theme-pill ${item.themeClass}">${item.themeLabel}</span>
+              <span class="page-info">${item.pages}</span>
+            </div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-summary">${item.summary}</p>
+            <div class="card-question">${item.question}</div>
+            <div class="card-actions">
+              <a href="${safePdfUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-pdf">PDFを開く ↗</a>
+              <button type="button" class="btn btn-hint" onclick="openHintModal('${item.id}')">授業ヒント</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      const q = searchKeyword.trim().toLowerCase();
+      const filtered = mangaItems.filter(item => {
+        if (activeGrade !== "all" && item.grade !== activeGrade) return false;
+        if (activeTheme !== "all" && item.theme !== activeTheme) return false;
+        if (q) {
+          const hay = `${item.title} ${item.summary} ${item.question} ${item.themeLabel} ${item.gradeLabel} ${item.keywords}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const elemItems = filtered.filter(i => i.section === "elementary");
+      const packItems = filtered.filter(i => i.section === "both");
+
+      gridElementary.innerHTML = elemItems.map(createCardHtml).join("");
+      gridPack.innerHTML = packItems.map(createCardHtml).join("");
+
+      document.getElementById("elementary").style.display = elemItems.length ? "" : "none";
+      document.getElementById("gekiga-pack").style.display = packItems.length ? "" : "none";
+
+      emptyState.classList.toggle("visible", filtered.length === 0);
+      resultStatus.textContent = `全${mangaItems.length}コンテンツ中 ${filtered.length}件を表示`;
+    }
+
+    // Filter events
+    document.getElementById("gradeFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll("#gradeFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeGrade = btn.dataset.grade;
+      renderAll();
+    });
+
+    document.getElementById("themeFilters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll("#themeFilters .filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTheme = btn.dataset.theme;
+      renderAll();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchKeyword = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      activeGrade = "all";
+      activeTheme = "all";
+      searchKeyword = "";
+      document.getElementById("searchInput").value = "";
+      document.querySelectorAll("#gradeFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.grade === "all"));
+      document.querySelectorAll("#themeFilters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === "all"));
+      renderAll();
+    });
+
+    // Modal logic
+    const hintModal = document.getElementById("hintModal");
+    function openHintModal(id) {
+      const item = mangaItems.find(m => m.id === id);
+      if (!item) return;
+
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="theme-pill ${item.themeClass}">${item.themeLabel}</span>
+        <span class="theme-pill" style="background:#F1F5F9;color:#334155;">${item.gradeLabel}</span>
+        <span class="theme-pill" style="background:#FEE2E2;color:#991B1B;">${item.pages}</span>
+      `;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalSummary").textContent = item.summary;
+      const modalImg = document.getElementById("modalThumbImg");
+      modalImg.src = item.thumb;
+      modalImg.alt = item.title;
+
+      document.getElementById("modalPromptsList").innerHTML = item.prompts.map(p => `<li>${p}</li>`).join("");
+      document.getElementById("modalPdfBtn").href = encodeURI(item.pdf);
+
+      const altBtn = document.getElementById("modalAltBtn");
+      if (item.altUrl && item.altLabel) {
+        altBtn.style.display = "inline-flex";
+        altBtn.href = encodeURI(item.altUrl);
+        altBtn.textContent = `${item.altLabel} ↗`;
+      } else {
+        altBtn.style.display = "none";
+      }
+
+      hintModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeHintModal() {
+      hintModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeHintModal);
+    hintModal.addEventListener("click", (e) => {
+      if (e.target === hintModal) closeHintModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && hintModal.classList.contains("open")) closeHintModal();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
