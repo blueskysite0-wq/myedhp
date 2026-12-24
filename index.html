@@ -2401,6 +2401,7 @@
     // 3. Materials Dataset & Dynamic Detection of Newly Added PDFs
     // -------------------------------------------------------------------------
     const baseMaterials = [
+      { id: "TEXT41", volNum: 41, volLabel: "VOL.41", title: "「コミック」機能で漫画教材を作ろう！ 解説動画あり", subtitle: "Gemini Notebookの新機能「Comic」でSNS投稿トラブルを題材にした漫画教材を3ステップで作成。結末を描かず考えさせるプロンプト例も紹介", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT41.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT41_page_001.jpg", pdfFallback: true, isAutoDetected: true },
       { id: "TEXT40", volNum: 40, volLabel: "VOL.40", title: "昨年のポスターを、今年用に直そう！ 解説動画あり", subtitle: "Gemini画像編集「Nano Banana 3」の選択（レイヤー）機能で、日付・背景・服の色など直したい所だけを変更", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT40.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT40_page_001.jpg", pdfFallback: true, isAutoDetected: true },
       { id: "TEXT39", volNum: 39, volLabel: "VOL.39", title: "「Geminiに相談」① WEB検索編　解説動画あり", subtitle: "ブラウザで資料を開いたまま横から質問！400ページの次期学習指導要領審議まとめを要点整理・箇所特定・原文確認で効率調査", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT39.pdf", imgPath: "TEXT/TEXT39VER2.jpg", pdfFallback: true, isAutoDetected: true },
       { id: "TEXT38v2", volNum: 38.5, volLabel: "VOL.38 v2", title: "手書きメモから資料作成！Gemini Notebook活用術（図解版）", subtitle: "教育DX推進啓発資料（豆研修vol38の内容）。手書きメモや板書写真からPowerPoint・計算プリントを一瞬で生成", category: "mame", categoryName: "豆研修シリーズ", pdfPath: "TEXT/TEXT38v2.pdf", imgPath: "all_pdf_resized_pngs_20pct/TEXT38v2_page_001.jpg", pdfFallback: true, isAutoDetected: true },
@@ -2479,7 +2480,7 @@
         return;
       }
 
-      let nextVol = 41; // TEXT40まで登録済み。TEXT41以降は自動検出
+      let nextVol = 42; // TEXT41まで登録済み。TEXT42以降は自動検出
       let foundNew = false;
       while (nextVol <= 50) {
         const testPdf = `TEXT/TEXT${nextVol}.pdf`;
