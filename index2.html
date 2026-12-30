@@ -1528,6 +1528,19 @@
       return true;
     }
 
+    function refreshManifestScript() {
+      if (window.location.protocol === 'file:') {
+        return Promise.resolve(Boolean(window.SITE_MANIFEST));
+      }
+      return new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = `manifest.js?v=${Date.now()}`;
+        script.onload = () => resolve(Boolean(window.SITE_MANIFEST));
+        script.onerror = () => resolve(Boolean(window.SITE_MANIFEST));
+        document.head.appendChild(script);
+      });
+    }
+
     // Init
     // 既存データの sortKey に年(2026)を付与して、年をまたいでも並び順が崩れないようにする
     storiesData.forEach(s => { if (s.sortKey < 10000) s.sortKey += 20260000; });
@@ -1536,6 +1549,14 @@
     if (!loadedFromManifest) {
       probeNewStories();
     }
+    refreshManifestScript().then((ok) => {
+      if (!ok) return;
+      const before = storiesData.length;
+      loadStoriesFromManifest();
+      if (storiesData.length > before) {
+        refreshAll();
+      }
+    });
   </script>
 </body>
 </html>
